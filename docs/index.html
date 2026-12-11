@@ -320,7 +320,7 @@ body[data-skin=terminal] .hero::before{animation-duration:8s}
     <a class="card" href="ai.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16.5h6"/></svg><b>AI Project Assistant</b><p>Plan, code, deploy with AI assistant. Context-aware suggestions.</p></a>
     <a class="card" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 17l4-5 3 3 4-7 3 4 4-6"/><path d="M3 21h18"/></svg><b>Live Server Monitor</b><p>Real-time: CPU <span class="hl" id="cpu">42%</span> · MEM <span class="hl">61%</span> · Latency <span class="hl">18ms</span></p></a>
     <a class="card" href="tools.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><b>Smart Contract Generator</b><p>Solidity · Audited · One-click deploy</p></a>
-    <a class="card" href="roadmap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 4l9 4-9 4-9-4z"/><path d="M6 10v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg><b>Academy Lab</b><p>Courses: Neural Nets · Web3 Security · 24+ Labs</p></a>
+    <a class="card" href="academy.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 4l9 4-9 4-9-4z"/><path d="M6 10v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg><b>Academy Lab</b><p>Courses: Neural Nets · Web3 Security · 24+ Labs</p></a>
     <a class="card" href="device.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 9V5a2 2 0 012-2h4M15 3h4a2 2 0 012 2v4M21 15v4a2 2 0 01-2 2h-4M9 21H5a2 2 0 01-2-2v-4"/></svg><b>AR Preview</b><p>Preview in AR · View 3D model in real space</p></a>
     <a class="card" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 8l4 2.5v5L12 18l-4-2.5v-5z"/></svg><b>Web3</b><p>Wallet <span id="waddr">0x4f…9B2A</span> · Ethereum · Polygon</p></a>
   </div>
@@ -369,8 +369,7 @@ window.onerror=function(m,s,l){
     if(n>=1e12)return (n/1e12).toFixed(2).replace('.',',')+' T';
     if(n>=1e9)return (n/1e9).toFixed(1).replace('.',',')+' M';
     if(n>=1e6)return (n/1e6).toFixed(1).replace('.',',')+' jt';
-    if(n>=1e3)return Math.round(n).toLocaleString('id-ID')+' rb';
-    return Math.round(n).toString();
+    return Math.round(n).toLocaleString('id-ID');
   }
   window.money=function(v){return (CFG.cur==='USD'?'$':'Rp ')+short(conv(v))};
   window.moneyExact=function(v){var n=conv(v);
@@ -393,12 +392,12 @@ window.onerror=function(m,s,l){
     document.body.appendChild(a);a.select();try{document.execCommand('copy');cb()}catch(e){}document.body.removeChild(a)}
   all('[data-c]').forEach(function(el){var t=parseFloat(el.dataset.c);if(isNaN(t))return;
     var p=el.dataset.pre||'',s=el.dataset.suf||'',d=(t%1!==0)?2:0,t0=performance.now();
-    (function st(n){var k=Math.min((n-t0)/1500,1),v=t*(1-Math.pow(1-k,3));
+    (function st(n){var k=Math.max(0,Math.min((n-t0)/1500,1)),v=t*(1-Math.pow(1-k,3));
       el.textContent=p+v.toLocaleString('en-US',{minimumFractionDigits:d,maximumFractionDigits:d})+s;
       if(k<1)requestAnimationFrame(st)})(t0)});
   var big=document.getElementById('secBig');
   if(big){var bt=12840000000,t0b=performance.now();
-    (function st(n){var k=Math.min((n-t0b)/1700,1),v=bt*(1-Math.pow(1-k,3));
+    (function st(n){var k=Math.max(0,Math.min((n-t0b)/1700,1)),v=bt*(1-Math.pow(1-k,3));
       big.textContent=money(v);if(k<1)requestAnimationFrame(st)})(t0b)}
   window.calc=function(){var pt=$('pt'),sc=$('sc'),dr=$('dr'),cost=$('cost');
     if(!pt||!sc||!dr||!cost)return;
