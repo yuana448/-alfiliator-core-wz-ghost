@@ -19,16 +19,39 @@
   window.checkHash=async function(){var h=hashIn.value.trim().toUpperCase();
     if(h.length!==40){hashRes.textContent='SHA-1 harus 40 karakter';return}
     rng(h.slice(0,5),h.slice(5),hashRes)};
-  window.checkEmail=async function(){var e=emIn.value.trim();
+  async function xon(email){
+    var r=await fetch('https://api.xposedornot.com/v1/check-email/'+encodeURIComponent(email));
+    if(r.status===404)return [];
+    if(!r.ok)throw new Error('HTTP '+r.status);
+    var j=await r.json(),o=[];
+    (function walk(v){
+      if(typeof v==='string'){if(v.indexOf('@')<0&&v.length<60)o.push(v)}
+      else if(Array.isArray(v))v.forEach(walk);
+      else if(v&&typeof v==='object')Object.keys(v).forEach(function(k){walk(v[k])});
+    })(j.breaches);
+    return o.filter(function(x,i){return o.indexOf(x)===i}).slice(0,12);
+  }
+  window.checkEmail=async function(){
+    var e=emIn.value.trim();
     if(!e||e.indexOf('@')<0){emRes.textContent='Email tidak valid';return}
-    if(!CFG.hibp){emRes.textContent='Isi HIBP key di setting.';return}
     emRes.textContent='Memeriksa…';
-    try{var r=await fetch('https://haveibeenpwned.com/api/v3/breachedaccount/'+encodeURIComponent(e),{headers:{'hibp-api-key':CFG.hibp}});
-      if(r.status===404){emRes.innerHTML='<b style="color:#4ade80">Tidak ada kebocoran.</b>';sfx.ok();return}
-      if(!r.ok)throw new Error('HTTP '+r.status);
-      var d=await r.json();emRes.innerHTML='<b style="color:#ff6b6b">'+d.length+' kebocoran</b><br>'+d.slice(0,8).map(function(x){return '· '+x.Name}).join('<br>');
-      sfx.err();adv('bocor')
-    }catch(e){emRes.textContent='Gagal: '+e.message}};
+    try{
+      var list,src='XposedOrNot';
+      if(CFG.hibp){
+        src='HIBP';
+        var r=await fetch('https://haveibeenpwned.com/api/v3/breachedaccount/'+encodeURIComponent(e),{headers:{'hibp-api-key':CFG.hibp}});
+        if(r.status===404){emRes.innerHTML='<b style="color:#4ade80">Tidak ada kebocoran.</b>';sfx.ok();return}
+        if(!r.ok)throw new Error('HTTP '+r.status);
+        list=(await r.json()).map(function(x){return x.Name});
+      }else{
+        list=await xon(e);
+      }
+      if(!list.length){emRes.innerHTML='<b style="color:#4ade80">Tidak ada kebocoran ('+src+').</b>';sfx.ok();adv('aman');return}
+      emRes.innerHTML='<b style="color:#ff6b6b">'+list.length+' kebocoran ('+src+')</b><br>'+
+        list.slice(0,8).map(function(x){return '· '+x}).join('<br>');
+      sfx.err();adv('bocor');
+    }catch(e2){emRes.textContent='Gagal: '+e2.message+' — periksa koneksi'}
+  };
   async function dns(n,t){var r=await fetch('https://dns.google/resolve?name='+encodeURIComponent(n)+'&type='+t);return r.json()}
   window.auditDomain=async function(){var d=domIn.value.trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'');
     if(!d){domRes.textContent='Isi domain';return}

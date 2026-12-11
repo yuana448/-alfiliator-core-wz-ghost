@@ -13,11 +13,11 @@
 <div class="out" id="rPwOut">—</div>
 <div class="sbtn"><button class="btn solid" onclick="pwBreach()">Cek kebocoran</button><button class="btn" onclick="genStrong()">Buat sandi kuat</button></div></div>
 
-<div class="panel"><div class="ph">2 · Email</div>
-<input id="rEm" type="email" placeholder="nama@domain.com">
-<button class="btn solid" onclick="emCheck()">Cek email</button>
+<div class="panel"><div class="ph">2 · Email <span class="tag">tanpa kunci</span></div>
+<textarea id="rEm" rows="3" placeholder="satu email per baris"></textarea>
+<div class="sbtn"><button class="btn solid" onclick="emCheck()">Cek email</button><button class="btn" onclick="emClear()">Bersihkan</button></div>
 <div class="out" id="rEmOut">—</div>
-<div class="note">Butuh kunci HIBP di pengaturan</div></div>
+<div class="note">Sumber: XposedOrNot. Bila kunci HIBP diisi, dipakai lebih dulu.</div></div>
 
 <div class="panel"><div class="ph">3 · Domain</div>
 <input id="rDom" placeholder="domain.com">
