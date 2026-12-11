@@ -359,3 +359,24 @@ body[data-fx="10"] .hero::before{background-image:linear-gradient(135deg,color-m
 .btn.solid{box-shadow:0 6px 18px -10px color-mix(in srgb,var(--neon) 70%,transparent)}
 .hud{letter-spacing:.2em}
 .out{line-height:1.65}
+
+#bgfx2{opacity:.6}
+.shfloat{position:fixed;right:11px;bottom:14px;z-index:150;width:36px;height:36px;border-radius:50%;
+  background:var(--panel2);border:1px solid var(--line2);color:var(--neon2);display:grid;place-items:center;
+  font-size:15px;font-weight:700;cursor:pointer}
+.shfloat:hover{background:color-mix(in srgb,var(--neon) 16%,transparent)}
+.fxprev{height:44px;border:1px solid var(--line);border-radius:var(--r);margin-top:6px;position:relative;overflow:hidden;
+  background:var(--bg)}
+.fxprev i{position:absolute;inset:-30%;display:block}
+.fxprev[data-p="1"] i{background-image:linear-gradient(color-mix(in srgb,var(--neon) 45%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--neon) 45%,transparent) 1px,transparent 1px);background-size:20px 20px;animation:fxA 6s linear infinite}
+.fxprev[data-p="2"] i{background-image:radial-gradient(circle,color-mix(in srgb,var(--neon) 80%,transparent) 2px,transparent 2.4px);background-size:16px 16px;animation:fxA 12s linear infinite}
+.fxprev[data-p="3"] i{background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--neon) 60%,transparent) 0 1px,transparent 1px 4px);background-size:70px 100%;animation:fxC 1.6s linear infinite}
+.fxprev[data-p="4"] i{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--neon) 45%,transparent) 0 1px,transparent 1px 4px);animation:fxB 3s linear infinite}
+.fxprev[data-p="5"] i{background-image:repeating-linear-gradient(45deg,color-mix(in srgb,var(--neon) 55%,transparent) 0 1px,transparent 1px 12px),repeating-linear-gradient(-45deg,color-mix(in srgb,var(--neon) 30%,transparent) 0 1px,transparent 1px 12px);animation:fxA 9s linear infinite}
+.fxprev[data-p="6"] i{background:conic-gradient(from 0deg,transparent 0 280deg,color-mix(in srgb,var(--neon) 50%,transparent) 330deg,transparent 360deg);animation:fxD 4s linear infinite}
+.fxprev[data-p="7"] i{background-image:repeating-radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--neon) 55%,transparent) 0 1px,transparent 1px 14px);animation:fxE 2s ease-in-out infinite}
+.fxprev[data-p="8"] i{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--neon) 65%,transparent) 0 2px,transparent 2px 7px);animation:fxB 2s linear infinite}
+.fxprev[data-p="9"] i{background-image:radial-gradient(color-mix(in srgb,var(--neon) 90%,transparent) 1.4px,transparent 1.8px);background-size:10px 10px;animation:fxA 5s linear infinite,fxE 1.6s ease-in-out infinite}
+.fxprev[data-p="10"] i{background-image:linear-gradient(135deg,color-mix(in srgb,var(--neon) 50%,transparent) 25%,transparent 25%,transparent 50%,color-mix(in srgb,var(--neon) 50%,transparent) 50%,color-mix(in srgb,var(--neon) 50%,transparent) 75%,transparent 75%);background-size:18px 18px;animation:fxA 7s linear infinite}
+body[data-fx="2"] #bgfx2,body[data-fx="2"] .hero::before{opacity:.55}
+body[data-fx="3"] #bgfx2{opacity:.5}

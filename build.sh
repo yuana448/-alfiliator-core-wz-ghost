@@ -12,6 +12,9 @@ for f in src/body/*.html; do
     printf '<meta name="description" content="Studio web, aplikasi, keamanan siber, dan otomasi.">\n'
     printf '<link rel="icon" href="data:image/svg+xml,%%3Csvg xmlns=%%27http://www.w3.org/2000/svg%%27 viewBox=%%270 0 24 24%%27 fill=%%27none%%27 stroke=%%27%%234ade80%%27 stroke-width=%%271.6%%27%%3E%%3Cpath d=%%27M12 2l8.5 5v10L12 22l-8.5-5V7z%%27/%%3E%%3Ccircle cx=%%2712%%27 cy=%%2712%%27 r=%%273%%27/%%3E%%3C/svg%%3E">\n'
     printf '<link rel="manifest" href="manifest.webmanifest">\n'
+    printf '<link rel="apple-touch-icon" href="icon-192.png">\n'
+    printf '<meta name="apple-mobile-web-app-capable" content="yes">\n'
+    printf '<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">\n'
     printf '<meta property="og:type" content="website">\n'
     printf '<meta property="og:site_name" content="ALFILIATOR">\n'
     printf '<meta property="og:title" content="ALFILIATOR // WZ-GHOST — Studio Web, Aplikasi &amp; Keamanan">\n'
@@ -60,7 +63,9 @@ for f in src/body/*.html; do
   } > "docs/$n"
 done
 cat > docs/manifest.webmanifest <<'M_EOF'
-{"name":"ALFILIATOR","short_name":"ALFILIATOR","start_url":"./","display":"standalone","background_color":"#04070a","theme_color":"#04070a","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
+{"name":"ALFILIATOR","short_name":"ALFILIATOR","start_url":"./","display":"standalone","background_color":"#04070a","theme_color":"#04070a","lang":"id","dir":"ltr","scope":"./","id":"/","orientation":"any",
+"icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"any"},{"src":"icon-512.png","sizes":"512x512","type":"image/png","purpose":"maskable"},{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any"}],
+"shortcuts":[{"name":"Radar kebocoran","url":"radar.html"},{"name":"Pemindai perangkat","url":"device.html"},{"name":"Katalog aplikasi","url":"apps.html"}]}
 M_EOF
 cat > docs/robots.txt <<'X_EOF'
 User-agent: *

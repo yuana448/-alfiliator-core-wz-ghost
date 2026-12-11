@@ -6,6 +6,9 @@
 <meta name="description" content="Studio web, aplikasi, keamanan siber, dan otomasi.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%234ade80%27 stroke-width=%271.6%27%3E%3Cpath d=%27M12 2l8.5 5v10L12 22l-8.5-5V7z%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%273%27/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="ALFILIATOR">
 <meta property="og:title" content="ALFILIATOR // WZ-GHOST — Studio Web, Aplikasi &amp; Keamanan">
@@ -378,6 +381,27 @@ body[data-fx="10"] .hero::before{background-image:linear-gradient(135deg,color-m
 .hud{letter-spacing:.2em}
 .out{line-height:1.65}
 
+#bgfx2{opacity:.6}
+.shfloat{position:fixed;right:11px;bottom:14px;z-index:150;width:36px;height:36px;border-radius:50%;
+  background:var(--panel2);border:1px solid var(--line2);color:var(--neon2);display:grid;place-items:center;
+  font-size:15px;font-weight:700;cursor:pointer}
+.shfloat:hover{background:color-mix(in srgb,var(--neon) 16%,transparent)}
+.fxprev{height:44px;border:1px solid var(--line);border-radius:var(--r);margin-top:6px;position:relative;overflow:hidden;
+  background:var(--bg)}
+.fxprev i{position:absolute;inset:-30%;display:block}
+.fxprev[data-p="1"] i{background-image:linear-gradient(color-mix(in srgb,var(--neon) 45%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--neon) 45%,transparent) 1px,transparent 1px);background-size:20px 20px;animation:fxA 6s linear infinite}
+.fxprev[data-p="2"] i{background-image:radial-gradient(circle,color-mix(in srgb,var(--neon) 80%,transparent) 2px,transparent 2.4px);background-size:16px 16px;animation:fxA 12s linear infinite}
+.fxprev[data-p="3"] i{background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--neon) 60%,transparent) 0 1px,transparent 1px 4px);background-size:70px 100%;animation:fxC 1.6s linear infinite}
+.fxprev[data-p="4"] i{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--neon) 45%,transparent) 0 1px,transparent 1px 4px);animation:fxB 3s linear infinite}
+.fxprev[data-p="5"] i{background-image:repeating-linear-gradient(45deg,color-mix(in srgb,var(--neon) 55%,transparent) 0 1px,transparent 1px 12px),repeating-linear-gradient(-45deg,color-mix(in srgb,var(--neon) 30%,transparent) 0 1px,transparent 1px 12px);animation:fxA 9s linear infinite}
+.fxprev[data-p="6"] i{background:conic-gradient(from 0deg,transparent 0 280deg,color-mix(in srgb,var(--neon) 50%,transparent) 330deg,transparent 360deg);animation:fxD 4s linear infinite}
+.fxprev[data-p="7"] i{background-image:repeating-radial-gradient(circle at 50% 50%,color-mix(in srgb,var(--neon) 55%,transparent) 0 1px,transparent 1px 14px);animation:fxE 2s ease-in-out infinite}
+.fxprev[data-p="8"] i{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--neon) 65%,transparent) 0 2px,transparent 2px 7px);animation:fxB 2s linear infinite}
+.fxprev[data-p="9"] i{background-image:radial-gradient(color-mix(in srgb,var(--neon) 90%,transparent) 1.4px,transparent 1.8px);background-size:10px 10px;animation:fxA 5s linear infinite,fxE 1.6s ease-in-out infinite}
+.fxprev[data-p="10"] i{background-image:linear-gradient(135deg,color-mix(in srgb,var(--neon) 50%,transparent) 25%,transparent 25%,transparent 50%,color-mix(in srgb,var(--neon) 50%,transparent) 50%,color-mix(in srgb,var(--neon) 50%,transparent) 75%,transparent 75%);background-size:18px 18px;animation:fxA 7s linear infinite}
+body[data-fx="2"] #bgfx2,body[data-fx="2"] .hero::before{opacity:.55}
+body[data-fx="3"] #bgfx2{opacity:.5}
+
 </style>
 </head><body>
 <header class="nav" id="nav"></header>
@@ -416,7 +440,7 @@ window.onerror=function(m,s,l){
   try{var raw=localStorage.getItem('wz.cfg');if(raw){var o=JSON.parse(raw);Object.keys(CFG).forEach(function(k){if(o[k]!==undefined&&o[k]!==null)CFG[k]=o[k]})}}catch(e){}
   CFG.vol=+CFG.vol||35;CFG.motion=+CFG.motion||70;
   if(isNaN(CFG.vol))CFG.vol=35;if(isNaN(CFG.motion))CFG.motion=70;
-  try{if(+localStorage.getItem('wz.v')!==7){CFG.anim=true;CFG.net=true;CFG.voice=true;CFG.fx=CFG.fx||'1';localStorage.setItem('wz.v',7)}}catch(e){}
+  try{if(+localStorage.getItem('wz.v')!==8){CFG.anim=true;CFG.net=true;CFG.voice=true;CFG.fx=CFG.fx||'1';localStorage.setItem('wz.v',8)}}catch(e){}
   function save(){try{localStorage.setItem('wz.cfg',JSON.stringify(CFG))}catch(e){}}
   document.body.setAttribute('data-c',CFG.c||'green');
   document.body.setAttribute('data-skin',CFG.skin||'neon');
@@ -635,13 +659,25 @@ window.onerror=function(m,s,l){
   }catch(e){}
   try{
     var ft=document.createElement('footer');ft.className='foot';
-    ft.innerHTML='<div class="footlinks"><a href="radar.html">Radar</a><a href="pdp.html">UU PDP</a><a href="komunitas.html">Komunitas</a><a href="diskusi.html">Diskusi</a><a href="about.html">Tentang</a><a href="faq.html">FAQ</a><a href="terms.html">Syarat</a><a href="privacy.html">Privasi</a><a href="contact.html">Kontak</a></div>'
+    ft.innerHTML='<div class="footlinks"><a href="pasang.html">Pasang</a><a href="radar.html">Radar</a><a href="pdp.html">UU PDP</a><a href="komunitas.html">Komunitas</a><a href="diskusi.html">Diskusi</a><a href="about.html">Tentang</a><a href="faq.html">FAQ</a><a href="terms.html">Syarat</a><a href="privacy.html">Privasi</a><a href="contact.html">Kontak</a></div>'
       +'<div>ALFILIATOR // WZ-GHOST · Secured by NeuralShield · SOC 2 in progress · Privacy-first</div>';
     document.body.appendChild(ft);
     var wa=document.createElement('a');wa.className='wafloat';wa.href='https://wa.me/6281292442362';
     wa.target='_blank';wa.rel='noopener';wa.textContent='WA';wa.title='WhatsApp';
     document.body.appendChild(wa);
     if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
+    var sh=document.createElement('a');sh.className='shfloat';sh.href='pasang.html';
+    sh.textContent='↓';sh.title='Pasang aplikasi';document.body.appendChild(sh);
+    if(navigator.share){
+      var shr=document.createElement('button');shr.className='shfloat sh2';shr.textContent='⇪';
+      shr.title='Bagikan';shr.style.bottom='96px';
+      shr.onclick=function(){navigator.share({title:document.title,url:location.href}).catch(function(){})};
+      document.body.appendChild(shr);
+    }
+    if(matchMedia('(display-mode: standalone)').matches){
+      sh.style.display='none';
+      if(shr)shr.style.bottom='54px';
+    }
   }catch(e){}
   try{
     var V=+(localStorage.getItem('wz.visits')||0);
@@ -672,6 +708,19 @@ window.onerror=function(m,s,l){
       setTimeout(function(){say('Selamat datang di ALFILIATOR')},900);
     }
   }catch(e){}
+  window.DEF=null;
+  window.addEventListener('beforeinstallprompt',function(e){
+    e.preventDefault();window.DEF=e;
+    var n=document.getElementById('instNote');
+    if(n)n.textContent='Perangkat mendukung. Tekan tombol di atas.';
+  });
+  window.doInstall=async function(){
+    if(!window.DEF){toast('Gunakan menu peramban');return}
+    window.DEF.prompt();
+    var r=await window.DEF.userChoice;
+    toast(r.outcome==='accepted'?'Dipasang':'Dibatalkan');
+    window.DEF=null;
+  };
   setInterval(function(){var c=$('cpu');if(c)c.textContent=(38+Math.floor(Math.random()*12))+'%'},1700);
   try{
     var COLORS=['green','cyan','lime','amber','orange','rose','crimson','magenta','violet','ice','teal','white','blue','sky','emerald','mint','fuchsia','pink','indigo','gold','copper','steel','acid'];
@@ -704,6 +753,7 @@ window.onerror=function(m,s,l){
       +'<div class="grp"><b>ANIMASI LATAR</b><div class="sk" id="fxs">'
       +['1','2','3','4','5','6','7','8','9','10'].map(function(n){
         return '<button data-fx="'+n+'"'+(CFG.fx===n?' class="on"':'')+'>'+n+'</button>'}).join('')+'</div>'
+      +'<div class="fxprev" data-p="'+(CFG.fx||'1')+'" id="fxprev"><i></i></div>'
       +'<div class="tg" style="margin-top:6px"><span>Latar penuh</span><button id="tgAnim2" class="'+(CFG.anim?'on':'')+'">'+(CFG.anim?'on':'off')+'</button></div></div>'
       +'<div class="grp"><b>WARNA BEBAS</b><div class="colwrap"><input type="color" id="freeCol" value="'+HEX[CFG.c]||'#4ade80'+'"></div></div>'
       +'<div class="grp"><b>SUARA</b><button class="btn wide" id="snd">'+(CFG.sound?'Aktif':'Mati')+'</button>'
@@ -752,7 +802,8 @@ window.onerror=function(m,s,l){
     $('vlang').onchange=function(){CFG.vLang=this.value;CFG.vName='';pickVoice();fillVoices();save();say('Bahasa suara diatur')};
     all('#fxs button',dr).forEach(function(b){b.onclick=function(){
       CFG.fx=b.dataset.fx;document.body.setAttribute('data-fx',CFG.fx);save();sfx.ok();
-      all('#fxs button',dr).forEach(function(x){x.classList.remove('on')});b.classList.add('on')}});
+      all('#fxs button',dr).forEach(function(x){x.classList.remove('on')});b.classList.add('on');
+      var pv=$('fxprev');if(pv)pv.setAttribute('data-p',CFG.fx)}});
     $('tgAnim2').onclick=function(){CFG.anim=!CFG.anim;this.textContent=CFG.anim?'on':'off';
       this.classList.toggle('on',CFG.anim);save();var b2=$('bgfx2');if(b2)b2.style.display=CFG.anim?'':'none'};
     $('freeCol').oninput=function(){
