@@ -2,6 +2,14 @@
 <main class="wrap">
 <h1 class="pageh">Device <em>Guard</em></h1>
 <p class="sub">Periksa perangkat sendiri atau perangkat tamu. Semua lokal, tidak ada berkas diunggah.</p>
+<div class="panel">
+<div class="ph">Pemindai perangkat · 3D</div>
+<div class="scanwrap"><canvas id="scan3d"></canvas>
+<div class="scanhud"><span id="osName">menunggu</span><span id="osForm">—</span></div></div>
+<div class="sbtn" style="margin-top:7px"><button class="btn solid" onclick="detectDevice()">Pindai perangkat</button><button class="btn" onclick="copySpec()">Salin spesifikasi</button></div>
+<div class="out" id="specOut">Belum dipindai.</div>
+</div>
+
 <div class="panel"><div class="ph">1 · Audit perangkat</div>
 <button class="btn solid" onclick="auditDevice()">Periksa sekarang</button>
 <div class="out" id="auditOut">Belum diperiksa.</div><div class="note" id="auditScore">—</div></div>

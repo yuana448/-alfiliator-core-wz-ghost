@@ -50,7 +50,8 @@ for f in src/body/*.html; do
         printf '<script>\n'; cat src/security.js; printf '\n</script>\n' ;;
       device.html)
         printf '<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>\n'
-        printf '<script>\n'; cat src/device.js; printf '\n</script>\n' ;;
+        printf '<script>\n'; cat src/device.js; printf '\n</script>\n'
+        printf '<script>\n'; cat src/pindai.js; printf '\n</script>\n' ;;
       ai.html)
         printf '<script>\n'; cat src/ai.js; printf '\n</script>\n' ;;
     esac
