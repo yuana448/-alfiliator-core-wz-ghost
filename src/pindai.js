@@ -147,16 +147,7 @@
     requestAnimationFrame(draw);
   }
   build('hex');draw();
-  (function auto(){
-    var r=classify();
-    OS=r.os;FORM=r.form;MODEL=modelFor(r.os,r.form);
-    build(MODEL);
-    var n=document.getElementById('osName'),f=document.getElementById('osForm');
-    if(n)n.textContent=LABEL[r.os]||'tidak dikenal';
-    if(f)f.textContent=r.form;
-    var st=document.getElementById('stg');
-    if(st)st.textContent='perangkat dikenali · tekan pindai';
-  })();
+
 
   function classify(){
     var ua=navigator.userAgent||'';
@@ -275,4 +266,17 @@
     if(t.indexOf('—')<0&&!t){toast('Pindai dulu');return}
     copyText(t);
   };
+
+  (function auto(){
+    try{
+      var r=classify();
+      OS=r.os;FORM=r.form;MODEL=modelFor(r.os,r.form);
+      build(MODEL);
+      var n=document.getElementById('osName'),f=document.getElementById('osForm');
+      if(n)n.textContent=LABEL[r.os]||'tidak dikenal';
+      if(f)f.textContent=r.form;
+      var st=document.getElementById('stg');
+      if(st)st.textContent='perangkat dikenali · tekan pindai';
+    }catch(e){}
+  })();
 })();
