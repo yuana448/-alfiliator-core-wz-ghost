@@ -65,39 +65,85 @@
     var d=z+7.4,f=430/d;
     return [W/2+x*f,H*.62-(v[1]-1)*f,d];
   }
+  var PART=[];
+  for(var i=0;i<26;i++)PART.push({x:(Math.random()-.5)*2.4,y:Math.random()*2.2,z:(Math.random()-.5)*2.4,s:Math.random()*.012+.004});
+  var ENT=0,RING=0;
+  function bracket(x,y,dx,dy){
+    var L=16;
+    ctx.beginPath();
+    ctx.moveTo(x+dx*L,y);ctx.lineTo(x,y);ctx.lineTo(x,y+dy*L);ctx.stroke();
+  }
   function draw(){
     if(!W){size();requestAnimationFrame(draw);return}
-    T+=.012;
+    T+=.012;RING+=.02;
+    if(ENT<1)ENT=Math.min(1,ENT+.03);
     var col=(getComputedStyle(document.body).getPropertyValue('--neon')||'#4ade80').trim()||'#4ade80';
     ctx.clearRect(0,0,W,H);
-    ctx.strokeStyle=col;ctx.globalAlpha=.12;
-    for(var g=-4;g<=4;g++){var x0=W/2+g*W*.1;ctx.beginPath();ctx.moveTo(x0,H*.62);ctx.lineTo(W/2+g*W*.4,H);ctx.stroke()}
+
+    ctx.globalAlpha=.12;ctx.strokeStyle=col;ctx.lineWidth=1;
+    for(var g=-4;g<=4;g++){var x0=W/2+g*W*.1;ctx.beginPath();ctx.moveTo(x0,H*.62);ctx.lineTo(W/2+g*W*.42,H);ctx.stroke()}
     for(var l=0;l<7;l++){var y=H*.62+(H*.38)*Math.pow(l/7,1.9);ctx.beginPath();ctx.moveTo(0,y);ctx.lineTo(W,y);ctx.stroke()}
-    var ry=Math.sin(T)*.55;
-    var bob=Math.sin(T*1.6)*.05;
-    var P=V.map(function(v){return proj([v[0],v[1]+bob,v[2]],ry)});
+
+    ctx.globalAlpha=.3;ctx.strokeStyle=col;
+    var cxp=W/2,cyp=H*.9;
+    for(var r=0;r<2;r++){
+      var rr=54+r*22,ry2=rr*.22;
+      ctx.beginPath();
+      ctx.ellipse(cxp,cyp,rr,ry2,RING*(r%2?-.4:.4),0,7);
+      ctx.stroke();
+    }
+    ctx.globalAlpha=1;
+
+    var ry=Math.sin(T)*.62;
+    var bob=Math.sin(T*1.7)*.05;
+    var sc=.72+.28*ENT;
+    var P=V.map(function(v){
+      var p=proj([v[0]*sc,v[1]*sc+bob+ (1-ENT)*-.4,v[2]*sc],ry);
+      return p;
+    });
     var list=F.map(function(f){var s=0;f.forEach(function(i){s+=P[i][2]});return {f:f,z:s/f.length}});
     list.sort(function(a,b){return b.z-a.z});
-    ctx.globalAlpha=1;
+
     list.forEach(function(o){
       var p=o.f.map(function(i){return P[i]});
+      var depth=Math.min(1,Math.max(0,(o.z-6.2)/2.6));
       ctx.beginPath();ctx.moveTo(p[0][0],p[0][1]);
       for(var k=1;k<p.length;k++)ctx.lineTo(p[k][0],p[k][1]);
       ctx.closePath();
-      ctx.fillStyle='#06110c';ctx.globalAlpha=.92;ctx.fill();
-      ctx.globalAlpha=.9;ctx.strokeStyle=col;ctx.lineWidth=1;ctx.stroke();
+      ctx.fillStyle='#04100a';ctx.globalAlpha=.95;ctx.fill();
+      ctx.globalAlpha=.35+.55*depth;
+      ctx.strokeStyle=col;ctx.lineWidth=.85+.5*depth;
+      ctx.shadowColor=col;ctx.shadowBlur=6*depth;
+      ctx.stroke();ctx.shadowBlur=0;
     });
     ctx.globalAlpha=1;
-    SWEEP+=1.6;
-    if(SWEEP>H)SWEEP=-20;
-    var gy=SWEEP;
-    var gr=ctx.createLinearGradient(0,gy-14,0,gy+14);
-    gr.addColorStop(0,'transparent');gr.addColorStop(.5,col);gr.addColorStop(1,'transparent');
-    ctx.globalAlpha=.35;ctx.fillStyle=gr;ctx.fillRect(0,gy-14,W,28);
+
+    PART.forEach(function(p){
+      p.y+=p.s;
+      if(p.y>2.4){p.y=-.1;p.x=(Math.random()-.5)*2.4;p.z=(Math.random()-.5)*2.4}
+      var q=proj([p.x,p.y,p.z],ry);
+      ctx.globalAlpha=.35*(1-p.y/2.6);
+      ctx.fillStyle=col;ctx.beginPath();ctx.arc(q[0],q[1],1.2,0,7);ctx.fill();
+    });
     ctx.globalAlpha=1;
+
+    SWEEP+=1.9;
+    if(SWEEP>H+30)SWEEP=-30;
+    var gr=ctx.createLinearGradient(0,SWEEP-18,0,SWEEP+18);
+    gr.addColorStop(0,'transparent');gr.addColorStop(.5,col);gr.addColorStop(1,'transparent');
+    ctx.globalAlpha=.28;ctx.fillStyle=gr;ctx.fillRect(0,SWEEP-18,W,36);
+    ctx.globalAlpha=.5;ctx.strokeStyle=col;ctx.beginPath();
+    ctx.moveTo(0,SWEEP);ctx.lineTo(W,SWEEP);ctx.stroke();
+    ctx.globalAlpha=1;
+
     var sh=proj([0,0,0],ry);
-    ctx.globalAlpha=.3;ctx.fillStyle='#000';
-    ctx.beginPath();ctx.ellipse(sh[0],H*.92,70,9,0,0,7);ctx.fill();ctx.globalAlpha=1;
+    ctx.globalAlpha=.32;ctx.fillStyle='#000';
+    ctx.beginPath();ctx.ellipse(sh[0],H*.92,74*sc,9*sc,0,0,7);ctx.fill();ctx.globalAlpha=1;
+
+    ctx.strokeStyle=col;ctx.lineWidth=1.4;ctx.globalAlpha=.55;
+    bracket(14,14,1,1);bracket(W-14,14,-1,1);bracket(14,H-14,1,-1);bracket(W-14,H-14,-1,-1);
+    ctx.globalAlpha=1;
+
     requestAnimationFrame(draw);
   }
   build('hex');draw();
@@ -131,7 +177,8 @@
   window.detectDevice=async function(){
     var r=classify();
     OS=r.os;FORM=r.form;MODEL=modelFor(r.os,r.form);
-    build(MODEL);sfx.success();
+    build(MODEL);ENT=0;sfx.success();
+    say('Memindai perangkat');
     document.getElementById('osName').textContent=LABEL[r.os]||'tidak dikenal';
     document.getElementById('osForm').textContent=r.form;
     var gl=document.createElement('canvas').getContext('webgl'),gpu='tidak terbaca';
@@ -154,6 +201,20 @@
       ['Bahasa',navigator.language],
       ['Platform',navigator.platform||'—']
     ];
+    var notes=[];
+    if(r.form==='desktop'&&navigator.maxTouchPoints>0)notes.push([0,'Layar sentuh aktif pada bentuk desktop']);
+    if(devicePixelRatio<1.5)notes.push([0,'Kepadatan layar rendah, teks bisa kurang tajam']);
+    if((navigator.hardwareConcurrency||8)<=4)notes.push([0,'Inti CPU terbatas untuk tugas berat']);
+    if(/swiftshader|software/i.test(gpu))notes.push([2,'Render GPU lunak, animasi bisa tersendat']);
+    if(/2g/.test((navigator.connection&&navigator.connection.effectiveType)||''))notes.push([0,'Jaringan lambat']);
+    if(!gpu||gpu==='tidak terbaca')notes.push([0,'WebGL dibatasi']);
+    var sc2=100-notes.reduce(function(a,x){return a+(x[0]===2?25:12)},0);
+    document.getElementById('verdict').innerHTML='<div style="margin-bottom:6px">Kelayakan: <b style="color:'+
+      (sc2>=75?'#4ade80':sc2>=50?'#fbbf24':'#ff6b6b')+'">'+sc2+'/100</b></div>'
+      +(notes.length?notes.map(function(x){var c=x[0]===2?'#ff6b6b':'#fbbf24';
+        return '<div style="color:'+c+'">· '+x[1]+'</div>'}).join(''):'<div style="color:#4ade80">· Tidak ada catatan</div>');
+    say((LABEL[r.os]||'Perangkat')+' terdeteksi. Kelayakan '+sc2+' dari 100.');
+
     document.getElementById('specOut').innerHTML=rows.map(function(x){
       return '<div style="display:flex;justify-content:space-between;gap:10px;padding:1px 0">'
         +'<span style="color:#5e8f74">'+x[0]+'</span><b style="text-align:right;word-break:break-all">'+x[1]+'</b></div>';
