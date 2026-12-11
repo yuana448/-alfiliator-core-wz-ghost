@@ -357,6 +357,18 @@ body[data-fx="10"] #bgfx2{background-image:linear-gradient(135deg,color-mix(in s
 .colwrap{display:flex;gap:6px;align-items:center}
 .colwrap input[type=color]{width:100%;height:26px}
 
+#bgfx2{opacity:.42}
+body[data-fx="1"] .hero::before{background-image:linear-gradient(color-mix(in srgb,var(--neon) 26%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--neon) 26%,transparent) 1px,transparent 1px);background-size:38px 38px;animation:drift 15s linear infinite}
+body[data-fx="2"] .hero::before{background-image:radial-gradient(circle,color-mix(in srgb,var(--neon) 60%,transparent) 2px,transparent 2.2px);background-size:26px 26px;animation:fxA 26s linear infinite}
+body[data-fx="3"] .hero::before{background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--neon) 45%,transparent) 0 1px,transparent 1px 4px);background-size:140px 100%;animation:fxC 2.2s linear infinite}
+body[data-fx="4"] .hero::before{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--neon) 34%,transparent) 0 1px,transparent 1px 5px);animation:fxB 7s linear infinite}
+body[data-fx="5"] .hero::before{background-image:repeating-linear-gradient(45deg,color-mix(in srgb,var(--neon) 40%,transparent) 0 1px,transparent 1px 22px),repeating-linear-gradient(-45deg,color-mix(in srgb,var(--neon) 24%,transparent) 0 1px,transparent 1px 22px);animation:fxA 28s linear infinite}
+body[data-fx="6"] .hero::before{background:conic-gradient(from 0deg,transparent 0 290deg,color-mix(in srgb,var(--neon) 34%,transparent) 330deg,transparent 360deg);animation:fxD 11s linear infinite}
+body[data-fx="7"] .hero::before{background-image:repeating-radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--neon) 38%,transparent) 0 1px,transparent 1px 40px);animation:fxE 5s ease-in-out infinite}
+body[data-fx="8"] .hero::before{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--neon) 46%,transparent) 0 2px,transparent 2px 9px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--neon) 20%,transparent) 0 1px,transparent 1px 100px);animation:fxB 4s linear infinite}
+body[data-fx="9"] .hero::before{background-image:radial-gradient(color-mix(in srgb,var(--neon) 70%,transparent) 1.4px,transparent 1.8px);background-size:16px 16px;animation:fxA 10s linear infinite,fxE 3s ease-in-out infinite}
+body[data-fx="10"] .hero::before{background-image:linear-gradient(135deg,color-mix(in srgb,var(--neon) 34%,transparent) 25%,transparent 25%,transparent 50%,color-mix(in srgb,var(--neon) 34%,transparent) 50%,color-mix(in srgb,var(--neon) 34%,transparent) 75%,transparent 75%);background-size:30px 30px;animation:fxA 18s linear infinite}
+
 </style>
 </head><body>
 <header class="nav" id="nav"></header>
@@ -393,7 +405,7 @@ window.onerror=function(m,s,l){
       +'<div class="navbtns"><a class="btn" href="dashboard.html">Launch App</a><button class="btn solid" id="cw" onclick="connectWallet()">Connect Wallet</button>'
       +'<button class="burger" onclick="document.getElementById(\'links\').classList.toggle(\'open\')">&#9776;</button></div>';
   }catch(e){}
-  var CFG={c:'green',skin:'neon',sound:true,vol:35,motion:70,hibp:'',venice:'',anim:true,net:true,car:false,cur:'IDR',voice:true,vPre:'tegas',vRate:1.12,vPitch:.5,vLang:'auto',fx:'1'};
+  var CFG={c:'green',skin:'neon',sound:true,vol:35,motion:70,hibp:'',venice:'',anim:true,net:true,car:false,cur:'IDR',voice:true,vPre:'tegas',vRate:1.12,vPitch:.5,vLang:'auto',vName:'',fx:'1'};
   try{var raw=localStorage.getItem('wz.cfg');if(raw){var o=JSON.parse(raw);Object.keys(CFG).forEach(function(k){if(o[k]!==undefined&&o[k]!==null)CFG[k]=o[k]})}}catch(e){}
   CFG.vol=+CFG.vol||35;CFG.motion=+CFG.motion||70;
   if(isNaN(CFG.vol))CFG.vol=35;if(isNaN(CFG.motion))CFG.motion=70;
@@ -454,8 +466,11 @@ window.onerror=function(m,s,l){
     try{
       speechSynthesis.cancel();
       var u=new SpeechSynthesisUtterance(String(t));
-      if(VOICE)u.voice=VOICE;
-      u.lang=(VOICE&&VOICE.lang)||(CFG.vLang==='auto'?(navigator.language||'id-ID'):CFG.vLang);
+      var sel=null;
+      try{if(CFG.vName){var vs=speechSynthesis.getVoices()||[];
+        sel=vs.filter(function(v){return v.name===CFG.vName})[0]||null}}catch(e){}
+      if(sel)u.voice=sel;else if(VOICE)u.voice=VOICE;
+      u.lang=(sel&&sel.lang)||(VOICE&&VOICE.lang)||(CFG.vLang==='auto'?(navigator.language||'id-ID'):CFG.vLang);
       u.rate=+CFG.vRate||1.12;u.pitch=+CFG.vPitch||.5;
       u.volume=Math.min(1,(CFG.vol||35)/45);
       speechSynthesis.speak(u);
@@ -651,7 +666,8 @@ window.onerror=function(m,s,l){
         return '<button data-vp="'+x+'"'+(CFG.vPre===x?' class="on"':'')+'>'+x+'</button>'}).join('')+'</div>'
       +'<label style="margin-top:6px">Nada <span id="pv">'+CFG.vPitch+'</span></label><input type="range" id="vp" min="0" max="150" value="'+Math.round(CFG.vPitch*100)+'">'
       +'<label>Kecepatan <span id="rv">'+CFG.vRate+'</span></label><input type="range" id="vr" min="60" max="180" value="'+Math.round(CFG.vRate*100)+'">'
-      +'<label style="margin-top:6px">Bahasa</label><select id="vlang">'
+      +'<label style="margin-top:6px">Suara terpasang</label><select id="vvoice"></select>'
+      +'<label>Bahasa</label><select id="vlang">'
       +[['auto','Otomatis (negara)'],['id-ID','Indonesia'],['en-US','Inggris'],['ms-MY','Melayu'],['ar-SA','Arab'],['zh-CN','Mandarin'],['ja-JP','Jepang'],['es-ES','Spanyol']].map(function(x){
         return '<option value="'+x[0]+'"'+(CFG.vLang===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select>'
       +'<button class="btn wide" id="vtest">Uji suara</button></div>'
@@ -692,7 +708,18 @@ window.onerror=function(m,s,l){
       $('pv').textContent=CFG.vPitch;$('rv').textContent=CFG.vRate;save();say('Nada '+CFG.vPre+' aktif')}});
     $('vp').oninput=function(){CFG.vPitch=+this.value/100;$('pv').textContent=CFG.vPitch;save()};
     $('vr').oninput=function(){CFG.vRate=+this.value/100;$('rv').textContent=CFG.vRate;save()};
-    $('vlang').onchange=function(){CFG.vLang=this.value;pickVoice();save();say('Bahasa suara diatur')};
+    function fillVoices(){
+      var sel=$('vvoice');if(!sel)return;
+      var vs=[];
+      try{vs=speechSynthesis.getVoices()||[]}catch(e){}
+      sel.innerHTML='<option value="">Otomatis</option>'+vs.map(function(v){
+        return '<option value="'+v.name.replace(/"/g,'')+'"'+(CFG.vName===v.name?' selected':'')+'>'
+          +v.name+' · '+v.lang+'</option>'}).join('');
+    }
+    fillVoices();
+    if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=fillVoices;
+    $('vvoice').onchange=function(){CFG.vName=this.value;save();say('Suara dipilih')};
+    $('vlang').onchange=function(){CFG.vLang=this.value;CFG.vName='';pickVoice();fillVoices();save();say('Bahasa suara diatur')};
     all('#fxs button',dr).forEach(function(b){b.onclick=function(){
       CFG.fx=b.dataset.fx;document.body.setAttribute('data-fx',CFG.fx);save();sfx.ok();
       all('#fxs button',dr).forEach(function(x){x.classList.remove('on')});b.classList.add('on')}});

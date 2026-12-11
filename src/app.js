@@ -14,7 +14,7 @@ window.onerror=function(m,s,l){
       +'<div class="navbtns"><a class="btn" href="dashboard.html">Launch App</a><button class="btn solid" id="cw" onclick="connectWallet()">Connect Wallet</button>'
       +'<button class="burger" onclick="document.getElementById(\'links\').classList.toggle(\'open\')">&#9776;</button></div>';
   }catch(e){}
-  var CFG={c:'green',skin:'neon',sound:true,vol:35,motion:70,hibp:'',venice:'',anim:true,net:true,car:false,cur:'IDR',voice:true,vPre:'tegas',vRate:1.12,vPitch:.5,vLang:'auto',fx:'1'};
+  var CFG={c:'green',skin:'neon',sound:true,vol:35,motion:70,hibp:'',venice:'',anim:true,net:true,car:false,cur:'IDR',voice:true,vPre:'tegas',vRate:1.12,vPitch:.5,vLang:'auto',vName:'',fx:'1'};
   try{var raw=localStorage.getItem('wz.cfg');if(raw){var o=JSON.parse(raw);Object.keys(CFG).forEach(function(k){if(o[k]!==undefined&&o[k]!==null)CFG[k]=o[k]})}}catch(e){}
   CFG.vol=+CFG.vol||35;CFG.motion=+CFG.motion||70;
   if(isNaN(CFG.vol))CFG.vol=35;if(isNaN(CFG.motion))CFG.motion=70;
@@ -75,8 +75,11 @@ window.onerror=function(m,s,l){
     try{
       speechSynthesis.cancel();
       var u=new SpeechSynthesisUtterance(String(t));
-      if(VOICE)u.voice=VOICE;
-      u.lang=(VOICE&&VOICE.lang)||(CFG.vLang==='auto'?(navigator.language||'id-ID'):CFG.vLang);
+      var sel=null;
+      try{if(CFG.vName){var vs=speechSynthesis.getVoices()||[];
+        sel=vs.filter(function(v){return v.name===CFG.vName})[0]||null}}catch(e){}
+      if(sel)u.voice=sel;else if(VOICE)u.voice=VOICE;
+      u.lang=(sel&&sel.lang)||(VOICE&&VOICE.lang)||(CFG.vLang==='auto'?(navigator.language||'id-ID'):CFG.vLang);
       u.rate=+CFG.vRate||1.12;u.pitch=+CFG.vPitch||.5;
       u.volume=Math.min(1,(CFG.vol||35)/45);
       speechSynthesis.speak(u);
@@ -272,7 +275,8 @@ window.onerror=function(m,s,l){
         return '<button data-vp="'+x+'"'+(CFG.vPre===x?' class="on"':'')+'>'+x+'</button>'}).join('')+'</div>'
       +'<label style="margin-top:6px">Nada <span id="pv">'+CFG.vPitch+'</span></label><input type="range" id="vp" min="0" max="150" value="'+Math.round(CFG.vPitch*100)+'">'
       +'<label>Kecepatan <span id="rv">'+CFG.vRate+'</span></label><input type="range" id="vr" min="60" max="180" value="'+Math.round(CFG.vRate*100)+'">'
-      +'<label style="margin-top:6px">Bahasa</label><select id="vlang">'
+      +'<label style="margin-top:6px">Suara terpasang</label><select id="vvoice"></select>'
+      +'<label>Bahasa</label><select id="vlang">'
       +[['auto','Otomatis (negara)'],['id-ID','Indonesia'],['en-US','Inggris'],['ms-MY','Melayu'],['ar-SA','Arab'],['zh-CN','Mandarin'],['ja-JP','Jepang'],['es-ES','Spanyol']].map(function(x){
         return '<option value="'+x[0]+'"'+(CFG.vLang===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select>'
       +'<button class="btn wide" id="vtest">Uji suara</button></div>'
@@ -313,7 +317,18 @@ window.onerror=function(m,s,l){
       $('pv').textContent=CFG.vPitch;$('rv').textContent=CFG.vRate;save();say('Nada '+CFG.vPre+' aktif')}});
     $('vp').oninput=function(){CFG.vPitch=+this.value/100;$('pv').textContent=CFG.vPitch;save()};
     $('vr').oninput=function(){CFG.vRate=+this.value/100;$('rv').textContent=CFG.vRate;save()};
-    $('vlang').onchange=function(){CFG.vLang=this.value;pickVoice();save();say('Bahasa suara diatur')};
+    function fillVoices(){
+      var sel=$('vvoice');if(!sel)return;
+      var vs=[];
+      try{vs=speechSynthesis.getVoices()||[]}catch(e){}
+      sel.innerHTML='<option value="">Otomatis</option>'+vs.map(function(v){
+        return '<option value="'+v.name.replace(/"/g,'')+'"'+(CFG.vName===v.name?' selected':'')+'>'
+          +v.name+' · '+v.lang+'</option>'}).join('');
+    }
+    fillVoices();
+    if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=fillVoices;
+    $('vvoice').onchange=function(){CFG.vName=this.value;save();say('Suara dipilih')};
+    $('vlang').onchange=function(){CFG.vLang=this.value;CFG.vName='';pickVoice();fillVoices();save();say('Bahasa suara diatur')};
     all('#fxs button',dr).forEach(function(b){b.onclick=function(){
       CFG.fx=b.dataset.fx;document.body.setAttribute('data-fx',CFG.fx);save();sfx.ok();
       all('#fxs button',dr).forEach(function(x){x.classList.remove('on')});b.classList.add('on')}});
