@@ -350,3 +350,12 @@ body[data-fx="7"] .hero::before{background-image:repeating-radial-gradient(circl
 body[data-fx="8"] .hero::before{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--neon) 46%,transparent) 0 2px,transparent 2px 9px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--neon) 20%,transparent) 0 1px,transparent 1px 100px);animation:fxB 4s linear infinite}
 body[data-fx="9"] .hero::before{background-image:radial-gradient(color-mix(in srgb,var(--neon) 70%,transparent) 1.4px,transparent 1.8px);background-size:16px 16px;animation:fxA 10s linear infinite,fxE 3s ease-in-out infinite}
 body[data-fx="10"] .hero::before{background-image:linear-gradient(135deg,color-mix(in srgb,var(--neon) 34%,transparent) 25%,transparent 25%,transparent 50%,color-mix(in srgb,var(--neon) 34%,transparent) 50%,color-mix(in srgb,var(--neon) 34%,transparent) 75%,transparent 75%);background-size:30px 30px;animation:fxA 18s linear infinite}
+
+.scanwrap{border-color:var(--line2);box-shadow:0 0 0 1px color-mix(in srgb,var(--neon) 12%,transparent) inset,0 12px 40px -18px color-mix(in srgb,var(--neon) 40%,transparent)}
+.scanwrap:before{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;
+  background:repeating-linear-gradient(0deg,transparent 0 2px,color-mix(in srgb,var(--neon) 5%,transparent) 2px 3px)}
+.panel{border-color:color-mix(in srgb,var(--neon) 22%,var(--line))}
+.btn{letter-spacing:.03em}
+.btn.solid{box-shadow:0 6px 18px -10px color-mix(in srgb,var(--neon) 70%,transparent)}
+.hud{letter-spacing:.2em}
+.out{line-height:1.65}

@@ -18,7 +18,7 @@ window.onerror=function(m,s,l){
   try{var raw=localStorage.getItem('wz.cfg');if(raw){var o=JSON.parse(raw);Object.keys(CFG).forEach(function(k){if(o[k]!==undefined&&o[k]!==null)CFG[k]=o[k]})}}catch(e){}
   CFG.vol=+CFG.vol||35;CFG.motion=+CFG.motion||70;
   if(isNaN(CFG.vol))CFG.vol=35;if(isNaN(CFG.motion))CFG.motion=70;
-  try{if(+localStorage.getItem('wz.v')!==6){CFG.anim=true;CFG.net=true;localStorage.setItem('wz.v',6)}}catch(e){}
+  try{if(+localStorage.getItem('wz.v')!==7){CFG.anim=true;CFG.net=true;CFG.voice=true;CFG.fx=CFG.fx||'1';localStorage.setItem('wz.v',7)}}catch(e){}
   function save(){try{localStorage.setItem('wz.cfg',JSON.stringify(CFG))}catch(e){}}
   document.body.setAttribute('data-c',CFG.c||'green');
   document.body.setAttribute('data-skin',CFG.skin||'neon');
@@ -70,10 +70,11 @@ window.onerror=function(m,s,l){
     pickVoice();
     speechSynthesis.onvoiceschanged=pickVoice;
   }
-  window.say=function(t){
-    if(!CFG.voice||!('speechSynthesis' in window))return;
+  var Q=[],SPK=false,UNLOCK=false;
+  function pump(){
+    if(SPK||!Q.length)return;
+    var t=Q.shift();
     try{
-      speechSynthesis.cancel();
       var u=new SpeechSynthesisUtterance(String(t));
       var sel=null;
       try{if(CFG.vName){var vs=speechSynthesis.getVoices()||[];
@@ -82,9 +83,31 @@ window.onerror=function(m,s,l){
       u.lang=(sel&&sel.lang)||(VOICE&&VOICE.lang)||(CFG.vLang==='auto'?(navigator.language||'id-ID'):CFG.vLang);
       u.rate=+CFG.vRate||1.12;u.pitch=+CFG.vPitch||.5;
       u.volume=Math.min(1,(CFG.vol||35)/45);
+      u.onend=u.onerror=function(){SPK=false;pump()};
+      SPK=true;
+      if(speechSynthesis.paused)speechSynthesis.resume();
       speechSynthesis.speak(u);
-    }catch(e){}
+    }catch(e){SPK=false}
+  }
+  window.sayLine=function(t){
+    if(!CFG.voice||!('speechSynthesis' in window))return;
+    Q.push(String(t));pump();
   };
+  window.say=function(t){
+    if(!CFG.voice||!('speechSynthesis' in window))return;
+    Q=[];SPK=false;
+    try{speechSynthesis.cancel()}catch(e){}
+    setTimeout(function(){Q.push(String(t));pump()},60);
+  };
+  document.addEventListener('pointerdown',function(){
+    if(UNLOCK||!('speechSynthesis' in window))return;
+    UNLOCK=true;
+    try{
+      var u=new SpeechSynthesisUtterance(' ');
+      u.volume=0;speechSynthesis.speak(u);
+      if(speechSynthesis.paused)speechSynthesis.resume();
+    }catch(e){}
+  },{once:true});
   window.sfx={
     ok:function(){beep(720,.09);setTimeout(function(){beep(960,.08)},70)},
     err:function(){beep(170,.16,.05,'sawtooth')},
