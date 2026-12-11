@@ -33,6 +33,10 @@ for f in src/body/*.html; do
       apps.html)
         printf '<script>\n'; cat src/data.js; printf '\n</script>\n'
         printf '<script>\n'; cat src/apps.js; printf '\n</script>\n' ;;
+      komunitas.html)
+        printf '<script>\n'; cat src/rooms.js; printf '\n</script>\n' ;;
+      diskusi.html)
+        printf '<script>\n'; cat src/discuss.js; printf '\n</script>\n' ;;
       roadmap.html)
         printf '<script>\n'; cat src/roadmap.js; printf '\n</script>\n' ;;
       tools.html)

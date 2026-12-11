@@ -1,0 +1,12 @@
+<header class="nav" id="nav"></header>
+<main class="wrap narrow">
+<h1 class="pageh">Ruang <em>Diskusi</em></h1>
+<p class="sub">Papan terbuka. Pesan tersimpan di perangkatmu, jadi hanya terlihat olehmu sampai dibagikan.</p>
+<div class="panel">
+  <label for="dn">Nama</label><input id="dn" placeholder="namamu" maxlength="24">
+  <label for="dt">Pesan</label><textarea id="dt" rows="3" maxlength="600" placeholder="tulis sesuatu yang berguna…"></textarea>
+  <div class="sbtn"><button class="btn solid" onclick="postMsg()">Kirim</button><button class="btn" onclick="clearMsgs()">Hapus semua</button></div>
+  <div class="note" id="dc">0 pesan</div>
+</div>
+<div class="disc" id="disc"></div>
+</main>
