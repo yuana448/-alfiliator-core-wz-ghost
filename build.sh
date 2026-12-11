@@ -37,6 +37,10 @@ for f in src/body/*.html; do
         printf '<script>\n'; cat src/rooms.js; printf '\n</script>\n' ;;
       diskusi.html)
         printf '<script>\n'; cat src/discuss.js; printf '\n</script>\n' ;;
+      radar.html)
+        printf '<script>\n'; cat src/radar.js; printf '\n</script>\n' ;;
+      pdp.html)
+        printf '<script>\n'; cat src/pdp.js; printf '\n</script>\n' ;;
       roadmap.html)
         printf '<script>\n'; cat src/roadmap.js; printf '\n</script>\n' ;;
       tools.html)
@@ -55,7 +59,7 @@ for f in src/body/*.html; do
   } > "docs/$n"
 done
 cat > docs/manifest.webmanifest <<'M_EOF'
-{"name":"ALFILIATOR","short_name":"ALFILIATOR","start_url":"./","display":"standalone","background_color":"#04070a","theme_color":"#04070a"}
+{"name":"ALFILIATOR","short_name":"ALFILIATOR","start_url":"./","display":"standalone","background_color":"#04070a","theme_color":"#04070a","icons":[{"src":"icon.svg","sizes":"any","type":"image/svg+xml","purpose":"any maskable"}]}
 M_EOF
 cat > docs/robots.txt <<'X_EOF'
 User-agent: *

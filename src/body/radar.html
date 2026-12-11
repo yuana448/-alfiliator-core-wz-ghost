@@ -1,0 +1,42 @@
+<header class="nav" id="nav"></header>
+<main class="wrap">
+<h1 class="pageh">Radar <em>Kebocoran</em></h1>
+<p class="sub">Semua uji paparan dalam satu tempat. Skor dihitung dari hasil nyata, laporan bisa diunduh.</p>
+
+<div class="panel"><div class="ph">Skor paparan</div>
+<div class="bar"><i id="gbar" style="width:0"></i></div>
+<div class="row"><span id="glbl">Belum ada uji</span><b id="gsc">—</b></div>
+<div class="note">Semakin tinggi skor, semakin aman</div></div>
+
+<div class="panel"><div class="ph">1 · Sandi</div>
+<input id="rPw" type="password" oninput="pwStrength()" autocomplete="off">
+<div class="out" id="rPwOut">—</div>
+<div class="sbtn"><button class="btn solid" onclick="pwBreach()">Cek kebocoran</button><button class="btn" onclick="genStrong()">Buat sandi kuat</button></div></div>
+
+<div class="panel"><div class="ph">2 · Email</div>
+<input id="rEm" type="email" placeholder="nama@domain.com">
+<button class="btn solid" onclick="emCheck()">Cek email</button>
+<div class="out" id="rEmOut">—</div>
+<div class="note">Butuh kunci HIBP di pengaturan</div></div>
+
+<div class="panel"><div class="ph">3 · Domain</div>
+<input id="rDom" placeholder="domain.com">
+<button class="btn solid" onclick="domCheck()">Audit email domain</button>
+<div class="out" id="rDomOut">—</div></div>
+
+<div class="panel"><div class="ph">4 · URL mencurigakan</div>
+<input id="rUrl" placeholder="https://contoh.klaim-hadiah.biz/login">
+<button class="btn solid" onclick="urlCheck()">Analisis URL</button>
+<div class="out" id="rUrlOut">—</div></div>
+
+<div class="panel"><div class="ph">5 · Kebocoran jaringan</div>
+<button class="btn solid" onclick="ipLeak()">Uji WebRTC</button>
+<div class="out" id="rIpOut">—</div></div>
+
+<div class="panel"><div class="ph">Daftar pantau</div>
+<div class="searchbar"><input id="wVal" placeholder="email, domain, atau URL"><button class="btn" onclick="wAdd()">Tambah</button></div>
+<div id="wList" class="out">Kosong.</div>
+<div class="sbtn" style="margin-top:7px"><button class="btn solid" onclick="wRun()">Periksa ulang</button><button class="btn" onclick="dlReport()">Unduh laporan</button></div></div>
+
+<div class="panel"><div class="ph">Tindakan</div><div class="out" id="fix">Uji dulu di atas.</div></div>
+</main>
