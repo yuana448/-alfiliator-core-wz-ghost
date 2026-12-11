@@ -17,7 +17,7 @@ for f in src/body/*.html; do
     printf '<meta property="og:title" content="ALFILIATOR // WZ-GHOST — Studio Web, Aplikasi &amp; Keamanan">\n'
     printf '<meta property="og:description" content="Web, aplikasi, keamanan siber, dan otomasi. 50 produk siap dipesan.">\n'
     printf '<meta property="og:url" content="https://yuana448.github.io/-alfiliator-core-wz-ghost/">\n'
-    printf '<meta property="og:image" content="https://yuana448.github.io/-alfiliator-core-wz-ghost/og.png">\n'
+    printf '<meta property="og:image" content="https://yuana448.github.io/-alfiliator-core-wz-ghost/og.jpg">\n'
     printf '<meta name="twitter:card" content="summary_large_image">\n'
     printf '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
     printf '<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">\n'
