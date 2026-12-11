@@ -310,3 +310,31 @@ body[data-c=acid]{--neon:#ccff00;--neon2:#e5ff80;--line:rgba(204,255,0,.16);--li
 .scanhud span:first-child{color:var(--neon2);letter-spacing:.12em;text-transform:uppercase}
 
 .acard .meta{font-size:8.5px;color:var(--dim);letter-spacing:.04em}
+
+#bgfx2{position:fixed;inset:-25%;z-index:0;pointer-events:none;opacity:.28}
+@keyframes fxA{to{transform:translate(-46px,-46px)}}
+@keyframes fxB{from{transform:translateY(0)}to{transform:translateY(-64px)}}
+@keyframes fxC{from{transform:translateX(0)}to{transform:translateX(-72px)}}
+@keyframes fxD{to{transform:rotate(360deg)}}
+@keyframes fxE{0%,100%{opacity:.15}50%{opacity:.45}}
+body[data-fx="1"] #bgfx2{background-image:linear-gradient(color-mix(in srgb,var(--neon) 40%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--neon) 40%,transparent) 1px,transparent 1px);background-size:46px 46px;animation:fxA 16s linear infinite}
+body[data-fx="2"] #bgfx2{background-image:radial-gradient(circle,color-mix(in srgb,var(--neon) 55%,transparent) 1.6px,transparent 1.7px);background-size:22px 22px;animation:fxA 30s linear infinite}
+body[data-fx="3"] #bgfx2{background-image:repeating-linear-gradient(90deg,color-mix(in srgb,var(--neon) 45%,transparent) 0 1px,transparent 1px 3px);background-size:120px 100%;animation:fxC 2.6s linear infinite}
+body[data-fx="4"] #bgfx2{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--neon) 30%,transparent) 0 1px,transparent 1px 4px);animation:fxB 9s linear infinite}
+body[data-fx="5"] #bgfx2{background-image:repeating-linear-gradient(45deg,color-mix(in srgb,var(--neon) 35%,transparent) 0 1px,transparent 1px 26px),repeating-linear-gradient(-45deg,color-mix(in srgb,var(--neon) 22%,transparent) 0 1px,transparent 1px 26px);animation:fxA 34s linear infinite}
+body[data-fx="6"] #bgfx2{background:conic-gradient(from 0deg,transparent 0 300deg,color-mix(in srgb,var(--neon) 26%,transparent) 340deg,transparent 360deg);animation:fxD 14s linear infinite;opacity:.22}
+body[data-fx="7"] #bgfx2{background-image:repeating-radial-gradient(circle at 50% 60%,color-mix(in srgb,var(--neon) 30%,transparent) 0 1px,transparent 1px 44px);animation:fxE 7s ease-in-out infinite}
+body[data-fx="8"] #bgfx2{background-image:repeating-linear-gradient(0deg,color-mix(in srgb,var(--neon) 40%,transparent) 0 2px,transparent 2px 8px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--neon) 18%,transparent) 0 1px,transparent 1px 90px);animation:fxB 5s linear infinite}
+body[data-fx="9"] #bgfx2{background-image:radial-gradient(color-mix(in srgb,var(--neon) 60%,transparent) 1px,transparent 1.4px);background-size:14px 14px;animation:fxA 12s linear infinite, fxE 3s ease-in-out infinite}
+body[data-fx="10"] #bgfx2{background-image:linear-gradient(135deg,color-mix(in srgb,var(--neon) 30%,transparent) 25%,transparent 25%,transparent 50%,color-mix(in srgb,var(--neon) 30%,transparent) 50%,color-mix(in srgb,var(--neon) 30%,transparent) 75%,transparent 75%);background-size:34px 34px;animation:fxA 20s linear infinite}
+#tour{position:fixed;left:12px;right:12px;bottom:56px;z-index:210;max-width:420px;margin:0 auto;
+  background:var(--panel);border:1px solid var(--line2);border-radius:var(--r);padding:12px;
+  box-shadow:0 8px 30px rgba(0,0,0,.6);display:none}
+#tour.on{display:block}
+#tour .tt{font-size:10px;color:var(--dim);letter-spacing:.1em;margin-bottom:4px}
+#tour .tb{font-size:11.5px;color:var(--txt);line-height:1.6}
+#tour .tact{display:flex;gap:7px;margin-top:10px}
+#tour .tact .btn{font-size:10px;padding:6px 10px}
+#tour .tact .btn:last-child{margin-left:auto}
+.colwrap{display:flex;gap:6px;align-items:center}
+.colwrap input[type=color]{width:100%;height:26px}

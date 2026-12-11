@@ -14,7 +14,7 @@ window.onerror=function(m,s,l){
       +'<div class="navbtns"><a class="btn" href="dashboard.html">Launch App</a><button class="btn solid" id="cw" onclick="connectWallet()">Connect Wallet</button>'
       +'<button class="burger" onclick="document.getElementById(\'links\').classList.toggle(\'open\')">&#9776;</button></div>';
   }catch(e){}
-  var CFG={c:'green',skin:'neon',sound:true,vol:35,motion:70,hibp:'',venice:'',anim:true,net:true,car:false,cur:'IDR',voice:true,vPre:'tegas',vRate:1.12,vPitch:.5};
+  var CFG={c:'green',skin:'neon',sound:true,vol:35,motion:70,hibp:'',venice:'',anim:true,net:true,car:false,cur:'IDR',voice:true,vPre:'tegas',vRate:1.12,vPitch:.5,vLang:'auto',fx:'1'};
   try{var raw=localStorage.getItem('wz.cfg');if(raw){var o=JSON.parse(raw);Object.keys(CFG).forEach(function(k){if(o[k]!==undefined&&o[k]!==null)CFG[k]=o[k]})}}catch(e){}
   CFG.vol=+CFG.vol||35;CFG.motion=+CFG.motion||70;
   if(isNaN(CFG.vol))CFG.vol=35;if(isNaN(CFG.motion))CFG.motion=70;
@@ -22,6 +22,12 @@ window.onerror=function(m,s,l){
   function save(){try{localStorage.setItem('wz.cfg',JSON.stringify(CFG))}catch(e){}}
   document.body.setAttribute('data-c',CFG.c||'green');
   document.body.setAttribute('data-skin',CFG.skin||'neon');
+  document.body.setAttribute('data-fx',CFG.fx||'1');
+  if(!document.getElementById('bgfx2')){
+    var bg2=document.createElement('div');bg2.id='bgfx2';
+    if(!CFG.anim)bg2.style.display='none';
+    document.body.appendChild(bg2);
+  }
   window.CFG=CFG;window.MOTION=Math.max(0,Math.min(100,CFG.motion))/100;
   var RATE=16000;
   function conv(v){return CFG.cur==='USD'?v/RATE:v}
@@ -51,9 +57,13 @@ window.onerror=function(m,s,l){
   function pickVoice(){
     try{
       var vs=speechSynthesis.getVoices()||[];
-      var id=vs.filter(function(v){return /id[-_]ID/i.test(v.lang)});
-      VOICE=id.filter(function(v){return /robot|male|pria|ardi|andika|gadis/i.test(v.name)})[0]
-        ||id[0]||vs.filter(function(v){return /en[-_]GB/i.test(v.lang)})[0]||vs[0]||null;
+      var want=CFG.vLang==='auto'?(navigator.language||'id-ID'):CFG.vLang;
+      var base=want.split('-')[0].toLowerCase();
+      var pool=vs.filter(function(v){return v.lang&&v.lang.split('-')[0].toLowerCase()===base});
+      if(!pool.length)pool=vs.filter(function(v){return /^id/i.test(v.lang)});
+      if(!pool.length)pool=vs;
+      VOICE=pool.filter(function(v){return /robot|male|pria|ardi|andika/i.test(v.name)})[0]
+        ||pool.filter(function(v){return /female|wanita|gadis/i.test(v.name)})[0]||pool[0]||null;
     }catch(e){}
   }
   if('speechSynthesis' in window){
@@ -66,7 +76,7 @@ window.onerror=function(m,s,l){
       speechSynthesis.cancel();
       var u=new SpeechSynthesisUtterance(String(t));
       if(VOICE)u.voice=VOICE;
-      u.lang=(VOICE&&VOICE.lang)||'id-ID';
+      u.lang=(VOICE&&VOICE.lang)||(CFG.vLang==='auto'?(navigator.language||'id-ID'):CFG.vLang);
       u.rate=+CFG.vRate||1.12;u.pitch=+CFG.vPitch||.5;
       u.volume=Math.min(1,(CFG.vol||35)/45);
       speechSynthesis.speak(u);
@@ -209,6 +219,35 @@ window.onerror=function(m,s,l){
     document.body.appendChild(wa);
     if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(function(){});
   }catch(e){}
+  try{
+    var V=+(localStorage.getItem('wz.visits')||0);
+    localStorage.setItem('wz.visits',String(V+1));
+    if(V<2&&!sessionStorage.getItem('wz.tour')){
+      sessionStorage.setItem('wz.tour','1');
+      var STEPS=[
+        ['Selamat datang','Ini ALFILIATOR, studio web, aplikasi, keamanan, dan otomasi. Semua alat di sini benar-benar bekerja.'],
+        ['Atur tampilan','Tombol roda gigi di kiri bawah membuka warna, animasi latar, suara, dan bahasa narator.'],
+        ['Radar Kebocoran','Halaman Radar menguji sandi, email, domain, dan tautan mencurigakan, lalu memberi satu skor paparan.'],
+        ['Device Guard','Halaman Device Guard memindai perangkat, membaca spesifikasinya, dan memeriksa indikator ancaman.'],
+        ['Katalog','Halaman Katalog memuat 50 aplikasi dengan harga dan durasi. Centang untuk menyusun brief, lalu kirim lewat WhatsApp.']
+      ];
+      var T=document.createElement('div');T.id='tour';
+      var idx=0;
+      function step(){
+        var q=STEPS[idx];
+        T.innerHTML='<div class="tt">PANDUAN '+(idx+1)+'/'+STEPS.length+'</div><div class="tb"><b>'+q[0]+'</b><br>'+q[1]+'</div>'
+          +'<div class="tact"><button class="btn" id="tSkip">Lewati</button><button class="btn solid" id="tNext">'+(idx===STEPS.length-1?'Selesai':'Lanjut')+'</button></div>';
+        $('tSkip').onclick=function(){T.classList.remove('on');localStorage.setItem('wz.visits','9');sfx.close()};
+        $('tNext').onclick=function(){
+          idx++;
+          if(idx>=STEPS.length){T.classList.remove('on');localStorage.setItem('wz.visits','9');sfx.ok();say('Panduan selesai')}
+          else{sfx.click();step()}
+        };
+      }
+      step();T.classList.add('on');document.body.appendChild(T);
+      setTimeout(function(){say('Selamat datang di ALFILIATOR')},900);
+    }
+  }catch(e){}
   setInterval(function(){var c=$('cpu');if(c)c.textContent=(38+Math.floor(Math.random()*12))+'%'},1700);
   try{
     var COLORS=['green','cyan','lime','amber','orange','rose','crimson','magenta','violet','ice','teal','white','blue','sky','emerald','mint','fuchsia','pink','indigo','gold','copper','steel','acid'];
@@ -233,7 +272,15 @@ window.onerror=function(m,s,l){
         return '<button data-vp="'+x+'"'+(CFG.vPre===x?' class="on"':'')+'>'+x+'</button>'}).join('')+'</div>'
       +'<label style="margin-top:6px">Nada <span id="pv">'+CFG.vPitch+'</span></label><input type="range" id="vp" min="0" max="150" value="'+Math.round(CFG.vPitch*100)+'">'
       +'<label>Kecepatan <span id="rv">'+CFG.vRate+'</span></label><input type="range" id="vr" min="60" max="180" value="'+Math.round(CFG.vRate*100)+'">'
+      +'<label style="margin-top:6px">Bahasa</label><select id="vlang">'
+      +[['auto','Otomatis (negara)'],['id-ID','Indonesia'],['en-US','Inggris'],['ms-MY','Melayu'],['ar-SA','Arab'],['zh-CN','Mandarin'],['ja-JP','Jepang'],['es-ES','Spanyol']].map(function(x){
+        return '<option value="'+x[0]+'"'+(CFG.vLang===x[0]?' selected':'')+'>'+x[1]+'</option>'}).join('')+'</select>'
       +'<button class="btn wide" id="vtest">Uji suara</button></div>'
+      +'<div class="grp"><b>ANIMASI LATAR</b><div class="sk" id="fxs">'
+      +['1','2','3','4','5','6','7','8','9','10'].map(function(n){
+        return '<button data-fx="'+n+'"'+(CFG.fx===n?' class="on"':'')+'>'+n+'</button>'}).join('')+'</div>'
+      +'<div class="tg" style="margin-top:6px"><span>Latar penuh</span><button id="tgAnim2" class="'+(CFG.anim?'on':'')+'">'+(CFG.anim?'on':'off')+'</button></div></div>'
+      +'<div class="grp"><b>WARNA BEBAS</b><div class="colwrap"><input type="color" id="freeCol" value="'+HEX[CFG.c]||'#4ade80'+'"></div></div>'
       +'<div class="grp"><b>SUARA</b><button class="btn wide" id="snd">'+(CFG.sound?'Aktif':'Mati')+'</button>'
       +'<label style="margin-top:6px">Volume <span id="vv">'+CFG.vol+'</span></label>'
       +'<input type="range" id="vol" min="0" max="100" value="'+CFG.vol+'"></div>'
@@ -266,6 +313,29 @@ window.onerror=function(m,s,l){
       $('pv').textContent=CFG.vPitch;$('rv').textContent=CFG.vRate;save();say('Nada '+CFG.vPre+' aktif')}});
     $('vp').oninput=function(){CFG.vPitch=+this.value/100;$('pv').textContent=CFG.vPitch;save()};
     $('vr').oninput=function(){CFG.vRate=+this.value/100;$('rv').textContent=CFG.vRate;save()};
+    $('vlang').onchange=function(){CFG.vLang=this.value;pickVoice();save();say('Bahasa suara diatur')};
+    all('#fxs button',dr).forEach(function(b){b.onclick=function(){
+      CFG.fx=b.dataset.fx;document.body.setAttribute('data-fx',CFG.fx);save();sfx.ok();
+      all('#fxs button',dr).forEach(function(x){x.classList.remove('on')});b.classList.add('on')}});
+    $('tgAnim2').onclick=function(){CFG.anim=!CFG.anim;this.textContent=CFG.anim?'on':'off';
+      this.classList.toggle('on',CFG.anim);save();var b2=$('bgfx2');if(b2)b2.style.display=CFG.anim?'':'none'};
+    $('freeCol').oninput=function(){
+      var h=this.value,r=parseInt(h.substr(1,2),16)/255,g=parseInt(h.substr(3,2),16)/255,b=parseInt(h.substr(5,2),16)/255;
+      var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,H=0,S=0;
+      if(mx!==mn){var d2=mx-mn;S=l>.5?d2/(2-mx-mn):d2/(mx+mn);
+        H=mx===r?((g-b)/d2+(g<b?6:0)):mx===g?((b-r)/d2+2):((r-g)/d2+4);H*=60}
+      function hsl(hh,ss,ll){ss/=100;ll/=100;var c=(1-Math.abs(2*ll-1))*ss,x=c*(1-Math.abs((hh/60)%2-1)),m=ll-c/2,rr=0,gg=0,bb=0;
+        if(hh<60){rr=c;gg=x}else if(hh<120){rr=x;gg=c}else if(hh<180){gg=c;bb=x}else if(hh<240){gg=x;bb=c}else if(hh<300){rr=x;bb=c}else{rr=c;bb=x}
+        return 'rgb('+[rr,gg,bb].map(function(v){return Math.round((v+m)*255)}).join(',')+')'}
+      var st=document.body.style;
+      st.setProperty('--neon',h);
+      st.setProperty('--neon2',hsl(H,Math.min(100,S*.55+18),Math.min(92,l+26)));
+      st.setProperty('--line','rgba('+Math.round(r*255)+','+Math.round(g*255)+','+Math.round(b*255)+',.2)');
+      st.setProperty('--line2','rgba('+Math.round(r*255)+','+Math.round(g*255)+','+Math.round(b*255)+',.5)');
+      st.setProperty('--muted',hsl(H,Math.min(60,S*.35),64));
+      st.setProperty('--dim',hsl(H,Math.min(45,S*.3),45));
+      document.body.setAttribute('data-c','custom');save();
+    };
     $('vtest').onclick=function(){say('Pemindaian dimulai. Sistem siap membaca parameter perangkat.')};
     if($('tgVoice'))$('tgVoice').onclick=function(){CFG.voice=!CFG.voice;this.textContent=CFG.voice?'on':'off';
       this.classList.toggle('on',CFG.voice);save();if(CFG.voice)say('Narator aktif');else try{speechSynthesis.cancel()}catch(e){}};
