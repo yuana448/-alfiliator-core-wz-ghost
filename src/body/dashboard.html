@@ -1,0 +1,17 @@
+<aside class="side"><a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="12" r="3"/></svg><span>ALFILIATOR<i>WZ-GHOST</i></span></a>
+<nav class="sidenav"><a class="on" href="dashboard.html">Overview</a><a href="apps.html">Katalog</a><a href="security.html">Security</a><a href="device.html">Device</a><a href="tools.html">Tools</a><a href="pricing.html">Pricing</a></nav>
+<div class="sidecard"><b>Plan</b><p>Free · 3 scan/hari</p><button class="btn solid wide" onclick="toast('Upgrade')">Upgrade</button></div>
+<a class="btn wide" href="index.html">Keluar</a></aside>
+<main class="dashmain">
+<div class="topbar"><div><h2>Overview</h2><p class="dim">Selamat datang.</p></div>
+<div class="topright"><span class="pill"><i class="dot"></i>Normal</span><button class="btn" onclick="connectWallet()" id="cw">Wallet</button></div></div>
+<div class="kpis"><div class="kpi"><i>Uptime</i><b>99.98%</b><s>+0.02</s></div><div class="kpi"><i>Requests</i><b>84,120</b><s>+6.4%</s></div><div class="kpi"><i>Findings</i><b>15</b><s>3 crit</s></div><div class="kpi"><i>Kredit</i><b>Rp 18,6jt</b><s>aktif</s></div></div>
+<div class="dashgrid">
+<section class="panel"><div class="ph">Projects</div><div class="list"><div class="item"><b>ghost-core-api</b><span class="badge ok">live</span><em>fra1</em></div><div class="item"><b>escrow-v2</b><span class="badge warn">staging</span><em>sepolia</em></div></div></section>
+<section class="panel"><div class="ph">Node health</div>
+<div class="node"><span>fra1-01</span><div class="mini"><i style="width:38%"></i></div><em>38%</em></div>
+<div class="node"><span>fra1-02</span><div class="mini"><i style="width:61%"></i></div><em>61%</em></div>
+<div class="node"><span>sin1-01</span><div class="mini"><i style="width:24%"></i></div><em>24%</em></div></section>
+<section class="panel"><div class="ph">Scan</div><button class="btn solid wide" onclick="runScan()">Jalankan</button><div class="bar"><i id="pbar"></i></div></section>
+<section class="panel"><div class="ph">Wallet</div><div class="wallet"><span><i class="dot"></i><span id="waddr">Belum</span></span><span id="wchain" class="dim">—</span></div></section>
+</div></main>

@@ -1,0 +1,27 @@
+<header class="nav" id="nav"></header>
+<main class="wrap narrow">
+<h1 class="pageh">Docs <em>Singkat</em></h1>
+<p class="sub">Cara pakai fitur di situs ini dan alamat API yang dipakai.</p>
+<div class="divider">M U L A I</div>
+<div class="panel"><div class="ph">Menjalankan lokal</div>
+<div class="out">bash build.sh
+python3 -m http.server 9277 --directory docs</div></div>
+<div class="panel"><div class="ph">Memeriksa domain</div>
+<div class="out">Buka Security Lab → isi domain → Audit.
+Sumber: dns.google (A, MX, TXT, _dmarc)</div></div>
+<div class="panel"><div class="ph">Memindai berkas</div>
+<div class="out">Buka Device Guard → pilih berkas.
+Hash SHA-256 dicocokkan ke basis tanda tangan,
+lalu heuristik pola eval, ActiveX, PowerShell -enc.</div></div>
+<div class="panel"><div class="ph">Cek kebocoran sandi</div>
+<div class="out">SHA-1 sandi → kirim 5 karakter pertama ke
+api.pwnedpasswords.com/range/xxxxx (k-anonymity).</div></div>
+<div class="panel"><div class="ph">Asisten AI</div>
+<div class="out">GHOST AI berjalan lokal. Isi Venice API key
+di pengaturan untuk mode LLM penuh.</div></div>
+<div class="divider">E N D P O I N T &nbsp; P I H A K &nbsp; K E T I G A</div>
+<div class="panel"><div class="out">dns.google/resolve — DNS publik
+api.pwnedpasswords.com/range — kebocoran sandi
+haveibeenpwned.com/api/v3 — kebocoran email (butuh key)
+api.venice.ai/api/v1/chat/completions — LLM</div></div>
+</main>

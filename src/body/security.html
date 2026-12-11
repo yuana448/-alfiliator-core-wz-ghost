@@ -1,0 +1,21 @@
+<header class="nav" id="nav"></header>
+<main class="wrap">
+<h1 class="pageh">Security <em>Lab</em></h1>
+<p class="sub">Pemeriksaan nyata. Sandi dikirim sebagai hash prefix saja.</p>
+<div class="panel"><div class="ph">Kekuatan &amp; kebocoran sandi</div>
+<input id="pwIn" type="password" oninput="pwMeter()" autocomplete="off">
+<div class="bar"><i id="pwBar"></i></div><div class="row"><span id="pwLbl">—</span><b id="pwEnt">0 bit</b></div>
+<div class="sbtn"><button class="btn solid" onclick="checkPwn()">Cek kebocoran</button><button class="btn" onclick="togglePw()">Lihat</button></div>
+<div class="out" id="pwRes">—</div></div>
+<div class="panel"><div class="ph">Cek hash bocor</div><input id="hashIn" placeholder="SHA-1">
+<button class="btn solid" onclick="checkHash()">Periksa</button><div class="out" id="hashRes">—</div></div>
+<div class="panel"><div class="ph">Kebocoran email</div><input id="emIn" type="email">
+<button class="btn solid" onclick="checkEmail()">Cek</button><div class="out" id="emRes">—</div>
+<div class="note">Butuh HIBP key di setting</div></div>
+<div class="panel"><div class="ph">Audit email domain</div><input id="domIn" placeholder="domain.com">
+<div class="sbtn"><button class="btn solid" onclick="auditDomain()">Audit</button><button class="btn" onclick="dork()">Dork</button></div>
+<div class="out" id="domRes">—</div><div class="out" id="dorkRes" style="display:none"></div></div>
+<div class="panel"><div class="ph">Kebocoran jaringan</div>
+<button class="btn solid" onclick="webrtcLeak()">Uji</button><div class="out" id="leakOut">—</div></div>
+<div class="panel"><div class="ph">Saran</div><div class="out" id="advice">Isi uji di atas.</div></div>
+</main><div class="briefbar" id="briefbar"></div>

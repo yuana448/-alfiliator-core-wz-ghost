@@ -1,0 +1,66 @@
+<header class="nav" id="nav"></header>
+<section class="hero">
+  <canvas id="net"></canvas>
+  <canvas id="car3d" style="display:none"></canvas>
+  <div class="heroInner">
+    <div class="search"><b>&gt;_</b> Search · Ask AI, generate contract, scan security… <span class="kbd">Ctrl K</span></div>
+    <div class="heroGrid">
+      <div>
+        <h1>BUILD THE NEXT-GEN<em>AI-POWERED INFRASTRUCTURE</em></h1>
+        <p class="sub">Deploy, secure, and scale AI &amp; Web3 projects with real-time intelligence. Blueprint-grade security, instant insights, zero-trust by design.</p>
+        <div class="stats">
+          <div class="stat"><b data-c="12847">0</b><i>+1.2%/s · Active Nodes</i></div>
+          <div class="stat"><b data-c="99.98" data-suf="%">0</b><i>Avg Uptime</i></div>
+          <div class="stat"><b data-c="3421">0</b><i>Projects Deployed</i></div>
+          <div class="stat"><b id="secBig">$0</b><i>Total Secured</i></div>
+        </div>
+        <div class="herocta"><a class="btn solid" href="apps.html">Launch App</a><a class="btn" href="pricing.html">Lihat harga</a></div>
+      </div>
+      <div>
+        <div class="panel">
+          <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>Cost Estimator · Real-Time</div>
+          <label for="pt">Project Type</label>
+          <select id="pt" onchange="calc()"><option value="6000000">AI Automation</option><option value="3500000">Cloud Security</option><option value="9000000">Blockchain Integration</option><option value="7500000">Custom Dev</option></select>
+          <label for="sc">Scale</label><select id="sc" onchange="calc()"><option value="0.6">Small</option><option value="1" selected>Medium</option><option value="1.6">Large</option><option value="2.4">Enterprise</option></select>
+          <label for="dr">Duration</label><select id="dr" onchange="calc()"><option value="0.4">1 Month</option><option value="0.85">3 Months</option><option value="1.5" selected>6 Months</option><option value="2.6">12 Months</option></select>
+          <div class="costlbl">Estimated Cost:</div><div class="cost" id="cost">$0</div>
+          <div class="simlines"><div class="row"><span>Infrastructure</span><b id="l0">$0</b></div><div class="row"><span>AI Compute</span><b id="l1">$0</b></div><div class="row"><span>Security</span><b id="l2">$0</b></div><div class="row"><span>Support</span><b id="l3">$0</b></div></div>
+          <button class="btn solid wide" onclick="toast('Estimasi dihitung')">Calculate Now</button>
+          <div class="note">Updated just now · Live estimate</div>
+        </div>
+        <div class="panel">
+          <div class="ph"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M9 12l2 2 4-4"/></svg>SecureScan · Live DNS <span class="tag">nyata</span></div>
+          <input id="sd" placeholder="domain.com" onkeydown="if(event.key==='Enter')realScan()">
+          <div class="sbtn" style="margin-top:7px"><button class="btn solid" onclick="realScan()">Run Scan</button><a class="btn" href="security.html">Lab</a></div>
+          <div class="bar"><i id="pbar"></i></div>
+          <div class="scans"><div class="cr">Critical<b id="s0">0</b></div><div class="md">Medium<b id="s1">0</b></div><div class="ok">Lolos<b id="s2">0</b></div></div>
+          <div class="out" id="scanOut">Masukkan domain, lalu Run Scan.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+<main class="wrap">
+  <div class="divider">S E R V I C E S</div>
+  <div class="cards">
+    <a class="card" href="pricing.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 3a3 3 0 016 0M6 8a3 3 0 013 3M18 8a3 3 0 00-3 3M12 21a6 6 0 006-6 6 6 0 00-12 0 6 6 0 006 6z"/></svg><b>AI Automation</b><p>Automated pipelines, ML ops, monitoring</p></a>
+    <a class="card" href="security.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 3l7 3.5v5.5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6.5z"/><path d="M9 11.5l2 2 4-4"/></svg><b>Cloud Security</b><p>Zero-trust, threat detection, compliance</p></a>
+    <a class="card" href="pricing.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M10 13a5 5 0 007 0l2-2a5 5 0 00-7-7l-1 1"/><path d="M14 11a5 5 0 00-7 0l-2 2a5 5 0 007 7l1-1"/></svg><b>Blockchain Integration</b><p>Smart contracts, Web3, wallet SDK</p></a>
+    <a class="card" href="apps.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg><b>Custom Dev</b><p>API, infrastructure, bespoke solutions</p></a>
+  </div>
+  <div class="divider">E X P L O R E &nbsp; T H E &nbsp; P L A T F O R M</div>
+  <div class="cards">
+    <a class="card" href="ai.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><rect x="4" y="8" width="16" height="11" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 16.5h6"/></svg><b>AI Project Assistant</b><p>Plan, code, deploy with AI assistant. Context-aware suggestions.</p></a>
+    <a class="card" href="dashboard.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 17l4-5 3 3 4-7 3 4 4-6"/><path d="M3 21h18"/></svg><b>Live Server Monitor</b><p>Real-time: CPU <span class="hl" id="cpu">42%</span> · MEM <span class="hl">61%</span> · Latency <span class="hl">18ms</span></p></a>
+    <a class="card" href="tools.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M14 3H7a2 2 0 00-2 2v14a2 2 0 002 2h10a2 2 0 002-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h4"/></svg><b>Smart Contract Generator</b><p>Solidity · Audited · One-click deploy</p></a>
+    <a class="card" href="roadmap.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 4l9 4-9 4-9-4z"/><path d="M6 10v5c0 1.5 3 3 6 3s6-1.5 6-3v-5"/></svg><b>Academy Lab</b><p>Courses: Neural Nets · Web3 Security · 24+ Labs</p></a>
+    <a class="card" href="device.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M3 9V5a2 2 0 012-2h4M15 3h4a2 2 0 012 2v4M21 15v4a2 2 0 01-2 2h-4M9 21H5a2 2 0 01-2-2v-4"/></svg><b>AR Preview</b><p>Preview in AR · View 3D model in real space</p></a>
+    <a class="card" href="contact.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.3"><path d="M12 2l9 5v10l-9 5-9-5V7z"/><path d="M12 8l4 2.5v5L12 18l-4-2.5v-5z"/></svg><b>Web3</b><p>Wallet <span id="waddr">0x4f…9B2A</span> · Ethereum · Polygon</p></a>
+  </div>
+  <div class="divider">K A T A L O G &nbsp; A P L I K A S I</div>
+  <div class="agrid feat" id="feat"></div>
+  <a class="btn wide" href="apps.html">Lihat semua 50 aplikasi</a>
+  <div class="wallet"><span><i class="dot"></i><span id="wstate">Wallet belum terhubung</span></span><span id="wchain" class="dim">—</span></div>
+</main>
+<footer class="foot">ALFILIATOR // WZ-GHOST · 2030 · Secured by NeuralShield · SOC 2 Compliant · Privacy-first</footer>
+<div class="briefbar" id="briefbar"></div>

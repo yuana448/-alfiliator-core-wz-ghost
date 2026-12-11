@@ -1,0 +1,29 @@
+<header class="nav" id="nav"></header>
+<main class="wrap">
+<h1 class="pageh">Toolkit <em>Operator</em></h1>
+<p class="sub">Berjalan lokal. Tidak ada berkas diunggah.</p>
+<div class="panel" id="pw"><div class="ph">Generator sandi</div>
+<div class="row2"><label>Panjang <b id="pwlenv">20</b></label><input type="range" id="pwlen" min="8" max="64" value="20" oninput="pwlenv.textContent=this.value"></div>
+<div class="chk"><label><input type="checkbox" id="pwU" checked> Besar</label><label><input type="checkbox" id="pwL" checked> Kecil</label><label><input type="checkbox" id="pwD" checked> Angka</label><label><input type="checkbox" id="pwS" checked> Simbol</label></div>
+<div class="out" id="pwOut">—</div><div class="sbtn"><button class="btn solid" onclick="genPw()">Generate</button><button class="btn" onclick="copyText(document.getElementById('pwOut').textContent)">Copy</button></div>
+<div class="note">Entropi <b id="pwEnt">0</b> bit · <span id="pwQ">—</span></div></div>
+<div class="panel" id="qr"><div class="ph">QR Code</div><input id="qrTxt" placeholder="teks atau URL" oninput="mkQr()">
+<div class="qrbox"><div id="qrOut"></div></div><button class="btn solid" onclick="dlQr()">Unduh PNG</button></div>
+<div class="panel"><div class="ph">Hash SHA-256</div><input id="hIn" oninput="mkHash()"><div class="out" id="hOut">—</div></div>
+<div class="panel"><div class="ph">Base64</div><textarea id="b64" rows="3" oninput="mkB64()"></textarea><div class="out" id="b64Out">—</div>
+<div class="sbtn"><button class="btn" onclick="b64enc()">Encode</button><button class="btn" onclick="b64dec()">Decode</button></div></div>
+<div class="panel"><div class="ph">JSON formatter</div><textarea id="js" rows="4" oninput="mkJson()"></textarea><div class="out" id="jsOut">—</div></div>
+<div class="panel"><div class="ph">Konverter satuan</div>
+<div class="row2"><input id="cvVal" type="number" value="1" oninput="doCv()"><select id="cvType" onchange="doCv()"><option value="len">Panjang</option><option value="mass">Massa</option><option value="data">Data</option><option value="temp">Suhu</option></select></div>
+<div class="row2"><select id="cvFrom" onchange="doCv()"></select><select id="cvTo" onchange="doCv()"></select></div><div class="out" id="cvOut">—</div></div>
+<div class="panel"><div class="ph">Palet warna</div><input id="colBase" type="color" value="#4ade80" oninput="mkPal()">
+<div class="pal" id="palOut"></div><div class="note" id="colNote">—</div></div>
+<div class="panel"><div class="ph">Timestamp</div><input id="tsIn" type="number" oninput="mkTs()"><div class="out" id="tsOut">—</div>
+<button class="btn" onclick="document.getElementById('tsIn').value=Date.now();mkTs()">Sekarang</button></div>
+<div class="panel"><div class="ph">Regex tester</div><input id="rePat" oninput="mkRe()"><input id="reStr" oninput="mkRe()"><div class="out" id="reOut">—</div></div>
+<div class="panel"><div class="ph">Statistik teks</div><textarea id="stIn" rows="3" oninput="mkSt()"></textarea><div class="out" id="stOut">—</div></div>
+<div class="panel"><div class="ph">UUID v4</div><div class="out" id="uuidOut">—</div><button class="btn solid" onclick="mkUuid()">Buat</button></div>
+<div class="panel" id="img"><div class="ph">Kompres gambar</div><input type="file" id="imgIn" accept="image/*" onchange="mkImg()">
+<div class="row2"><label>Kualitas <b id="imgqv">0.7</b></label><input type="range" id="imgq" min="0.1" max="0.95" step="0.05" value="0.7" oninput="imgqv.textContent=this.value;mkImg()"></div><div class="out" id="imgOut">—</div></div>
+<div class="panel"><div class="ph">Markdown</div><textarea id="mdIn" rows="3" oninput="mkMd()"></textarea><div class="out mdprev" id="mdOut"></div></div>
+</main><div class="briefbar" id="briefbar"></div>

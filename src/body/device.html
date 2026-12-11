@@ -1,0 +1,18 @@
+<header class="nav" id="nav"></header>
+<main class="wrap">
+<h1 class="pageh">Device <em>Guard</em></h1>
+<p class="sub">Periksa perangkat sendiri atau perangkat tamu. Semua lokal, tidak ada berkas diunggah.</p>
+<div class="panel"><div class="ph">1 · Audit perangkat</div>
+<button class="btn solid" onclick="auditDevice()">Periksa sekarang</button>
+<div class="out" id="auditOut">Belum diperiksa.</div><div class="note" id="auditScore">—</div></div>
+<div class="panel"><div class="ph">2 · Kebocoran IP (WebRTC)</div>
+<button class="btn solid" onclick="webrtcLeak()">Uji</button><div class="out" id="leakOut">—</div></div>
+<div class="panel"><div class="ph">3 · Pemindai berkas</div>
+<input type="file" id="fileIn" onchange="scanFile()"><div class="out" id="fileOut">Belum ada berkas.</div>
+<div class="sbtn" style="margin-top:8px"><button class="btn" onclick="makeEicar()">Buat uji EICAR</button><button class="btn" onclick="cleanFile()">Bersihkan skrip</button></div></div>
+<div class="panel"><div class="ph">4 · Sidik perangkat</div>
+<button class="btn" onclick="fingerprint()">Lihat</button><div class="out" id="fpOut">—</div></div>
+<div class="panel"><div class="ph">5 · Untuk tamu</div>
+<p class="sub" style="margin:0">QR agar tamu memeriksa perangkatnya sebelum masuk jaringan.</p>
+<div class="qrbox"><div id="qrGuest"></div></div></div>
+</main><div class="briefbar" id="briefbar"></div>
