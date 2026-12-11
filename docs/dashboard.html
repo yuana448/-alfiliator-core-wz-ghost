@@ -6,6 +6,13 @@
 <meta name="description" content="Studio web, aplikasi, keamanan siber, dan otomasi.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 24 24%27 fill=%27none%27 stroke=%27%234ade80%27 stroke-width=%271.6%27%3E%3Cpath d=%27M12 2l8.5 5v10L12 22l-8.5-5V7z%27/%3E%3Ccircle cx=%2712%27 cy=%2712%27 r=%273%27/%3E%3C/svg%3E">
 <link rel="manifest" href="manifest.webmanifest">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="ALFILIATOR">
+<meta property="og:title" content="ALFILIATOR // WZ-GHOST — Studio Web, Aplikasi &amp; Keamanan">
+<meta property="og:description" content="Web, aplikasi, keamanan siber, dan otomasi. 50 produk siap dipesan.">
+<meta property="og:url" content="https://yuana448.github.io/-alfiliator-core-wz-ghost/">
+<meta property="og:image" content="https://yuana448.github.io/-alfiliator-core-wz-ghost/og.png">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -263,6 +270,18 @@ body[data-skin=terminal] .hero::before{animation-duration:8s}
 #pal .hint{padding:7px 12px;font-size:9px;color:var(--dim)}
 @media(prefers-reduced-motion:reduce){.hero::before{animation:none}}
 
+.footlinks{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:7px}
+.footlinks a{color:var(--muted);font-size:9.5px}
+.footlinks a:hover{color:var(--neon2)}
+.wafloat{position:fixed;right:11px;bottom:54px;z-index:150;width:36px;height:36px;border-radius:50%;
+  background:var(--neon);color:#04180c;display:grid;place-items:center;font-size:9px;font-weight:700;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--neon) 18%,transparent)}
+details.panel summary{cursor:pointer;font-size:11px;color:var(--neon2);font-weight:700;list-style:none}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel summary:before{content:"+ ";color:var(--neon)}
+details.panel[open] summary:before{content:"− "}
+details.panel p{margin:8px 0 0;font-size:10.5px;color:var(--muted);line-height:1.65}
+
 </style>
 </head><body>
 <aside class="side"><a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="12" r="3"/></svg><span>ALFILIATOR<i>WZ-GHOST</i></span></a>
@@ -293,7 +312,7 @@ window.onerror=function(m,s,l){
   function $(i){return document.getElementById(i)}
   function all(s,r){return [].slice.call((r||document).querySelectorAll(s))}
   try{
-    var NAV=[['index.html','Home'],['pricing.html','Services'],['tools.html','Tools'],['academy.html','Academy'],['docs.html','Docs'],['pricing.html','Pricing'],['contact.html','Contact']];
+    var NAV=[['index.html','Home'],['pricing.html','Services'],['tools.html','Tools'],['academy.html','Academy'],['docs.html','Docs'],['pricing.html','Pricing'],['about.html','Tentang'],['contact.html','Contact']];
     var here=location.pathname.split('/').pop()||'index.html',nav=$('nav');
     if(nav)nav.innerHTML='<a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="12" r="3"/></svg><span>ALFILIATOR<i>WZ-GHOST</i></span></a>'
       +'<nav class="links" id="links">'+NAV.map(function(x,i){return '<a href="'+x[0]+'"'+(x[0]===here&&i<1?' class="on"':'')+'>'+x[1]+'</a>'}).join('')+'</nav>'
@@ -443,6 +462,15 @@ window.onerror=function(m,s,l){
     var sb=document.querySelector('.search');
     if(sb){sb.style.cursor='pointer';sb.onclick=function(){PALG.classList.add('on');pdraw();$('pq').focus()}}
   }catch(e){}
+  try{
+    var ft=document.createElement('footer');ft.className='foot';
+    ft.innerHTML='<div class="footlinks"><a href="about.html">Tentang</a><a href="faq.html">FAQ</a><a href="terms.html">Syarat</a><a href="privacy.html">Privasi</a><a href="contact.html">Kontak</a></div>'
+      +'<div>ALFILIATOR // WZ-GHOST · Secured by NeuralShield · SOC 2 in progress · Privacy-first</div>';
+    document.body.appendChild(ft);
+    var wa=document.createElement('a');wa.className='wafloat';wa.href='https://wa.me/6281292442362';
+    wa.target='_blank';wa.rel='noopener';wa.textContent='WA';wa.title='WhatsApp';
+    document.body.appendChild(wa);
+  }catch(e){}
   setInterval(function(){var c=$('cpu');if(c)c.textContent=(38+Math.floor(Math.random()*12))+'%'},1700);
   try{
     var COLORS=['green','cyan','lime','amber','orange','rose','crimson','magenta','violet','ice','teal','white','blue'];
@@ -508,4 +536,5 @@ window.onerror=function(m,s,l){
 })();
 
 </script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"ALFILIATOR","alternateName":"WZ-GHOST","url":"https://yuana448.github.io/-alfiliator-core-wz-ghost/","email":"ptswincwt@gmail.com","telephone":"+6281292442362","areaServed":"ID","sameAs":["https://github.com/yuana448","https://x.com/Leon63921453481","https://www.instagram.com/javanova666/"]}</script>
 </body></html>

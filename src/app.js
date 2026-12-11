@@ -7,7 +7,7 @@ window.onerror=function(m,s,l){
   function $(i){return document.getElementById(i)}
   function all(s,r){return [].slice.call((r||document).querySelectorAll(s))}
   try{
-    var NAV=[['index.html','Home'],['pricing.html','Services'],['tools.html','Tools'],['academy.html','Academy'],['docs.html','Docs'],['pricing.html','Pricing'],['contact.html','Contact']];
+    var NAV=[['index.html','Home'],['pricing.html','Services'],['tools.html','Tools'],['academy.html','Academy'],['docs.html','Docs'],['pricing.html','Pricing'],['about.html','Tentang'],['contact.html','Contact']];
     var here=location.pathname.split('/').pop()||'index.html',nav=$('nav');
     if(nav)nav.innerHTML='<a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="12" r="3"/></svg><span>ALFILIATOR<i>WZ-GHOST</i></span></a>'
       +'<nav class="links" id="links">'+NAV.map(function(x,i){return '<a href="'+x[0]+'"'+(x[0]===here&&i<1?' class="on"':'')+'>'+x[1]+'</a>'}).join('')+'</nav>'
@@ -156,6 +156,15 @@ window.onerror=function(m,s,l){
     PALG.onclick=function(e){if(e.target===PALG)PALG.classList.remove('on')};
     var sb=document.querySelector('.search');
     if(sb){sb.style.cursor='pointer';sb.onclick=function(){PALG.classList.add('on');pdraw();$('pq').focus()}}
+  }catch(e){}
+  try{
+    var ft=document.createElement('footer');ft.className='foot';
+    ft.innerHTML='<div class="footlinks"><a href="about.html">Tentang</a><a href="faq.html">FAQ</a><a href="terms.html">Syarat</a><a href="privacy.html">Privasi</a><a href="contact.html">Kontak</a></div>'
+      +'<div>ALFILIATOR // WZ-GHOST · Secured by NeuralShield · SOC 2 in progress · Privacy-first</div>';
+    document.body.appendChild(ft);
+    var wa=document.createElement('a');wa.className='wafloat';wa.href='https://wa.me/6281292442362';
+    wa.target='_blank';wa.rel='noopener';wa.textContent='WA';wa.title='WhatsApp';
+    document.body.appendChild(wa);
   }catch(e){}
   setInterval(function(){var c=$('cpu');if(c)c.textContent=(38+Math.floor(Math.random()*12))+'%'},1700);
   try{

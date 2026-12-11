@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://yuana448.github.io/-alfiliator-core-wz-ghost/sitemap.xml

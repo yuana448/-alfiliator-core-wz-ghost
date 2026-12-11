@@ -251,3 +251,15 @@ body[data-skin=terminal] .hero::before{animation-duration:8s}
 #pal .res a:hover,#pal .res a.sel{background:color-mix(in srgb,var(--neon) 12%,transparent);color:var(--neon2)}
 #pal .hint{padding:7px 12px;font-size:9px;color:var(--dim)}
 @media(prefers-reduced-motion:reduce){.hero::before{animation:none}}
+
+.footlinks{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-bottom:7px}
+.footlinks a{color:var(--muted);font-size:9.5px}
+.footlinks a:hover{color:var(--neon2)}
+.wafloat{position:fixed;right:11px;bottom:54px;z-index:150;width:36px;height:36px;border-radius:50%;
+  background:var(--neon);color:#04180c;display:grid;place-items:center;font-size:9px;font-weight:700;
+  box-shadow:0 0 0 4px color-mix(in srgb,var(--neon) 18%,transparent)}
+details.panel summary{cursor:pointer;font-size:11px;color:var(--neon2);font-weight:700;list-style:none}
+details.panel summary::-webkit-details-marker{display:none}
+details.panel summary:before{content:"+ ";color:var(--neon)}
+details.panel[open] summary:before{content:"− "}
+details.panel p{margin:8px 0 0;font-size:10.5px;color:var(--muted);line-height:1.65}
