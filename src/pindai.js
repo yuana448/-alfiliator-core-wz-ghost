@@ -174,19 +174,35 @@
     if(o==='linux'||o==='chromeos')return 'server';
     return f==='phone'?'iphone':'hex';
   }
+  function sleep(ms){return new Promise(function(r){setTimeout(r,ms)})}
+  var BUSY=false,STAGE=0;
+  function stage(n,label){
+    STAGE=n;
+    var st=document.getElementById('stg');
+    if(st)st.textContent=label;
+    var pb=document.getElementById('pgr');
+    if(pb)pb.style.width=(n*25)+'%';
+  }
   window.detectDevice=async function(){
+    if(BUSY)return;
+    BUSY=true;
     var r=classify();
     OS=r.os;FORM=r.form;MODEL=modelFor(r.os,r.form);
-    build(MODEL);ENT=0;sfx.success();
-    say('Memindai perangkat');
-    document.getElementById('osName').textContent=LABEL[r.os]||'tidak dikenal';
-    document.getElementById('osForm').textContent=r.form;
+    build(MODEL);ENT=0;
+    var verdict=document.getElementById('verdict');
+    var spec=document.getElementById('specOut');
+    verdict.innerHTML='—';spec.innerHTML='';
+    stage(1,'Menyiapkan pemindai');say('Memindai perangkat');
+    sfx.success();
+    await sleep(1000);
+
+    stage(2,'Membaca parameter');
     var gl=document.createElement('canvas').getContext('webgl'),gpu='tidak terbaca';
     try{var d=gl.getExtension('WEBGL_debug_renderer_info');
       if(d)gpu=gl.getParameter(d.UNMASKED_RENDERER_WEBGL)}catch(e){}
-    var bat='—';
+    var bat='—',batLvl=100,batChg=true;
     try{if(navigator.getBattery){var b=await navigator.getBattery();
-      bat=Math.round(b.level*100)+'%'+(b.charging?' (mengisi)':'')}}catch(e){}
+      batLvl=Math.round(b.level*100);batChg=b.charging;bat=batLvl+'%'+(batChg?' (mengisi)':'')}}catch(e){}
     var rows=[
       ['Sistem',LABEL[r.os]||'tidak dikenal'],
       ['Bentuk',r.form],
@@ -201,24 +217,48 @@
       ['Bahasa',navigator.language],
       ['Platform',navigator.platform||'—']
     ];
-    var notes=[];
-    if(r.form==='desktop'&&navigator.maxTouchPoints>0)notes.push([0,'Layar sentuh aktif pada bentuk desktop']);
-    if(devicePixelRatio<1.5)notes.push([0,'Kepadatan layar rendah, teks bisa kurang tajam']);
-    if((navigator.hardwareConcurrency||8)<=4)notes.push([0,'Inti CPU terbatas untuk tugas berat']);
-    if(/swiftshader|software/i.test(gpu))notes.push([2,'Render GPU lunak, animasi bisa tersendat']);
-    if(/2g/.test((navigator.connection&&navigator.connection.effectiveType)||''))notes.push([0,'Jaringan lambat']);
-    if(!gpu||gpu==='tidak terbaca')notes.push([0,'WebGL dibatasi']);
-    var sc2=100-notes.reduce(function(a,x){return a+(x[0]===2?25:12)},0);
-    document.getElementById('verdict').innerHTML='<div style="margin-bottom:6px">Kelayakan: <b style="color:'+
-      (sc2>=75?'#4ade80':sc2>=50?'#fbbf24':'#ff6b6b')+'">'+sc2+'/100</b></div>'
-      +(notes.length?notes.map(function(x){var c=x[0]===2?'#ff6b6b':'#fbbf24';
-        return '<div style="color:'+c+'">· '+x[1]+'</div>'}).join(''):'<div style="color:#4ade80">· Tidak ada catatan</div>');
-    say((LABEL[r.os]||'Perangkat')+' terdeteksi. Kelayakan '+sc2+' dari 100.');
+    for(var i=0;i<rows.length;i++){
+      spec.insertAdjacentHTML('beforeend','<div style="display:flex;justify-content:space-between;gap:10px;padding:1px 0">'
+        +'<span style="color:#5e8f74">'+rows[i][0]+'</span><b style="text-align:right;word-break:break-all">'+rows[i][1]+'</b></div>');
+      sfx.tick();
+      if(i<6)say(rows[i][0]+' '+rows[i][1]);
+      await sleep(230);
+    }
 
-    document.getElementById('specOut').innerHTML=rows.map(function(x){
-      return '<div style="display:flex;justify-content:space-between;gap:10px;padding:1px 0">'
-        +'<span style="color:#5e8f74">'+x[0]+'</span><b style="text-align:right;word-break:break-all">'+x[1]+'</b></div>';
-    }).join('');
+    stage(3,'Memeriksa indikator ancaman');say('Memeriksa indikator ancaman');
+    await sleep(800);
+    var th=[];
+    if(/swiftshader|software/i.test(gpu))th.push([2,'Render GPU lunak, rawan tersendat']);
+    if(!gl)th.push([2,'WebGL tidak tersedia']);
+    if(location.protocol!=='https:'&&location.hostname!=='localhost')th.push([2,'Koneksi tidak terenkripsi']);
+    if(!('serviceWorker' in navigator))th.push([1,'Service worker tidak ada']);
+    if(!navigator.cookieEnabled)th.push([1,'Cookie dimatikan']);
+    var lsOK=true;try{localStorage.setItem('t','1');localStorage.removeItem('t')}catch(e){lsOK=false}
+    if(!lsOK)th.push([1,'Penyimpanan lokal terblokir']);
+    if(/headless/i.test(navigator.userAgent))th.push([2,'Peramban headless, bukan perangkat nyata']);
+    if((navigator.plugins||[]).length>5&&r.form!=='desktop')th.push([1,'Plugin menumpuk di perangkat seluler']);
+    if(/2g/.test((navigator.connection&&navigator.connection.effectiveType)||''))th.push([1,'Jaringan lambat']);
+    if(batLvl<15&&!batChg)th.push([1,'Baterai lemah']);
+    if(navigator.maxTouchPoints>0&&r.form==='desktop')th.push([1,'Layar sentuh pada bentuk desktop']);
+    if(devicePixelRatio<1.5)th.push([1,'Kepadatan layar rendah']);
+    if((navigator.hardwareConcurrency||8)<=4)th.push([1,'Inti CPU terbatas']);
+
+    var crit=th.filter(function(x){return x[0]===2}).length;
+    var sc2=Math.max(0,100-crit*22-(th.length-crit)*9);
+
+    stage(4,'Selesai');
+    verdict.innerHTML='<div style="margin-bottom:6px">Kelayakan: <b style="color:'+
+      (sc2>=75?'#4ade80':sc2>=50?'#fbbf24':'#ff6b6b')+'">'+sc2+'/100</b> · '+th.length+' indikator</div>'
+      +(th.length?th.map(function(x){var c=x[0]===2?'#ff6b6b':'#fbbf24';
+        return '<div style="color:'+c+'">· '+x[1]+'</div>'}).join(''):'<div style="color:#4ade80">· Tidak ada indikator ancaman</div>');
+
+    if(th.length===0)say('Pemindaian selesai. Tidak ada indikator ancaman. Perangkat bersih.');
+    else if(crit)say('Pemindaian selesai. Ditemukan '+th.length+' indikator, '+crit+' di antaranya serius. Kelayakan '+sc2+' dari seratus.');
+    else say('Pemindaian selesai. Ditemukan '+th.length+' indikator ringan. Kelayakan '+sc2+' dari seratus.');
+    th.length?sfx.err():sfx.success();
+    if(crit>=2)sfx.warn();
+    BUSY=false;
+    setTimeout(function(){var pb=document.getElementById('pgr');if(pb)pb.style.width='0'},1400);
   };
   window.copySpec=function(){
     var t=document.getElementById('specOut').innerText;
