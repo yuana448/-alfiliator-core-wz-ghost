@@ -334,7 +334,7 @@ window.onerror=function(m,s,l){
       +'<button class="btn wide" id="vtest">Uji suara</button></div>'
       +'<div class="grp"><b>ANIMASI LATAR</b><div class="sk" id="fxs">'
       +['1','2','3','4','5','6','7','8','9','10'].map(function(n){
-        return '<button data-fx="'+n+'"'+(CFG.fx===n?' class="on"':'')+'>'+n+'</button>'}).join('')+'</div>'
+        return '<button data-fx="'+n+'" title="'+['konstelasi','hujan data','orbit','kisi berdenyut','jaring gelombang','aliran paket','radar','cabang','cincin pulsa','serpihan'][n-1]+'"'+(CFG.fx===n?' class="on"':'')+'>'+n+'</button>'}).join('')+'</div>'
       +'<div class="fxprev" data-p="'+(CFG.fx||'1')+'" id="fxprev"><i></i></div>'
       +'<div class="tg" style="margin-top:6px"><span>Latar penuh</span><button id="tgAnim2" class="'+(CFG.anim?'on':'')+'">'+(CFG.anim?'on':'off')+'</button></div></div>'
       +'<div class="grp"><b>WARNA BEBAS</b><div class="colwrap"><input type="color" id="freeCol" value="'+HEX[CFG.c]||'#4ade80'+'"></div></div>'
@@ -386,11 +386,11 @@ window.onerror=function(m,s,l){
       all('[data-lng]',dr).forEach(function(x){x.classList.remove('on')});b.classList.add('on');sfx.ok()}});
     $('vlang').onchange=function(){CFG.vLang=this.value;CFG.vName='';pickVoice();fillVoices();save();say('Bahasa suara diatur')};
     all('#fxs button',dr).forEach(function(b){b.onclick=function(){
-      CFG.fx=b.dataset.fx;document.body.setAttribute('data-fx',CFG.fx);save();sfx.ok();
+      CFG.fx=b.dataset.fx;save();sfx.ok();
       all('#fxs button',dr).forEach(function(x){x.classList.remove('on')});b.classList.add('on');
-      var pv=$('fxprev');if(pv)pv.setAttribute('data-p',CFG.fx)}});
+      if(window.setFx)setFx(CFG.fx)}});
     $('tgAnim2').onclick=function(){CFG.anim=!CFG.anim;this.textContent=CFG.anim?'on':'off';
-      this.classList.toggle('on',CFG.anim);save();var b2=$('bgfx2');if(b2)b2.style.display=CFG.anim?'':'none'};
+      this.classList.toggle('on',CFG.anim);save();if(CFG.anim&&window.setFx)setFx(CFG.fx)};
     $('freeCol').oninput=function(){
       var h=this.value,r=parseInt(h.substr(1,2),16)/255,g=parseInt(h.substr(3,2),16)/255,b=parseInt(h.substr(5,2),16)/255;
       var mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,H=0,S=0;

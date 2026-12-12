@@ -29,6 +29,7 @@ for f in src/body/*.html; do
     cat "$f"
     printf '\n<script>\n'; cat src/app.js; printf '\n</script>\n'
     printf '<script>\n'; cat src/i18n.js; printf '\n</script>\n'
+    printf '<script>\n'; cat src/bg.js; printf '\n</script>\n'
     case "$n" in
       index.html)
         printf '<script>\n'; cat src/data.js; printf '\n</script>\n'

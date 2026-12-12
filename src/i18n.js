@@ -34,6 +34,13 @@
     'Kirim brief':['Send brief','Kirim brief'],'Tambah ke brief':['Add to brief','Tambah menyang brief'],
     'Panduan':['Guide','Panduan'],'Lanjut':['Next','Lanjut'],'Lewati':['Skip','Liwati'],'Selesai':['Done','Rampung']
   };
+  var K={'nav.home':'Home','nav.svc':'Layanan','nav.cat':'Katalog','nav.tools':'Alat','nav.radar':'Radar',
+   'nav.pdp':'UU PDP','nav.kom':'Komunitas','nav.dis':'Diskusi','nav.acad':'Akademi','nav.docs':'Dokumen',
+   'nav.pricing':'Harga','nav.pasang':'Pasang','nav.about':'Tentang','nav.contact':'Kontak',
+   'hero.t1':'BUILD THE NEXT-GEN','hero.t2':'AI-POWERED INFRASTRUCTURE',
+   'hero.sub':'Deploy, secure, and scale AI & Web3 projects with real-time intelligence. Blueprint-grade security, instant insights, zero-trust by design.',
+   'hero.search':'Search · Ask AI, generate contract, scan security…',
+   'cta.app':'Launch App','cta.price':'Lihat harga','cta.install':'Pasang aplikasi'};
   var MAP={};
   window.applyLang=function(l){
     document.documentElement.lang=l;
@@ -43,8 +50,8 @@
       Object.keys(P).forEach(function(k){MAP[k]=P[k][idx]});
     }
     document.querySelectorAll('[data-i18n]').forEach(function(e){
-      var v=MAP[e.dataset.i18n]||e.dataset.i18n;
-      e.textContent=v;
+      var base=K[e.dataset.i18n]||e.dataset.i18n;
+      e.textContent=MAP[base]||base;
     });
     document.querySelectorAll('[placeholder]').forEach(function(e){
       var k=e.getAttribute('placeholder');if(MAP[k])e.setAttribute('placeholder',MAP[k]);
