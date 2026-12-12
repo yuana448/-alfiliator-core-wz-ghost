@@ -29,9 +29,13 @@
         return {ok:0,ms:0,code:0};
       })
       .catch(function(){
-        return fetch(u,{mode:'no-cors',cache:'no-store'})
-          .then(function(){return {ok:1,ms:Date.now()-t0,code:0}})
-          .catch(function(){return {ok:0,ms:0,code:0}});
+        return fetch('https://api.allorigins.win/raw?url='+encodeURIComponent(u))
+          .then(function(r){return {ok:r.ok?1:0,ms:Date.now()-t0,code:r.status}})
+          .catch(function(){
+            return fetch(u,{mode:'no-cors',cache:'no-store'})
+              .then(function(){return {ok:1,ms:Date.now()-t0,code:0}})
+              .catch(function(){return {ok:0,ms:0,code:0}});
+          });
       });
   }
   window.checkAll=async function(){

@@ -8,10 +8,13 @@
       location.origin+location.pathname.replace('afiliasi.html','')+'?ref='+r;
     document.getElementById('afStat').textContent=(+(localStorage.getItem('wz.refHit')||0))+' kunjungan · perujuk: '+(localStorage.getItem('wz.refName')||'—');
   }
+  function chk(b){var h=0;for(var i=0;i<b.length;i++)h=(h*31+b.charCodeAt(i))>>>0;
+    return h.toString(36).toUpperCase().slice(-2).padStart(2,'X')}
   window.mkCode=function(){
     var nm=document.getElementById('afName').value.trim();
     if(!nm){toast('Isi nama perujuk');sfx.err();return}
-    var r='WZ'+Math.random().toString(36).slice(2,7).toUpperCase();
+    var base='WZ'+Math.random().toString(36).slice(2,7).toUpperCase();
+    var r=base+'-'+chk(base);
     localStorage.setItem('wz.ref',r);
     localStorage.setItem('wz.refName',nm);
     localStorage.setItem('wz.refHit','0');

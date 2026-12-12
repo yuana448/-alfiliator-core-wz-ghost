@@ -2,6 +2,11 @@
 <main class="wrap">
 <h1 class="pageh">Panel <em>Admin</em></h1>
 <p class="sub">Kelola klien dan merek. Tersimpan lokal untuk demonstrasi.</p>
+<div class="panel" id="adLock"><div class="ph">Kunci akses</div>
+<div class="out" id="adRole">Mode tamu — hanya lihat.</div>
+<label>Kunci API</label><input id="adKey" placeholder="WZ-XXXX-XXXX-CHK">
+<div class="sbtn"><button class="btn solid" onclick="adUnlock()">Buka admin</button><button class="btn" onclick="adLock2()">Kunci lagi</button></div>
+<div class="note">Buat kunci di halaman Kunci API</div></div>
 <div class="panel"><div class="ph">Merek</div>
 <label>Nama merek</label><input id="adName" placeholder="ALFILIATOR">
 <label>Warna utama</label><input id="adCol" type="color" value="#4ade80">

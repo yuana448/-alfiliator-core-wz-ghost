@@ -24,7 +24,14 @@ window.onerror=function(m,s,l){
   document.body.setAttribute('data-skin',CFG.skin||'neon');
   document.body.setAttribute('data-fx',CFG.fx||'1');
   try{var rf=new URLSearchParams(location.search).get('ref');
-    if(rf){localStorage.setItem('wz.refHit',String((+localStorage.getItem('wz.refHit')||0)+1))}}catch(e){}
+    if(rf){
+      var bb=rf.split('-'),ok=true;
+      if(bb.length===2){var h=0;
+        for(var i=0;i<bb[0].length;i++)h=(h*31+bb[0].charCodeAt(i))>>>0;
+        ok=h.toString(36).toUpperCase().slice(-2).padStart(2,'X')===bb[1]}
+      localStorage.setItem('wz.refHit',String((+localStorage.getItem('wz.refHit')||0)+1));
+      if(!ok)localStorage.setItem('wz.refBad','1');else localStorage.removeItem('wz.refBad');
+    }}catch(e){}
   if(!document.getElementById('bgfx2')){
     var bg2=document.createElement('div');bg2.id='bgfx2';
     if(!CFG.anim)bg2.style.display='none';
@@ -239,7 +246,7 @@ window.onerror=function(m,s,l){
   }catch(e){}
   try{
     var ft=document.createElement('footer');ft.className='foot';
-    ft.innerHTML='<div class="footlinks"><a href="laporan.html">Laporan</a><a href="marketplace.html">Template</a><a href="afiliasi.html">Afiliasi</a><a href="admin.html">Admin</a><a href="status.html">Status</a><a href="akun.html">Akun</a><a href="api.html">API</a><a href="pasang.html">Pasang</a><a href="radar.html">Radar</a><a href="pdp.html">UU PDP</a><a href="komunitas.html">Komunitas</a><a href="diskusi.html">Diskusi</a><a href="about.html">Tentang</a><a href="faq.html">FAQ</a><a href="terms.html">Syarat</a><a href="privacy.html">Privasi</a><a href="contact.html">Kontak</a></div>'
+    ft.innerHTML='<div class="footlinks"><a href="laporan.html">Laporan</a><a href="marketplace.html">Template</a><a href="afiliasi.html">Afiliasi</a><a href="kunci.html">Kunci</a><a href="admin.html">Admin</a><a href="status.html">Status</a><a href="akun.html">Akun</a><a href="api.html">API</a><a href="pasang.html">Pasang</a><a href="radar.html">Radar</a><a href="pdp.html">UU PDP</a><a href="komunitas.html">Komunitas</a><a href="diskusi.html">Diskusi</a><a href="about.html">Tentang</a><a href="faq.html">FAQ</a><a href="terms.html">Syarat</a><a href="privacy.html">Privasi</a><a href="contact.html">Kontak</a></div>'
       +'<div>ALFILIATOR // WZ-GHOST · Secured by NeuralShield · SOC 2 in progress · Privacy-first</div>';
     document.body.appendChild(ft);
     var wa=document.createElement('a');wa.className='wafloat';wa.href='https://wa.me/6281292442362';

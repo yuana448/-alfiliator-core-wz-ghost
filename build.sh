@@ -61,6 +61,8 @@ for f in src/body/*.html; do
         printf '<script>\n'; cat src/api.js; printf '\n</script>\n' ;;
       admin.html)
         printf '<script>\n'; cat src/admin.js; printf '\n</script>\n' ;;
+      kunci.html)
+        printf '<script>\n'; cat src/kunci.js; printf '\n</script>\n' ;;
       roadmap.html)
         printf '<script>\n'; cat src/roadmap.js; printf '\n</script>\n' ;;
       tools.html)

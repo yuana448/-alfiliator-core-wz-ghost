@@ -32,7 +32,21 @@
     'Buat kode':['Create code','Gawé kode'],'Salin tautan':['Copy link','Salin tautan'],
     'Susun laporan':['Build report','Susun laporan'],'Cetak / Simpan PDF':['Print / Save PDF','Cetak / Simpen PDF'],
     'Kirim brief':['Send brief','Kirim brief'],'Tambah ke brief':['Add to brief','Tambah menyang brief'],
-    'Panduan':['Guide','Panduan'],'Lanjut':['Next','Lanjut'],'Lewati':['Skip','Liwati'],'Selesai':['Done','Rampung']
+    'Pindai perangkat':['Scan device','Pindai piranti'],'Salin spesifikasi':['Copy specs','Salin spesifikasi'],
+    'Periksa sekarang':['Check now','Priksa saiki'],'Uji':['Test','Uji'],'Buat kode':['Create code','Gawé kode'],
+    'Susun laporan':['Build report','Susun laporan'],'Kirim brief':['Send brief','Kirim brief'],
+    'Tambah ke brief':['Add to brief','Tambah menyang brief'],'Panduan':['Guide','Panduan'],
+    'Lanjut':['Next','Lanjut'],'Lewati':['Skip','Liwati'],'Selesai':['Done','Rampung'],
+    'Kekuatan & kebocoran sandi':['Strength & password leak','Kekiyatan & bocor sandi'],
+    'Cek kebocoran':['Check leaks','Priksa bocor'],'Audit domain':['Audit domain','Audit domain'],
+    'Kebocoran jaringan':['Network leak','Bocor jaringan'],'Saran':['Advice','Saranan'],
+    'Riwayat brief':['Brief history','Riwayat brief'],'Identitas':['Identity','Identitas'],
+    'Simpan identitas':['Save identity','Simpen identitas'],'Kode rujukan':['Referral code','Kode rujukan'],
+    'Status Layanan':['Service Status','Status Layanan'],'Host dipantau':['Monitored hosts','Host dipantau'],
+    'Periksa semua':['Check all','Priksa kabeh'],'Kunci API':['API key','Kunci API'],
+    'Buat kunci baru':['Create new key','Gawé kunci anyar'],'Kunci aktif':['Active keys','Kunci aktif'],
+    'Uji kunci':['Test key','Uji kunci'],'Mode admin':['Admin mode','Mode admin'],
+    'Mode tamu':['Guest mode','Mode tamu'],'Buka admin':['Unlock admin','Bukak admin'],'Lanjut':['Next','Lanjut'],'Lewati':['Skip','Liwati'],'Selesai':['Done','Rampung']
   };
   var K={'nav.home':'Home','nav.svc':'Layanan','nav.cat':'Katalog','nav.tools':'Alat','nav.radar':'Radar',
    'nav.pdp':'UU PDP','nav.kom':'Komunitas','nav.dis':'Diskusi','nav.acad':'Akademi','nav.docs':'Dokumen',

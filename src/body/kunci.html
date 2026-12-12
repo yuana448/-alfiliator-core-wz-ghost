@@ -1,0 +1,16 @@
+<header class="nav" id="nav"></header>
+<main class="wrap narrow">
+<h1 class="pageh">Kunci <em>API</em></h1>
+<p class="sub">Kunci dibuat lokal, dipakai untuk membuka panel admin dan mengakses endpoint. Simpan baik-baik.</p>
+<div class="panel"><div class="ph">Buat kunci</div>
+<input id="kName" placeholder="nama pemilik kunci">
+<button class="btn solid wide" onclick="mkKey()">Buat kunci baru</button>
+<div class="note">Format: WZ-XXXX-XXXX-CHK · berlaku 30 hari</div></div>
+<div class="panel"><div class="ph">Kunci aktif</div>
+<div id="kList" class="out">Kosong.</div>
+<button class="btn wide" onclick="kExport()">Ekspor daftar</button></div>
+<div class="panel"><div class="ph">Uji kunci</div>
+<input id="kTest" placeholder="tempel kunci">
+<button class="btn solid wide" onclick="kCheck()">Periksa</button>
+<div class="out" id="kOut">—</div></div>
+</main>

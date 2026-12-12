@@ -45,6 +45,16 @@
     if(localStorage.getItem('wz.sig'))document.getElementById('rOut').appendChild(img);
     sfx.ok();
   };
+  window.sendMail=function(){
+    var t=document.getElementById('rOut').textContent;
+    if(!t){toast('Susun dulu');return}
+    location.href='mailto:?subject='+encodeURIComponent('Laporan paparan')+'&body='+encodeURIComponent(t.slice(0,1800));
+  };
+  window.sendWa=function(){
+    var t=document.getElementById('rOut').textContent;
+    if(!t){toast('Susun dulu');return}
+    window.open('https://wa.me/6281292442362?text='+encodeURIComponent(t.slice(0,1400)),'_blank');
+  };
   window.dlTxt=function(){
     var t=document.getElementById('rOut').textContent;
     if(!t){toast('Susun dulu');return}

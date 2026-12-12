@@ -36,6 +36,26 @@
     if(w<=1720)return 'laptop';
     return 'desktop';
   }
+  var V=[],F=[];
+  function size(){var r=cv.parentElement.getBoundingClientRect();
+    W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
+  function quad(a,b,c,d){F.push([a,b,c,d])}
+  function box(cx,cy,cz,w,h,d){
+    var i=V.length,x=w/2,y=h/2,z=d/2;
+    [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].forEach(function(p){
+      V.push([cx+p[0]*x,cy+p[1]*y,cz+p[2]*z])});
+    quad(i+0,i+1,i+2,i+3);quad(i+5,i+4,i+7,i+6);
+    quad(i+4,i+0,i+3,i+7);quad(i+1,i+5,i+6,i+2);
+    quad(i+3,i+2,i+6,i+7);quad(i+4,i+5,i+1,i+0);
+  }
+  function poly(cx,cy,cz,r,seg,axis){
+    var i=V.length;
+    for(var a=0;a<seg;a++){var t=a/seg*Math.PI*2;
+      if(axis==='z')V.push([cx+Math.cos(t)*r,cy+Math.sin(t)*r,cz]);
+      else V.push([cx,cy+Math.sin(t)*r,cz+Math.cos(t)*r])}
+    var q=[];for(var a2=0;a2<seg;a2++)q.push(i+a2);F.push(q);
+  }
+  size();addEventListener('resize',size);
   function boxT(cx,cy,cz,w,h,d,tilt){
     var i=V.length,x=w/2,y=h/2,z=d/2;
     [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].forEach(function(p){
