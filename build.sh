@@ -28,6 +28,7 @@ for f in src/body/*.html; do
     printf '<style>\n'; cat src/style.css; printf '\n</style>\n</head><body>\n'
     cat "$f"
     printf '\n<script>\n'; cat src/app.js; printf '\n</script>\n'
+    printf '<script>\n'; cat src/i18n.js; printf '\n</script>\n'
     case "$n" in
       index.html)
         printf '<script>\n'; cat src/data.js; printf '\n</script>\n'
@@ -45,6 +46,20 @@ for f in src/body/*.html; do
         printf '<script>\n'; cat src/radar.js; printf '\n</script>\n' ;;
       pdp.html)
         printf '<script>\n'; cat src/pdp.js; printf '\n</script>\n' ;;
+      akun.html)
+        printf '<script>\n'; cat src/akun.js; printf '\n</script>\n' ;;
+      status.html)
+        printf '<script>\n'; cat src/status.js; printf '\n</script>\n' ;;
+      laporan.html)
+        printf '<script>\n'; cat src/report.js; printf '\n</script>\n' ;;
+      marketplace.html)
+        printf '<script>\n'; cat src/market.js; printf '\n</script>\n' ;;
+      afiliasi.html)
+        printf '<script>\n'; cat src/afiliasi.js; printf '\n</script>\n' ;;
+      api.html)
+        printf '<script>\n'; cat src/api.js; printf '\n</script>\n' ;;
+      admin.html)
+        printf '<script>\n'; cat src/admin.js; printf '\n</script>\n' ;;
       roadmap.html)
         printf '<script>\n'; cat src/roadmap.js; printf '\n</script>\n' ;;
       tools.html)

@@ -1,0 +1,16 @@
+<header class="nav" id="nav"></header>
+<main class="wrap narrow">
+<h1 class="pageh">Akun <em>Lokal</em></h1>
+<p class="sub">Tersimpan di perangkat, tanpa pendaftaran. Bisa diekspor kapan saja.</p>
+<div class="panel"><div class="ph">Identitas</div>
+<label for="aN">Nama</label><input id="aN" maxlength="40">
+<label for="aE">Email</label><input id="aE" type="email" maxlength="60">
+<label for="aW">WhatsApp</label><input id="aW" maxlength="20">
+<button class="btn solid wide" onclick="saveProfile()">Simpan identitas</button></div>
+<div class="panel"><div class="ph">Riwayat brief</div>
+<div id="bList" class="out">Kosong.</div>
+<div class="sbtn" style="margin-top:7px"><button class="btn" onclick="expB()">Ekspor</button><button class="btn" onclick="clrB()">Hapus semua</button></div></div>
+<div class="panel"><div class="ph">Kode rujukan</div>
+<div class="out" id="refOut">—</div>
+<button class="btn wide" onclick="mkRef()">Buat kode</button></div>
+</main>

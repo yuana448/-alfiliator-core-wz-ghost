@@ -2,7 +2,12 @@
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/about.html</loc><priority>0.8</priority></url>
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/academy.html</loc><priority>0.8</priority></url>
+  <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/admin.html</loc><priority>0.8</priority></url>
+  <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/afiliasi.html</loc><priority>0.8</priority></url>
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/ai.html</loc><priority>0.8</priority></url>
+  <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/akun.html</loc><priority>0.8</priority></url>
+  <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/android.html</loc><priority>0.8</priority></url>
+  <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/api.html</loc><priority>0.8</priority></url>
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/apps.html</loc><priority>0.8</priority></url>
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/contact.html</loc><priority>0.8</priority></url>
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/dashboard.html</loc><priority>0.8</priority></url>
@@ -13,6 +18,8 @@
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/faq.html</loc><priority>0.8</priority></url>
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/index.html</loc><priority>0.8</priority></url>
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/komunitas.html</loc><priority>0.8</priority></url>
+  <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/laporan.html</loc><priority>0.8</priority></url>
+  <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/marketplace.html</loc><priority>0.8</priority></url>
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/offline.html</loc><priority>0.8</priority></url>
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/pasang.html</loc><priority>0.8</priority></url>
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/pdp.html</loc><priority>0.8</priority></url>
@@ -21,6 +28,7 @@
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/radar.html</loc><priority>0.8</priority></url>
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/roadmap.html</loc><priority>0.8</priority></url>
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/security.html</loc><priority>0.8</priority></url>
+  <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/status.html</loc><priority>0.8</priority></url>
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/terms.html</loc><priority>0.8</priority></url>
   <url><loc>https://yuana448.github.io/-alfiliator-core-wz-ghost/tools.html</loc><priority>0.8</priority></url>
 </urlset>

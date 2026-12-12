@@ -1,0 +1,21 @@
+<header class="nav" id="nav"></header>
+<main class="wrap narrow">
+<h1 class="pageh">API <em>Publik</em></h1>
+<p class="sub">Titik akhir baca-saja untuk dipakai produk lain. Tanpa kunci, dibatasi 60 permintaan per menit.</p>
+<div class="panel"><div class="ph">GET /dns</div>
+<div class="out">Parameter: host, type
+Contoh: host=tokopedia.com, type=MX</div>
+<label>host</label><input id="apH" value="tokopedia.com">
+<label>type</label><select id="apT"><option>A</option><option>MX</option><option>TXT</option><option>NS</option><option>CAA</option></select>
+<button class="btn solid wide" onclick="apRun()">Coba</button>
+<div class="out" id="apOut">—</div></div>
+<div class="panel"><div class="ph">GET /dmarc</div>
+<div class="out">Membaca catatan _dmarc untuk sebuah domain.</div>
+<button class="btn wide" onclick="apDmarc()">Coba</button><div class="out" id="apOut2">—</div></div>
+<div class="panel"><div class="ph">GET /pwned</div>
+<div class="out">Mengirim 5 karakter pertama hash SHA-1. Sandi tidak pernah dikirim utuh.</div>
+<input id="apPw" placeholder="sandi"><button class="btn wide" onclick="apPw()">Coba</button><div class="out" id="apOut3">—</div></div>
+<div class="panel"><div class="ph">Paket berbayar</div><div class="out">Gratis 60/menit
+Rp 250.000 per bulan — 3.000/menit
+Rp 1.200.000 per bulan — tanpa batas + webhook</div></div>
+</main>

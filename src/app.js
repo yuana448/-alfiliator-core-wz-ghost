@@ -7,14 +7,14 @@ window.onerror=function(m,s,l){
   function $(i){return document.getElementById(i)}
   function all(s,r){return [].slice.call((r||document).querySelectorAll(s))}
   try{
-    var NAV=[['index.html','Home'],['pricing.html','Services'],['apps.html','Katalog'],['tools.html','Tools'],['radar.html','Radar'],['pdp.html','UU PDP'],['komunitas.html','Komunitas'],['diskusi.html','Diskusi'],['academy.html','Academy'],['docs.html','Docs'],['about.html','Tentang'],['contact.html','Kontak']];
+    var NAV=[['index.html','nav.home'],['pricing.html','nav.svc'],['apps.html','nav.cat'],['tools.html','nav.tools'],['radar.html','nav.radar'],['pdp.html','nav.pdp'],['komunitas.html','nav.kom'],['diskusi.html','nav.dis'],['academy.html','nav.acad'],['docs.html','nav.docs'],['about.html','nav.about'],['contact.html','Kontak']];
     var here=location.pathname.split('/').pop()||'index.html',nav=$('nav');
     if(nav)nav.innerHTML='<a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="12" r="3"/></svg><span>ALFILIATOR<i>WZ-GHOST</i></span></a>'
-      +'<nav class="links" id="links">'+NAV.map(function(x,i){return '<a href="'+x[0]+'"'+(x[0]===here&&i<1?' class="on"':'')+'>'+x[1]+'</a>'}).join('')+'</nav>'
+      +'<nav class="links" id="links">'+NAV.map(function(x,i){return '<a href="'+x[0]+'" data-i18n="'+x[1]+'"'+(x[0]===here&&i<1?' class="on"':'')+'>'+x[1].split('.').pop()+'</a>'}).join('')+'</nav>'
       +'<div class="navbtns"><a class="btn" href="dashboard.html">Launch App</a><button class="btn solid" id="cw" onclick="connectWallet()">Connect Wallet</button>'
       +'<button class="burger" onclick="document.getElementById(\'links\').classList.toggle(\'open\')">&#9776;</button></div>';
   }catch(e){}
-  var CFG={c:'green',skin:'neon',sound:true,vol:35,motion:70,hibp:'',venice:'',anim:true,net:true,car:false,cur:'IDR',voice:true,vPre:'tegas',vRate:1.12,vPitch:.5,vLang:'auto',vName:'',fx:'1'};
+  var CFG={c:'green',skin:'neon',sound:true,vol:35,motion:70,hibp:'',venice:'',anim:true,net:true,car:false,cur:'IDR',lang:'id',voice:true,vPre:'tegas',vRate:1.12,vPitch:.5,vLang:'auto',vName:'',fx:'1'};
   try{var raw=localStorage.getItem('wz.cfg');if(raw){var o=JSON.parse(raw);Object.keys(CFG).forEach(function(k){if(o[k]!==undefined&&o[k]!==null)CFG[k]=o[k]})}}catch(e){}
   CFG.vol=+CFG.vol||35;CFG.motion=+CFG.motion||70;
   if(isNaN(CFG.vol))CFG.vol=35;if(isNaN(CFG.motion))CFG.motion=70;
@@ -23,6 +23,8 @@ window.onerror=function(m,s,l){
   document.body.setAttribute('data-c',CFG.c||'green');
   document.body.setAttribute('data-skin',CFG.skin||'neon');
   document.body.setAttribute('data-fx',CFG.fx||'1');
+  try{var rf=new URLSearchParams(location.search).get('ref');
+    if(rf){localStorage.setItem('wz.refHit',String((+localStorage.getItem('wz.refHit')||0)+1))}}catch(e){}
   if(!document.getElementById('bgfx2')){
     var bg2=document.createElement('div');bg2.id='bgfx2';
     if(!CFG.anim)bg2.style.display='none';
@@ -215,7 +217,7 @@ window.onerror=function(m,s,l){
     var PALG=document.createElement('div');PALG.id='pal';
     PALG.innerHTML='<div class="box"><input id="pq" placeholder="Cari halaman…"><div class="res" id="pres"></div><div class="hint">Esc untuk tutup</div></div>';
     document.body.appendChild(PALG);
-    var PAGES=[['index.html','Beranda'],['apps.html','50 Aplikasi'],['pricing.html','Harga'],['enterprise.html','Enterprise'],['tools.html','Toolkit'],['security.html','Security Lab'],['device.html','Device Guard'],['ai.html','GHOST AI'],['academy.html','Academy'],['docs.html','Docs'],['roadmap.html','Roadmap'],['dashboard.html','Dashboard'],['contact.html','Kontak']];
+    var PAGES=[['index.html','Beranda'],['apps.html','50 Aplikasi'],['pricing.html','Harga'],['enterprise.html','Enterprise'],['tools.html','Toolkit'],['security.html','Security Lab'],['device.html','Device Guard'],['ai.html','GHOST AI'],['academy.html','nav.acad'],['docs.html','nav.docs'],['roadmap.html','Roadmap'],['dashboard.html','Dashboard'],['contact.html','Kontak']];
     function pdraw(){
       var q=($('pq').value||'').toLowerCase();
       $('pres').innerHTML=PAGES.filter(function(p){return !q||p[1].toLowerCase().indexOf(q)>=0})
@@ -237,7 +239,7 @@ window.onerror=function(m,s,l){
   }catch(e){}
   try{
     var ft=document.createElement('footer');ft.className='foot';
-    ft.innerHTML='<div class="footlinks"><a href="pasang.html">Pasang</a><a href="radar.html">Radar</a><a href="pdp.html">UU PDP</a><a href="komunitas.html">Komunitas</a><a href="diskusi.html">Diskusi</a><a href="about.html">Tentang</a><a href="faq.html">FAQ</a><a href="terms.html">Syarat</a><a href="privacy.html">Privasi</a><a href="contact.html">Kontak</a></div>'
+    ft.innerHTML='<div class="footlinks"><a href="laporan.html">Laporan</a><a href="marketplace.html">Template</a><a href="afiliasi.html">Afiliasi</a><a href="admin.html">Admin</a><a href="status.html">Status</a><a href="akun.html">Akun</a><a href="api.html">API</a><a href="pasang.html">Pasang</a><a href="radar.html">Radar</a><a href="pdp.html">UU PDP</a><a href="komunitas.html">Komunitas</a><a href="diskusi.html">Diskusi</a><a href="about.html">Tentang</a><a href="faq.html">FAQ</a><a href="terms.html">Syarat</a><a href="privacy.html">Privasi</a><a href="contact.html">Kontak</a></div>'
       +'<div>ALFILIATOR // WZ-GHOST · Secured by NeuralShield · SOC 2 in progress · Privacy-first</div>';
     document.body.appendChild(ft);
     var wa=document.createElement('a');wa.className='wafloat';wa.href='https://wa.me/6281292442362';
@@ -318,6 +320,8 @@ window.onerror=function(m,s,l){
       +'<label style="margin-top:6px">Intensitas <span id="mv">'+CFG.motion+'</span></label>'
       +'<input type="range" id="mot" min="0" max="100" value="'+CFG.motion+'"></div>'
       +'<div class="grp"><b>MATA UANG</b><div class="tg"><span>Tampilan harga</span><button id="tgCur">'+CFG.cur+'</button></div></div>'
+      +'<div class="grp"><b>BAHASA</b><div class="sk">'+[['id','ID'],['en','EN'],['jv','JV']].map(function(x){
+        return '<button data-lng="'+x[0]+'"'+((CFG.lang||'id')===x[0]?' class="on"':'')+'>'+x[1]+'</button>'}).join('')+'</div></div>'
       +'<div class="grp"><b>SUARA AI</b><div class="tg"><span>Narator</span><button id="tgVoice" class="'+(CFG.voice?'on':'')+'">'+(CFG.voice?'on':'off')+'</button></div>'
       +'<div class="sk" style="margin-top:6px">'+['tegas','rendah','cepat'].map(function(x){
         return '<button data-vp="'+x+'"'+(CFG.vPre===x?' class="on"':'')+'>'+x+'</button>'}).join('')+'</div>'
@@ -377,6 +381,9 @@ window.onerror=function(m,s,l){
     fillVoices();
     if('speechSynthesis' in window)speechSynthesis.onvoiceschanged=fillVoices;
     $('vvoice').onchange=function(){CFG.vName=this.value;save();say('Suara dipilih')};
+    all('[data-lng]',dr).forEach(function(b){b.onclick=function(){
+      CFG.lang=b.dataset.lng;save();applyLang(CFG.lang);
+      all('[data-lng]',dr).forEach(function(x){x.classList.remove('on')});b.classList.add('on');sfx.ok()}});
     $('vlang').onchange=function(){CFG.vLang=this.value;CFG.vName='';pickVoice();fillVoices();save();say('Bahasa suara diatur')};
     all('#fxs button',dr).forEach(function(b){b.onclick=function(){
       CFG.fx=b.dataset.fx;document.body.setAttribute('data-fx',CFG.fx);save();sfx.ok();

@@ -380,3 +380,19 @@ body[data-fx="10"] .hero::before{background-image:linear-gradient(135deg,color-m
 .fxprev[data-p="10"] i{background-image:linear-gradient(135deg,color-mix(in srgb,var(--neon) 50%,transparent) 25%,transparent 25%,transparent 50%,color-mix(in srgb,var(--neon) 50%,transparent) 50%,color-mix(in srgb,var(--neon) 50%,transparent) 75%,transparent 75%);background-size:18px 18px;animation:fxA 7s linear infinite}
 body[data-fx="2"] #bgfx2,body[data-fx="2"] .hero::before{opacity:.55}
 body[data-fx="3"] #bgfx2{opacity:.5}
+
+@media print{
+  .nav,.foot,.briefbar,#gear,#sdrawer,#mask,.shfloat,.wafloat,#bgfx2,.hero::before,.no-print{display:none!important}
+  body{background:#fff;color:#111;font-size:11pt}
+  .panel,.out{border-color:#bbb;background:#fff;color:#111}
+  .pageh{color:#000}
+  a{color:#111;text-decoration:none}
+}
+.sig{border:1px dashed var(--line2);border-radius:var(--r);background:#fff;touch-action:none;display:block;width:100%}
+.sigwrap{position:relative}
+.uline{border-bottom:1px solid var(--line);padding:5px 0;font-size:10.5px;display:flex;justify-content:space-between;gap:10px}
+.uline b{color:var(--neon2)}
+.up{color:var(--neon)}.down{color:var(--red)}
+.tpl{border:1px solid var(--line);border-radius:var(--r);overflow:hidden;background:color-mix(in srgb,var(--panel) 85%,transparent)}
+.tpl .thumb{height:96px;background:linear-gradient(135deg,color-mix(in srgb,var(--neon) 20%,transparent),transparent 70%);display:grid;place-items:center;font-size:22px;color:var(--neon2)}
+.tpl .body{padding:9px}

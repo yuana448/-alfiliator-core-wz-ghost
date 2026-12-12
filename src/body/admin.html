@@ -1,0 +1,14 @@
+<header class="nav" id="nav"></header>
+<main class="wrap">
+<h1 class="pageh">Panel <em>Admin</em></h1>
+<p class="sub">Kelola klien dan merek. Tersimpan lokal untuk demonstrasi.</p>
+<div class="panel"><div class="ph">Merek</div>
+<label>Nama merek</label><input id="adName" placeholder="ALFILIATOR">
+<label>Warna utama</label><input id="adCol" type="color" value="#4ade80">
+<button class="btn solid wide" onclick="adBrand()">Terapkan merek</button>
+<div class="note">Merek diterapkan pada halaman ini dan disimpan</div></div>
+<div class="panel"><div class="ph">Klien</div>
+<div class="searchbar"><input id="adCn" placeholder="Nama klien"><select id="adPk"><option>Secure Launch</option><option>Landing</option><option>Aplikasi web</option><option>E-commerce</option><option>Retainer</option></select><button class="btn" onclick="adAdd()">Tambah</button></div>
+<div id="adList" class="out">Kosong.</div>
+<button class="btn wide" onclick="adExport()">Ekspor data klien</button></div>
+</main>

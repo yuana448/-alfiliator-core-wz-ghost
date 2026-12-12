@@ -1,0 +1,16 @@
+<header class="nav" id="nav"></header>
+<main class="wrap narrow">
+<h1 class="pageh">Laporan <em>Paparan</em></h1>
+<p class="sub">Gabungkan hasil radar menjadi laporan resmi, tanda tangani, lalu cetak ke PDF.</p>
+<div class="panel"><div class="ph">Identitas laporan</div>
+<label>Organisasi</label><input id="lOrg">
+<label>Diperiksa oleh</label><input id="lBy">
+<label>Catatan</label><textarea id="lNote" rows="2"></textarea>
+<button class="btn solid wide" onclick="buildReport()">Susun laporan</button></div>
+<div class="panel"><div class="ph">Tanda tangan</div>
+<div class="sigwrap"><canvas id="sig" class="sig" height="150"></canvas></div>
+<div class="sbtn" style="margin-top:7px"><button class="btn" onclick="clearSig()">Hapus</button><button class="btn solid" onclick="saveSig()">Kunci tanda tangan</button></div>
+<div class="note" id="sigNote">—</div></div>
+<div class="panel" id="out"><div class="ph">Pratinjau</div><div class="out" id="rOut">Belum disusun.</div></div>
+<div class="sbtn no-print"><button class="btn solid" onclick="window.print()">Cetak / Simpan PDF</button><button class="btn" onclick="dlTxt()">Unduh teks</button></div>
+</main>
