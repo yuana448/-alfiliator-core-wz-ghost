@@ -1,6 +1,7 @@
 #!/data/data/com.termux/files/usr/bin/bash
 cd "$HOME/alfiliator" || exit 1
 rm -rf docs; mkdir -p docs
+python3 src/mkicon.py docs
 touch docs/.nojekyll
 for f in src/body/*.html; do
   n=$(basename "$f")
