@@ -23,12 +23,20 @@
     var o=document.getElementById('lOrg').value||'—',
         b=document.getElementById('lBy').value||'—',
         n=document.getElementById('lNote').value||'—';
-    var a=[];try{a=JSON.parse(localStorage.getItem('wz.watch')||'[]')}catch(e){}
-    var sub=[];try{sub=JSON.parse(localStorage.getItem('wz.watchSub')||'{}')}catch(e){}
+    var h=[];try{h=JSON.parse(localStorage.getItem('wz.radar')||'[]')}catch(e){}
     var L=['LAPORAN PAPARAN DATA','Waktu: '+new Date().toLocaleString('id-ID'),
-      'Organisasi: '+o,'Diperiksa oleh: '+b,'','Ringkasan temuan:'];
-    if(a.length)a.forEach(function(x){L.push('· '+x.v+' — skor '+(x.s===null?'belum diperiksa':x.s))});
-    else L.push('· Belum ada data dari radar');
+      'Organisasi: '+o,'Diperiksa oleh: '+b,'',
+      'Jumlah pemeriksaan: '+h.length,''];
+    if(h.length){
+      var by={};h.forEach(function(x){by[x.type]=(by[x.type]||0)+1});
+      L.push('Rincian per jenis:');
+      Object.keys(by).forEach(function(k){L.push('· '+k+': '+by[k]+' pemeriksaan')});
+      L.push('','Temuan:');
+      h.forEach(function(x){
+        L.push('['+new Date(x.t).toLocaleString('id-ID')+'] '+x.type+' — '+(x.target==='—'?'sandi':x.target)+' · skor '+x.s);
+        (x.f||[]).forEach(function(f){L.push('    - '+(typeof f==='string'?f:JSON.stringify(f)))});
+      });
+    }else L.push('Belum ada pemeriksaan. Jalankan Radar lebih dulu.');
     L.push('','Catatan:',n,'','Tanda tangan:');
     document.getElementById('rOut').textContent=L.join('\n');
     var img=document.createElement('img');

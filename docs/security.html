@@ -437,6 +437,11 @@ body[data-fx="3"] #bgfx2{opacity:.5}
 <div class="panel"><div class="ph">Audit email domain</div><input id="domIn" placeholder="domain.com">
 <div class="sbtn"><button class="btn solid" onclick="auditDomain()">Audit</button><button class="btn" onclick="dork()">Dork</button></div>
 <div class="out" id="domRes">—</div><div class="out" id="dorkRes" style="display:none"></div></div>
+<div class="panel"><div class="ph">Header HTTP &amp; port</div>
+<input id="pbHost" placeholder="domain.com">
+<div class="sbtn"><button class="btn solid" onclick="probeHeaders()">Periksa header</button><button class="btn" onclick="probePorts()">Pindai port</button></div>
+<div class="out" id="pbOut">—</div>
+<div class="note">Layanan pihak ketiga, batas 50 permintaan per hari</div></div>
 <div class="panel"><div class="ph">Kebocoran jaringan</div>
 <button class="btn solid" onclick="webrtcLeak()">Uji</button><div class="out" id="leakOut">—</div></div>
 <div class="panel"><div class="ph">Saran</div><div class="out" id="advice">Isi uji di atas.</div></div>
@@ -880,33 +885,69 @@ window.onerror=function(m,s,l){
 </script>
 <script>
 (function(){
-  var D={
-    id:{'nav.home':'Home','nav.svc':'Layanan','nav.cat':'Katalog','nav.tools':'Alat','nav.radar':'Radar','nav.pdp':'UU PDP','nav.kom':'Komunitas','nav.dis':'Diskusi','nav.acad':'Akademi','nav.docs':'Dokumen','nav.pricing':'Harga','nav.pasang':'Pasang','nav.about':'Tentang','nav.contact':'Kontak',
-      'hero.search':'BANGUN INFRASTRUKTUR','hero.t2':'BERTENAGA AI MASA DEPAN','hero.sub':'Terapkan, amankan, dan skalakan proyek AI serta Web3 dengan kecerdasan waktu nyata. Keamanan kelas cetak biru, wawasan instan, tanpa percaya bawaan.',
-      'cta.app':'Buka aplikasi','cta.price':'Lihat harga','cta.install':'Pasang aplikasi',
-      'foot.install':'Pasang','foot.radar':'Radar','foot.pdp':'UU PDP','foot.kom':'Komunitas','foot.about':'Tentang','foot.faq':'FAQ','foot.terms':'Syarat','foot.priv':'Privasi','foot.contact':'Kontak'},
-    en:{'nav.home':'Home','nav.svc':'Services','nav.cat':'Catalog','nav.tools':'Tools','nav.radar':'Radar','nav.pdp':'PDP Law','nav.kom':'Community','nav.dis':'Discuss','nav.acad':'Academy','nav.docs':'Docs','nav.pricing':'Pricing','nav.pasang':'Install','nav.about':'About','nav.contact':'Contact',
-      'hero.search':'BUILD THE NEXT-GEN','hero.t2':'AI-POWERED INFRASTRUCTURE','hero.sub':'Deploy, secure, and scale AI & Web3 projects with real-time intelligence. Blueprint-grade security, instant insights, zero-trust by design.',
-      'cta.app':'Open app','cta.price':'See pricing','cta.install':'Install app',
-      'foot.install':'Install','foot.radar':'Radar','foot.pdp':'PDP Law','foot.kom':'Community','foot.about':'About','foot.faq':'FAQ','foot.terms':'Terms','foot.priv':'Privacy','foot.contact':'Contact'},
-    jv:{'nav.home':'Ngarep','nav.svc':'Layanan','nav.cat':'Katalog','nav.tools':'Piranti','nav.radar':'Radar','nav.pdp':'UU PDP','nav.kom':'Komunitas','nav.dis':'Rembug','nav.acad':'Sanggar','nav.docs':'Dokumen','nav.pricing':'Rega','nav.pasang':'Pasang','nav.about':'Babagan','nav.contact':'Hubungi',
-      'hero.search':'MBANGUN INFRASTRUKTUR','hero.t2':'BERTENAGA AI JAMAN SAIKI','hero.sub':'Pasang, amanken, lan gedekna proyek AI lan Web3 kanthi kapinteran wektu nyata. Keamanan kelas cetak biru, wawasan enggal, tanpa percoyo gawan.',
-      'cta.app':'Bukak aplikasi','cta.price':'Deleng rega','cta.install':'Pasang aplikasi',
-      'foot.install':'Pasang','foot.radar':'Radar','foot.pdp':'UU PDP','foot.kom':'Komunitas','foot.about':'Babagan','foot.faq':'FAQ','foot.terms':'Syarat','foot.priv':'Privasi','foot.contact':'Hubungi'}
+  var P={
+    'Home':['Home','Ngarep'],'Layanan':['Services','Layanan'],'Katalog':['Catalog','Katalog'],
+    'Alat':['Tools','Piranti'],'Radar':['Radar','Radar'],'UU PDP':['PDP Law','UU PDP'],
+    'Komunitas':['Community','Komunitas'],'Diskusi':['Discuss','Rembug'],'Akademi':['Academy','Sanggar'],
+    'Dokumen':['Docs','Dokumen'],'Harga':['Pricing','Rega'],'Pasang':['Install','Pasang'],
+    'Tentang':['About','Babagan'],'Kontak':['Contact','Hubungi'],
+    'Launch App':['Launch App','Bukak Aplikasi'],'Connect Wallet':['Connect Wallet','Sambung Dompet'],
+    'Lihat harga':['See pricing','Deleng rega'],'Katalog aplikasi':['App catalog','Katalog aplikasi'],
+    'Cek perangkat':['Check device','Priksa piranti'],'Security Lab':['Security Lab','Lab Keamanan'],
+    'Buka radar':['Open radar','Bukak radar'],'Hitung':['Calculate','Itung'],
+    'Hitung sekarang':['Calculate now','Itung saiki'],'Estimasi:':['Estimate:','Kira-kira:'],
+    'Jenis pekerjaan':['Job type','Jenis gawéan'],'Skala':['Scale','Skala'],'Tenggat':['Deadline','Tenggat'],
+    'Run Scan':['Run Scan','Pindai'],'Lab':['Lab','Lab'],'Lolos':['Passed','Lolos'],
+    'Critical':['Critical','Kritis'],'Medium':['Medium','Sedang'],
+    'Belum termasuk domain & hosting':['Excludes domain & hosting','Ora kalebu domain & hosting'],
+    'K A T A L O G &nbsp; A P L I K A S I':['A P P &nbsp; C A T A L O G','K A T A L O G &nbsp; A P L I K A S I'],
+    'Lihat semua 50 aplikasi':['See all 50 apps','Deleng kabeh 50 aplikasi'],
+    'Wallet belum terhubung':['Wallet not connected','Dompet durung nyambung'],
+    'Daftar Harga':['Price List','Daftar Rega'],
+    'Daftar':['Register','Daftar'],'Pesan':['Order','Pesan'],'Ambil':['Take','Njupuk'],
+    'Jadwalkan':['Schedule','Jadwalna'],'Langganan':['Subscribe','Langganan'],
+    'Mulai':['Start','Wiwit'],'Kirim':['Send','Kirim'],'Simpan':['Save','Simpen'],
+    'Hapus':['Delete','Busak'],'Copy':['Copy','Salin'],'Unduh':['Download','Unduh'],
+    'Periksa':['Check','Priksa'],'Cek':['Check','Priksa'],'Audit':['Audit','Audit'],
+    'Nama':['Name','Jeneng'],'Email':['Email','Email'],'Pesan':['Message','Pesan'],
+    'Sandi':['Password','Sandi'],'Domain':['Domain','Domain'],'Cari':['Search','Goleki'],
+    'Ringkasan':['Summary','Ringkesan'],'Hasil':['Result','Asil'],'Tindakan':['Action','Tumindak'],
+    'Pratinjau':['Preview','Pratinjau'],'Kelayakan':['Feasibility','Kepantesan'],
+    'Pindai perangkat':['Scan device','Pindai piranti'],'Salin spesifikasi':['Copy specs','Salin spesifikasi'],
+    'Periksa sekarang':['Check now','Priksa saiki'],'Uji':['Test','Uji'],
+    'Buat kode':['Create code','Gawé kode'],'Salin tautan':['Copy link','Salin tautan'],
+    'Susun laporan':['Build report','Susun laporan'],'Cetak / Simpan PDF':['Print / Save PDF','Cetak / Simpen PDF'],
+    'Kirim brief':['Send brief','Kirim brief'],'Tambah ke brief':['Add to brief','Tambah menyang brief'],
+    'Panduan':['Guide','Panduan'],'Lanjut':['Next','Lanjut'],'Lewati':['Skip','Liwati'],'Selesai':['Done','Rampung']
   };
+  var MAP={};
   window.applyLang=function(l){
-    var d=D[l]||D.id;
     document.documentElement.lang=l;
+    MAP={};
+    if(l!=='id'){
+      var idx=l==='en'?0:1;
+      Object.keys(P).forEach(function(k){MAP[k]=P[k][idx]});
+    }
     document.querySelectorAll('[data-i18n]').forEach(function(e){
-      var v=d[e.dataset.i18n];if(!v)return;
-      var kids=e.children.length;
-      if(kids){
-        var tn=null;
-        for(var i=0;i<e.childNodes.length;i++){if(e.childNodes[i].nodeType===3){tn=e.childNodes[i];break}}
-        if(tn)tn.nodeValue=v;else e.insertBefore(document.createTextNode(v),e.firstChild);
-      }else e.textContent=v;
+      var v=MAP[e.dataset.i18n]||e.dataset.i18n;
+      e.textContent=v;
     });
+    document.querySelectorAll('[placeholder]').forEach(function(e){
+      var k=e.getAttribute('placeholder');if(MAP[k])e.setAttribute('placeholder',MAP[k]);
+    });
+    if(l!=='id')walk(document.body);
   };
+  function walk(n){
+    if(n.nodeType===3){
+      var t=n.nodeValue,k=t.trim();
+      if(k&&MAP[k])n.nodeValue=t.replace(k,MAP[k]);
+      return;
+    }
+    if(n.nodeType!==1)return;
+    if(/^(SCRIPT|STYLE|CANVAS|CODE|OPTION)$/.test(n.tagName))return;
+    if(n.id==='chat'||n.classList&&n.classList.contains('out'))return;
+    for(var i=0;i<n.childNodes.length;i++)walk(n.childNodes[i]);
+  }
   window.applyLang((window.CFG&&CFG.lang)||'id');
 })();
 
@@ -1002,6 +1043,54 @@ window.onerror=function(m,s,l){
     dl:['Tambahkan SPF.','Naikkan DMARC ke p=reject.','Aktifkan DKIM.'],dok:['Pantau laporan DMARC.','Audit per kuartal.']};
   function adv(k){var l=A2[k];if(l)document.getElementById('advice').innerHTML=l.map(function(x){return '· '+x}).join('<br>')}
   adv('aman');
+})();
+
+</script>
+<script>
+(function(){
+  function $(i){return document.getElementById(i)}
+  window.probeHeaders=async function(){
+    var d=$('pbHost').value.trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'');
+    if(!d){$('pbOut').textContent='Isi domain';return}
+    $('pbOut').textContent='Mengambil header…';
+    try{
+      var r=await fetch('https://api.hackertarget.com/httpheaders/?q='+encodeURIComponent(d));
+      var t=await r.text();
+      if(/error|API count/i.test(t)&&t.length<80){$('pbOut').textContent=t;return}
+      var rows=t.split('\n').filter(Boolean).map(function(l){
+        var m=l.match(/^([A-Za-z0-9-]+):\s*(.*)$/);
+        if(!m)return null;
+        var k=m[1].toLowerCase(),v=m[2],st=1,note='';
+        if(k==='strict-transport-security'){st=0;note=' · HSTS ada'}
+        if(k==='content-security-policy')note=' · CSP ada';
+        if(k==='x-frame-options')note=' · anti clickjacking';
+        if(k==='server'&&/\d/.test(v)){st=0;note=' · versi terbuka'}
+        if(k==='x-powered-by'){st=0;note=' · teknologi terbuka'}
+        var c=st===1?'#4ade80':'#fbbf24';
+        return '<div style="padding:1px 0"><span style="color:'+c+'">'+k+'</span>: '+v+note+'</div>';
+      }).filter(Boolean);
+      $('pbOut').innerHTML=rows.join('')||t.slice(0,800);
+      sfx.ok();
+    }catch(e){$('pbOut').textContent='Gagal: '+e.message}
+  };
+  window.probePorts=async function(){
+    var d=$('pbHost').value.trim().replace(/^https?:\/\//,'').replace(/\/.*$/,'');
+    if(!d){$('pbOut').textContent='Isi domain';return}
+    $('pbOut').textContent='Mencari IP…';
+    try{
+      var j=await fetch('https://dns.google/resolve?name='+encodeURIComponent(d)+'&type=A').then(function(r){return r.json()});
+      var ip=(j.Answer||[]).filter(function(x){return x.type===1})[0];
+      if(!ip){$('pbOut').textContent='Domain tidak menunjuk IP';return}
+      $('pbOut').textContent='Memindai '+ip.data+' …';
+      var r2=await fetch('https://api.hackertarget.com/nmap/?q='+ip.data);
+      var t=await r2.text();
+      var open=(t.match(/(\d+)\/(tcp|udp)\s+open\s+(\S+)/g)||[]);
+      $('pbOut').innerHTML=(open.length?'<b style="color:#fbbf24">'+open.length+' port terbuka</b><br>'
+        +open.map(function(x){return '<div>'+x+'</div>'}).join(''):'<span style="color:#4ade80">Tidak ada port umum terbuka</span>')
+        +'<div style="color:#5e8f74;font-size:9px;margin-top:4px">Sumber: hackertarget · batas 50/hari</div>';
+      open.length?sfx.err():sfx.ok();
+    }catch(e){$('pbOut').textContent='Gagal: '+e.message}
+  };
 })();
 
 </script>

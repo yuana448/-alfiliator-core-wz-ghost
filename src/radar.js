@@ -12,6 +12,13 @@
     s>=75?sfx.ok():sfx.err();
   }
   function setSub(k,v){SUB[k]=v;score()}
+  function log(type,target,sc,findings){
+    try{
+      var a=JSON.parse(localStorage.getItem('wz.radar')||'[]');
+      a.unshift({t:Date.now(),type:type,target:target,s:sc,f:findings||[]});
+      localStorage.setItem('wz.radar',JSON.stringify(a.slice(0,60)));
+    }catch(e){}
+  }
   function fix(l){$('fix').innerHTML=l.map(function(x){return '· '+x}).join('<br>')}
 
   function bits(p){var s=0;if(/[a-z]/.test(p))s+=26;if(/[A-Z]/.test(p))s+=26;if(/[0-9]/.test(p))s+=10;if(/[^a-zA-Z0-9]/.test(p))s+=32;
@@ -38,9 +45,9 @@
       if(!r.ok)throw new Error('HTTP '+r.status);
       var t=await r.text(),f=0;
       t.split('\n').forEach(function(l){var q=l.split(':');if(q[0]&&q[0].trim()===h.slice(5))f=parseInt(q[1])});
-      if(f){$('rPwOut').innerHTML='<b style="color:#ff6b6b">Bocor '+f.toLocaleString('id-ID')+' kali.</b>';setSub('pwb',10);sfx.err();
+      if(f){log('sandi','—',10,['bocor '+f+' kali']);$('rPwOut').innerHTML='<b style="color:#ff6b6b">Bocor '+f.toLocaleString('id-ID')+' kali.</b>';setSub('pwb',10);sfx.err();
         fix(['Ganti sandi ini sekarang.','Ganti juga di akun lain yang memakai sandi sama.','Aktifkan 2FA.'])}
-      else{$('rPwOut').innerHTML='<b style="color:#4ade80">Tidak ditemukan di basis kebocoran.</b>';setSub('pwb',100);sfx.ok()}
+      else{log('sandi','—',100,[]);$('rPwOut').innerHTML='<b style="color:#4ade80">Tidak ditemukan di basis kebocoran.</b>';setSub('pwb',100);sfx.ok()}
     }catch(e){$('rPwOut').textContent='Gagal: '+e.message+' — periksa koneksi'}
   };
 
@@ -90,6 +97,7 @@
       total++;
       if(list&&list.length){
         bad++;
+        log('email',e,20,list.slice(0,6));
         row.innerHTML='<span style="color:#ff6b6b">'+esc(e)+' — '+list.length+' kebocoran ('+src+')</span><br>'
           +'<span style="color:#5e8f74;font-size:9px">· '+list.slice(0,6).map(esc).join(' · ')+'</span>';
       }else{
@@ -128,7 +136,7 @@
       $('rDomOut').innerHTML='Skor domain '+s+'/100<br>'+r.map(function(x){
         var c=x[0]===1?'#4ade80':x[0]===0?'#fbbf24':'#ff6b6b';
         return '<span style="color:'+c+'">['+(x[0]===1?'OK':x[0]===0?'WARN':'FAIL')+']</span> '+x[1]+' — '+x[2]}).join('<br>');
-      setSub('dom',s);s>=70?sfx.ok():sfx.err();
+      setSub('dom',s);log('domain',d,s,r.map(function(x){return x[1]+': '+x[2]}));s>=70?sfx.ok():sfx.err();
       if(s<70)fix(['Tambahkan SPF yang membatasi pengirim.','Naikkan DMARC ke p=reject.','Pasang DKIM di penyedia email.','Batasi penerbit sertifikat dengan CAA.']);
     }catch(e){$('rDomOut').textContent='Gagal: '+e.message}
   };
@@ -172,7 +180,7 @@
     $('rUrlOut').innerHTML='<b>Risiko: '+lv+' ('+s+'/100)</b><br>'+f.map(function(x){
       var c=x[0]===1?'#4ade80':x[0]===0?'#fbbf24':'#ff6b6b';
       return '<span style="color:'+c+'">['+(x[0]===1?'OK':'WARN')+']</span> '+x[1]+' — '+x[2]}).join('<br>');
-    setSub('url',s);s>=80?sfx.ok():sfx.err();
+    setSub('url',s);log('url',raw,s,f.map(function(x){return x[1]+': '+x[2]}));s>=80?sfx.ok():sfx.err();
     if(s<80)fix(['Buka lewat aplikasi resmi.','Periksa ejaan domain huruf per huruf.','Jangan isi sandi di halaman hasil tautan.']);
   };
   window.ipLeak=function(){

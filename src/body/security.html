@@ -15,6 +15,11 @@
 <div class="panel"><div class="ph">Audit email domain</div><input id="domIn" placeholder="domain.com">
 <div class="sbtn"><button class="btn solid" onclick="auditDomain()">Audit</button><button class="btn" onclick="dork()">Dork</button></div>
 <div class="out" id="domRes">—</div><div class="out" id="dorkRes" style="display:none"></div></div>
+<div class="panel"><div class="ph">Header HTTP &amp; port</div>
+<input id="pbHost" placeholder="domain.com">
+<div class="sbtn"><button class="btn solid" onclick="probeHeaders()">Periksa header</button><button class="btn" onclick="probePorts()">Pindai port</button></div>
+<div class="out" id="pbOut">—</div>
+<div class="note">Layanan pihak ketiga, batas 50 permintaan per hari</div></div>
 <div class="panel"><div class="ph">Kebocoran jaringan</div>
 <button class="btn solid" onclick="webrtcLeak()">Uji</button><div class="out" id="leakOut">—</div></div>
 <div class="panel"><div class="ph">Saran</div><div class="out" id="advice">Isi uji di atas.</div></div>

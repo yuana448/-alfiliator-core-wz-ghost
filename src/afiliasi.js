@@ -6,11 +6,18 @@
     c.textContent=r;
     document.getElementById('afLink').textContent=
       location.origin+location.pathname.replace('afiliasi.html','')+'?ref='+r;
-    document.getElementById('afStat').textContent=(+(localStorage.getItem('wz.refHit')||0))+' kunjungan';
+    document.getElementById('afStat').textContent=(+(localStorage.getItem('wz.refHit')||0))+' kunjungan · perujuk: '+(localStorage.getItem('wz.refName')||'—');
   }
   window.mkCode=function(){
+    var nm=document.getElementById('afName').value.trim();
+    if(!nm){toast('Isi nama perujuk');sfx.err();return}
     var r='WZ'+Math.random().toString(36).slice(2,7).toUpperCase();
-    localStorage.setItem('wz.ref',r);localStorage.setItem('wz.refHit','0');show();sfx.success();
+    localStorage.setItem('wz.ref',r);
+    localStorage.setItem('wz.refName',nm);
+    localStorage.setItem('wz.refHit','0');
+    try{var a=JSON.parse(localStorage.getItem('wz.aff')||'[]');
+      a.unshift({r:r,n:nm,t:Date.now()});localStorage.setItem('wz.aff',JSON.stringify(a.slice(0,20)))}catch(e){}
+    show();sfx.success();
   };
   window.afReset=function(){localStorage.removeItem('wz.ref');localStorage.setItem('wz.refHit','0');show();sfx.warn()};
   show();
