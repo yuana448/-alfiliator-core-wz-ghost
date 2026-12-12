@@ -7,73 +7,88 @@
   function classify(){
     var ua=navigator.userAgent||'';
     var plat=(navigator.platform||'')+' '+((navigator.userAgentData&&navigator.userAgentData.platform)||'');
-    var touch=navigator.maxTouchPoints||0,w=screen.width,os='unknown';
+    var touch=navigator.maxTouchPoints||0;
+    var w=Math.max(screen.width,screen.height),short=Math.min(screen.width,screen.height);
+    var os='unknown',form='desktop';
+    var ipad=/ipad/i.test(ua)||(/mac/i.test(plat)&&touch>1);
     if(/android/i.test(ua))os='android';
     else if(/iphone|ipod/i.test(ua))os='ios';
-    else if(/ipad/i.test(ua)||(/mac/i.test(plat)&&touch>1))os='ios';
+    else if(ipad)os='ios';
     else if(/cros/i.test(ua))os='chromeos';
     else if(/windows/i.test(plat+ua))os='windows';
     else if(/macintosh|mac os/i.test(plat+ua))os='mac';
     else if(/linux|x11/i.test(plat+ua))os='linux';
-    var form='desktop';
-    if(touch>0&&w<620)form='phone';
-    else if(touch>0&&w<1024)form='tablet';
+    if(ipad)form='tablet';
+    else if(/android/i.test(ua)&&touch>0)form=short<620?'phone':'tablet';
+    else if(/iphone|ipod/i.test(ua))form='phone';
+    else if(touch>0&&short<620)form='phone';
+    else if(touch>0&&short<900)form='tablet';
+    else if(short<=820)form='laptop';
+    else form='desktop';
+    if(/windows|mac/i.test(plat+ua)&&touch>1&&short<900)form='tablet';
     return {os:os,form:form};
   }
-  function modelFor(o,f){
-    if(o==='android')return 'android';
-    if(o==='ios')return 'iphone';
-    if(o==='windows')return 'pc';
-    if(o==='mac')return 'mac';
-    if(o==='linux'||o==='chromeos')return 'server';
-    return f==='phone'?'iphone':'hex';
+  var FORMLBL={phone:'ponsel',tablet:'tablet',desktop:'desktop'};
+  function modelFor(o,f,w){
+    if(f==='phone')return 'phone';
+    if(f==='tablet')return 'tablet';
+    if(o==='linux'||o==='chromeos')return 'desktop';
+    if(w<=1720)return 'laptop';
+    return 'desktop';
   }
-
-  function size(){var r=cv.parentElement.getBoundingClientRect();
-    W=r.width;H=r.height;cv.width=W*DPR;cv.height=H*DPR;ctx.setTransform(DPR,0,0,DPR,0,0)}
-  size();addEventListener('resize',size);
-
-  var V=[],F=[];
-  function quad(a,b,c,d){F.push([a,b,c,d])}
-  function box(cx,cy,cz,w,h,d){
+  function boxT(cx,cy,cz,w,h,d,tilt){
     var i=V.length,x=w/2,y=h/2,z=d/2;
     [[-1,-1,-1],[1,-1,-1],[1,1,-1],[-1,1,-1],[-1,-1,1],[1,-1,1],[1,1,1],[-1,1,1]].forEach(function(p){
-      V.push([cx+p[0]*x,cy+p[1]*y,cz+p[2]*z])});
+      V.push([cx+p[0]*x,cy+p[1]*y+(p[2]*z)*tilt,cz+p[2]*z])});
     quad(i+0,i+1,i+2,i+3);quad(i+5,i+4,i+7,i+6);
     quad(i+4,i+0,i+3,i+7);quad(i+1,i+5,i+6,i+2);
     quad(i+3,i+2,i+6,i+7);quad(i+4,i+5,i+1,i+0);
   }
-  function poly(cx,cy,cz,r,seg,axis){
-    var i=V.length;
-    for(var a=0;a<seg;a++){var t=a/seg*Math.PI*2;
-      if(axis==='z')V.push([cx+Math.cos(t)*r,cy+Math.sin(t)*r,cz]);
-      else V.push([cx,cy+Math.sin(t)*r,cz+Math.cos(t)*r])}
-    var q=[];for(var a2=0;a2<seg;a2++)q.push(i+a2);F.push(q);
+  function slab(cx,cy,cz,w,h,d){
+    box(cx,cy,cz,w,h,d);
+    box(cx,cy,cz-d/2-.01,w*.86,h*.86,.02);
   }
   function build(m){
     V=[];F=[];
-    if(m==='android'){
-      box(0,.55,0,1.5,1.0,1.3);box(0,1.25,0,1.9,.55,1.4);
-      poly(0,1.55,0,.95,14,'z');
-      box(-.35,1.62,.5,.16,.16,.06);box(.35,1.62,.5,.16,.16,.06);
-      box(-.72,1.92,0,.06,.42,.06);box(.72,1.92,0,.06,.42,.06);
-      box(-.55,.05,0,.42,.5,1.0);box(.55,.05,0,.42,.5,1.0);
-      box(-.55,.6,0,.12,.5,1.0);box(.55,.6,0,.12,.5,1.0);
-    }else if(m==='iphone'){
-      box(0,.9,0,1.5,2.9,.32);box(0,1.85,0,.9,.16,.34);
-      box(0,.9,-.18,1.28,2.5,.02);box(-.62,1.9,-.17,.1,.1,.02);
-    }else if(m==='pc'){
-      box(0,1.55,0,3.0,1.9,.18);box(0,1.55,.12,2.7,1.6,.02);
-      box(0,.5,0,.5,.9,.4);box(0,.06,0,1.8,.12,.9);
-      box(2.4,.9,0,.8,1.8,1.0);box(2.4,1.5,.52,.5,.5,.02);
-    }else if(m==='mac'){
-      box(0,.25,0,2.9,.14,2.0);box(0,1.5,-.95,2.7,1.9,.12);
-      box(0,1.5,-.88,2.4,1.6,.02);box(0,.25,1.02,.6,.02,.14);
-    }else if(m==='server'){
-      for(var i=0;i<4;i++)box(0,.28+i*.62,0,1.9,.5,1.5);
-      box(-.8,.55,.78,.1,.1,.04);box(-.8,1.17,.78,.1,.1,.04);
+    if(m==='phone'){
+      box(0,1.35,0,1.42,2.9,.30);
+      box(0,1.35,-.17,1.22,2.62,.02);
+      box(0,2.86,-.18,.42,.18,.02);
+      box(-.72,1.9,0,.05,.34,.14);box(-.72,1.42,0,.05,.24,.14);
+      box(0,.16,-.17,.5,.04,.02);
+      box(0,2.7,.16,.2,.1,.03);
+    }else if(m==='tablet'){
+      box(0,1.5,0,2.3,3.2,.26);
+      box(0,1.5,-.15,2.05,2.95,.02);
+      box(0,2.98,-.16,.28,.14,.02);
+      box(0,.18,-.15,.9,.05,.02);
+    }else if(m==='laptop'){
+      box(0,.12,0,3.2,.14,2.15);
+      box(0,.19,-.72,3.2,.02,1.2);
+      for(var r=0;r<4;r++)for(var c2=0;c2<11;c2++)
+        box(-1.35+c2*.27,.2,.05+r*.2,.22,.03,.15);
+      box(0,.2,.62,.95,.03,.5);
+      boxT(0,1.05,-1.12,3.2,2.0,.1,-.42);
+      boxT(0,1.05,-1.06,2.95,1.8,.02,-.42);
+      box(0,.2,-1.05,1.1,.04,.12);
+    }else if(m==='desktop'){
+      box(0,1.75,0,3.0,1.85,.16);
+      box(0,1.75,-.1,2.72,1.6,.02);
+      box(0,.85,0,.34,.85,.28);
+      box(0,.4,0,1.7,.1,.9);
+      box(2.35,.95,0,.85,1.85,1.05);
+      box(2.35,1.5,.53,.5,.5,.02);
+      for(var v2=0;v2<7;v2++)box(2.35,.35+v2*.16,.53,.55,.03,.02);
+      box(-2.05,.18,.3,1.1,.05,.42);
+    }else if(m==='tv'){
+      box(0,1.8,0,3.9,2.2,.14);
+      box(0,1.8,-.09,3.6,1.95,.02);
+      box(0,.62,0,.4,.8,.3);
+      box(0,.2,0,1.9,.1,.8);
     }else{
-      poly(0,1,0,1.0,6,'z');poly(0,1,0,.72,6,'z');box(0,1,0,.06,1.9,.06);
+      poly(0,1.2,0,1.15,6,'z');
+      poly(0,1.2,0,.85,6,'z');
+      box(0,1.2,0,.05,2.1,.05);
     }
   }
   function proj(v,ry){
@@ -195,7 +210,7 @@
     if(BUSY)return;
     BUSY=true;
     var r=classify();
-    OS=r.os;FORM=r.form;MODEL=modelFor(r.os,r.form);
+    OS=r.os;FORM=r.form;MODEL=modelFor(r.os,r.form,screen.width);
     build(MODEL);ENT=0;
     var verdict=document.getElementById('verdict'),spec=document.getElementById('specOut');
     verdict.innerHTML='—';spec.innerHTML='';
@@ -265,11 +280,11 @@
   (function auto(){
     try{
       var r=classify();
-      OS=r.os;FORM=r.form;MODEL=modelFor(r.os,r.form);
+      OS=r.os;FORM=r.form;MODEL=modelFor(r.os,r.form,screen.width);
       build(MODEL);
       var n=document.getElementById('osName'),f=document.getElementById('osForm');
       if(n)n.textContent=LABEL[r.os]||'tidak dikenal';
-      if(f)f.textContent=r.form;
+      if(f)f.textContent=FORMLBL[r.form]||r.form;
       var st=document.getElementById('stg');if(st)st.textContent='perangkat dikenali · tekan pindai';
     }catch(e){}
   })();
