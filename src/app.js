@@ -11,7 +11,7 @@ window.onerror=function(m,s,l){
     var here=location.pathname.split('/').pop()||'index.html',nav=$('nav');
     if(nav)nav.innerHTML='<a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="12" r="3"/></svg><span>ALFILIATOR<i>WZ-GHOST</i></span></a>'
       +'<nav class="links" id="links">'+NAV.map(function(x,i){return '<a href="'+x[0]+'" data-i18n="'+x[1]+'"'+(x[0]===here&&i<1?' class="on"':'')+'>'+x[1].split('.').pop()+'</a>'}).join('')+'</nav>'
-      +'<div class="navbtns"><a class="btn" href="dashboard.html">Launch App</a><button class="btn solid" id="cw" onclick="connectWallet()">Connect Wallet</button>'
+      +'<div class="navbtns"><a class="btn" href="dashboard.html" data-i18n="cta.app">Launch App</a><button class="btn solid" id="cw" onclick="connectWallet()">Connect Wallet</button>'
       +'<button class="burger" onclick="document.getElementById(\'links\').classList.toggle(\'open\')">&#9776;</button></div>';
   }catch(e){}
   var CFG={c:'green',skin:'neon',sound:true,vol:35,motion:70,hibp:'',venice:'',anim:true,net:true,car:false,cur:'IDR',lang:'id',voice:true,vPre:'tegas',vRate:1.12,vPitch:.5,vLang:'auto',vName:'',fx:'1'};

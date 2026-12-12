@@ -466,7 +466,7 @@ window.onerror=function(m,s,l){
     var here=location.pathname.split('/').pop()||'index.html',nav=$('nav');
     if(nav)nav.innerHTML='<a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="12" r="3"/></svg><span>ALFILIATOR<i>WZ-GHOST</i></span></a>'
       +'<nav class="links" id="links">'+NAV.map(function(x,i){return '<a href="'+x[0]+'" data-i18n="'+x[1]+'"'+(x[0]===here&&i<1?' class="on"':'')+'>'+x[1].split('.').pop()+'</a>'}).join('')+'</nav>'
-      +'<div class="navbtns"><a class="btn" href="dashboard.html">Launch App</a><button class="btn solid" id="cw" onclick="connectWallet()">Connect Wallet</button>'
+      +'<div class="navbtns"><a class="btn" href="dashboard.html" data-i18n="cta.app">Launch App</a><button class="btn solid" id="cw" onclick="connectWallet()">Connect Wallet</button>'
       +'<button class="burger" onclick="document.getElementById(\'links\').classList.toggle(\'open\')">&#9776;</button></div>';
   }catch(e){}
   var CFG={c:'green',skin:'neon',sound:true,vol:35,motion:70,hibp:'',venice:'',anim:true,net:true,car:false,cur:'IDR',lang:'id',voice:true,vPre:'tegas',vRate:1.12,vPitch:.5,vLang:'auto',vName:'',fx:'1'};
@@ -892,15 +892,15 @@ window.onerror=function(m,s,l){
 (function(){
   var D={
     id:{'nav.home':'Home','nav.svc':'Layanan','nav.cat':'Katalog','nav.tools':'Alat','nav.radar':'Radar','nav.pdp':'UU PDP','nav.kom':'Komunitas','nav.dis':'Diskusi','nav.acad':'Akademi','nav.docs':'Dokumen','nav.pricing':'Harga','nav.pasang':'Pasang','nav.about':'Tentang','nav.contact':'Kontak',
-      'hero.t1':'BANGUN INFRASTRUKTUR','hero.t2':'BERTENAGA AI MASA DEPAN','hero.sub':'Terapkan, amankan, dan skalakan proyek AI serta Web3 dengan kecerdasan waktu nyata. Keamanan kelas cetak biru, wawasan instan, tanpa percaya bawaan.',
+      'hero.search':'BANGUN INFRASTRUKTUR','hero.t2':'BERTENAGA AI MASA DEPAN','hero.sub':'Terapkan, amankan, dan skalakan proyek AI serta Web3 dengan kecerdasan waktu nyata. Keamanan kelas cetak biru, wawasan instan, tanpa percaya bawaan.',
       'cta.app':'Buka aplikasi','cta.price':'Lihat harga','cta.install':'Pasang aplikasi',
       'foot.install':'Pasang','foot.radar':'Radar','foot.pdp':'UU PDP','foot.kom':'Komunitas','foot.about':'Tentang','foot.faq':'FAQ','foot.terms':'Syarat','foot.priv':'Privasi','foot.contact':'Kontak'},
     en:{'nav.home':'Home','nav.svc':'Services','nav.cat':'Catalog','nav.tools':'Tools','nav.radar':'Radar','nav.pdp':'PDP Law','nav.kom':'Community','nav.dis':'Discuss','nav.acad':'Academy','nav.docs':'Docs','nav.pricing':'Pricing','nav.pasang':'Install','nav.about':'About','nav.contact':'Contact',
-      'hero.t1':'BUILD THE NEXT-GEN','hero.t2':'AI-POWERED INFRASTRUCTURE','hero.sub':'Deploy, secure, and scale AI & Web3 projects with real-time intelligence. Blueprint-grade security, instant insights, zero-trust by design.',
+      'hero.search':'BUILD THE NEXT-GEN','hero.t2':'AI-POWERED INFRASTRUCTURE','hero.sub':'Deploy, secure, and scale AI & Web3 projects with real-time intelligence. Blueprint-grade security, instant insights, zero-trust by design.',
       'cta.app':'Open app','cta.price':'See pricing','cta.install':'Install app',
       'foot.install':'Install','foot.radar':'Radar','foot.pdp':'PDP Law','foot.kom':'Community','foot.about':'About','foot.faq':'FAQ','foot.terms':'Terms','foot.priv':'Privacy','foot.contact':'Contact'},
     jv:{'nav.home':'Ngarep','nav.svc':'Layanan','nav.cat':'Katalog','nav.tools':'Piranti','nav.radar':'Radar','nav.pdp':'UU PDP','nav.kom':'Komunitas','nav.dis':'Rembug','nav.acad':'Sanggar','nav.docs':'Dokumen','nav.pricing':'Rega','nav.pasang':'Pasang','nav.about':'Babagan','nav.contact':'Hubungi',
-      'hero.t1':'MBANGUN INFRASTRUKTUR','hero.t2':'BERTENAGA AI JAMAN SAIKI','hero.sub':'Pasang, amanken, lan gedekna proyek AI lan Web3 kanthi kapinteran wektu nyata. Keamanan kelas cetak biru, wawasan enggal, tanpa percoyo gawan.',
+      'hero.search':'MBANGUN INFRASTRUKTUR','hero.t2':'BERTENAGA AI JAMAN SAIKI','hero.sub':'Pasang, amanken, lan gedekna proyek AI lan Web3 kanthi kapinteran wektu nyata. Keamanan kelas cetak biru, wawasan enggal, tanpa percoyo gawan.',
       'cta.app':'Bukak aplikasi','cta.price':'Deleng rega','cta.install':'Pasang aplikasi',
       'foot.install':'Pasang','foot.radar':'Radar','foot.pdp':'UU PDP','foot.kom':'Komunitas','foot.about':'Babagan','foot.faq':'FAQ','foot.terms':'Syarat','foot.priv':'Privasi','foot.contact':'Hubungi'}
   };
@@ -908,7 +908,13 @@ window.onerror=function(m,s,l){
     var d=D[l]||D.id;
     document.documentElement.lang=l;
     document.querySelectorAll('[data-i18n]').forEach(function(e){
-      var v=d[e.dataset.i18n];if(v)e.textContent=v;
+      var v=d[e.dataset.i18n];if(!v)return;
+      var kids=e.children.length;
+      if(kids){
+        var tn=null;
+        for(var i=0;i<e.childNodes.length;i++){if(e.childNodes[i].nodeType===3){tn=e.childNodes[i];break}}
+        if(tn)tn.nodeValue=v;else e.insertBefore(document.createTextNode(v),e.firstChild);
+      }else e.textContent=v;
     });
   };
   window.applyLang((window.CFG&&CFG.lang)||'id');
