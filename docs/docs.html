@@ -430,6 +430,14 @@ body[data-fx="3"] #bgfx2{opacity:.5}
 .ownbadge{display:inline-block;margin-left:8px;padding:2px 7px;border:1px solid #7dffb0;border-radius:4px;font-size:9px;letter-spacing:.14em;color:#7dffb0}
 body.guest .ownonly{opacity:.55}
 
+body.isguest::after{content:'TAMU · ALFILIATOR';position:fixed;top:44%;left:50%;
+ transform:translate(-50%,-50%) rotate(-28deg);font-size:clamp(34px,9vw,90px);font-weight:800;
+ letter-spacing:.14em;color:rgba(125,255,176,.055);pointer-events:none;z-index:1;white-space:nowrap}
+#qchip{position:fixed;left:12px;bottom:12px;z-index:80;padding:7px 12px;border-radius:99px;
+ background:rgba(6,12,9,.9);border:1px solid var(--line);font-size:11px;opacity:.85}
+body:not(.isguest) #ownpanel{display:block}
+body.isguest #ownpanel{display:none}
+
 </style>
 </head><body>
 <header class="nav" id="nav"></header>
@@ -918,6 +926,32 @@ window.onerror=function(m,s,l){
     }
   }
   if(document.readyState!=='loading') run(); else document.addEventListener('DOMContentLoaded',run);
+})();
+
+/* akses penuh pemilik */
+(function(){
+  var OWNERMODE=false;
+  function apply(){
+    if(!window.WZK) return;
+    var o=WZK.state()==='owner';
+    OWNERMODE=o;
+    document.body.classList.toggle('isowner',o);
+    document.querySelectorAll('.ownonly').forEach(function(e){
+      e.style.display = o ? '' : 'none';
+    });
+    if(o){
+      document.documentElement.setAttribute('data-owner','1');
+      document.querySelectorAll('[disabled]').forEach(function(e){
+        if(e.dataset.lock==='1'){ e.disabled=false; delete e.dataset.lock }
+      });
+    }else{
+      document.documentElement.removeAttribute('data-owner');
+    }
+  }
+  addEventListener('wzchange',apply);
+  document.addEventListener('DOMContentLoaded',apply);
+  if(document.readyState!=='loading') apply();
+  window.OWNERMODE=function(){return OWNERMODE};
 })();
 
 </script>

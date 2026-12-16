@@ -456,3 +456,29 @@ window.onerror=function(m,s,l){
   }
   if(document.readyState!=='loading') run(); else document.addEventListener('DOMContentLoaded',run);
 })();
+
+/* akses penuh pemilik */
+(function(){
+  var OWNERMODE=false;
+  function apply(){
+    if(!window.WZK) return;
+    var o=WZK.state()==='owner';
+    OWNERMODE=o;
+    document.body.classList.toggle('isowner',o);
+    document.querySelectorAll('.ownonly').forEach(function(e){
+      e.style.display = o ? '' : 'none';
+    });
+    if(o){
+      document.documentElement.setAttribute('data-owner','1');
+      document.querySelectorAll('[disabled]').forEach(function(e){
+        if(e.dataset.lock==='1'){ e.disabled=false; delete e.dataset.lock }
+      });
+    }else{
+      document.documentElement.removeAttribute('data-owner');
+    }
+  }
+  addEventListener('wzchange',apply);
+  document.addEventListener('DOMContentLoaded',apply);
+  if(document.readyState!=='loading') apply();
+  window.OWNERMODE=function(){return OWNERMODE};
+})();

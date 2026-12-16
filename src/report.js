@@ -62,3 +62,22 @@
     var x=document.createElement('a');x.href=URL.createObjectURL(bl);x.download='laporan.txt';x.click();
   };
 })();
+
+/* tanda air laporan */
+(function(){
+  function mark(){
+    var g=window.WZK&&WZK.state&&WZK.state()!=='owner';
+    if(!g) return;
+    var t=document.querySelector('.wrap')||document.body;
+    if(document.getElementById('wmmark')) return;
+    var d=document.createElement('div'); d.id='wmmark';
+    d.textContent='LAPORAN TAMU · ALFILIATOR · '+new Date().toLocaleDateString('id-ID');
+    d.style.cssText='margin-top:18px;padding:8px 10px;border:1px dashed #2b6b46;border-radius:8px;font-size:11px;opacity:.8';
+    t.appendChild(d);
+    var s=document.createElement('style');
+    s.textContent='@media print{#wmmark{display:block!important}body.isguest::after{color:rgba(0,0,0,.08)}}';
+    document.head.appendChild(s);
+  }
+  document.addEventListener('DOMContentLoaded',mark);
+  addEventListener('wzchange',function(){ var e=document.getElementById('wmmark'); if(e) e.remove(); mark(); });
+})();
