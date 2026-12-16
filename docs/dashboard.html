@@ -544,8 +544,7 @@ function fpHash(){ return dj(fp()) }
 function devs(){ try{ return JSON.parse(g('wz.devs','{}')) }catch(e){ return {} } }
 async function tok(id,exp,scope){
   var p=id+'|'+exp+'|'+scope+'|'+fpHash();
-  var sg; try{ sg=subtle()?await hmac('T'+p):dj(sec()+'T'+p) }catch(e){ sg=dj(sec()+'T'+p) }
-  return p+'|'+sg;
+  return p+'|'+dj(sec()+'T'+p);
 }
 function tokOk(t){
   var a=String(t||'').split('|');
@@ -799,7 +798,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 </script>
 <!--/WZ_ENGINE-->
 <aside class="side"><a class="logo" href="index.html"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4"><path d="M12 2l8.5 5v10L12 22l-8.5-5V7z"/><circle cx="12" cy="12" r="3"/></svg><span>ALFILIATOR<i>WZ-GHOST</i></span></a>
-<nav class="sidenav"><a class="on" href="dashboard.html">Overview</a><a href="apps.html">Katalog</a><a href="security.html">Security</a><a href="device.html">Device</a><a href="tools.html">Tools</a><a href="pricing.html">Pricing</a></nav>
+<nav class="sidenav"><a class="on" href="dashboard.html">Overview</a><a href="apps.html">Katalog</a><a href="security.html">Security</a><a href="device.html">Device</a><a href="gudang.html">Gudang</a><a href="tools.html">Tools</a><a href="pricing.html">Pricing</a></nav>
 <div class="sidecard"><b>Plan</b><p>Free · 3 scan/hari</p><button class="btn solid wide" onclick="toast('Upgrade')">Upgrade</button></div>
 <a class="btn wide" href="index.html">Keluar</a></aside>
 <main class="dashmain">

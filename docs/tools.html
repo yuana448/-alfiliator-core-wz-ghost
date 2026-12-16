@@ -544,8 +544,7 @@ function fpHash(){ return dj(fp()) }
 function devs(){ try{ return JSON.parse(g('wz.devs','{}')) }catch(e){ return {} } }
 async function tok(id,exp,scope){
   var p=id+'|'+exp+'|'+scope+'|'+fpHash();
-  var sg; try{ sg=subtle()?await hmac('T'+p):dj(sec()+'T'+p) }catch(e){ sg=dj(sec()+'T'+p) }
-  return p+'|'+sg;
+  return p+'|'+dj(sec()+'T'+p);
 }
 function tokOk(t){
   var a=String(t||'').split('|');
@@ -801,6 +800,7 @@ if(document.readyState==='loading') document.addEventListener('DOMContentLoaded'
 <header class="nav" id="nav"></header>
 <main class="wrap">
 <h1 class="pageh">Toolkit <em>Operator</em></h1>
+<div class="note">Butuh alat lebih tajam? <a href="gudang.html">Buka gudang 55 alat</a>.</div>
 <p class="sub">Berjalan lokal. Tidak ada berkas diunggah.</p>
 <div class="panel" id="pw"><div class="ph">Generator sandi</div>
 <div class="row2"><label>Panjang <b id="pwlenv">20</b></label><input type="range" id="pwlen" min="8" max="64" value="20" oninput="pwlenv.textContent=this.value"></div>

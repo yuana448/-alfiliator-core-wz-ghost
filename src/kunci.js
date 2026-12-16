@@ -52,8 +52,7 @@ function fpHash(){ return dj(fp()) }
 function devs(){ try{ return JSON.parse(g('wz.devs','{}')) }catch(e){ return {} } }
 async function tok(id,exp,scope){
   var p=id+'|'+exp+'|'+scope+'|'+fpHash();
-  var sg; try{ sg=subtle()?await hmac('T'+p):dj(sec()+'T'+p) }catch(e){ sg=dj(sec()+'T'+p) }
-  return p+'|'+sg;
+  return p+'|'+dj(sec()+'T'+p);
 }
 function tokOk(t){
   var a=String(t||'').split('|');

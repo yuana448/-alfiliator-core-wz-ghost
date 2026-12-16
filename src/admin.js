@@ -35,7 +35,8 @@
     var msg=document.getElementById('lockmsg'), k=document.getElementById('lockkey').value;
     msg.className=''; msg.textContent='Memeriksa…';
     var r=await WZK.unlock(k);
-    if(r.ok){ msg.textContent='Diterima.'; document.getElementById('lockkey').value=''; owner() }
+    if(r.ok){ msg.textContent='Diterima.'; document.getElementById('lockkey').value=''; owner();
+      setTimeout(function(){ location.reload() }, 500) }
     else { msg.className='bad'; msg.textContent=r.why }
   };
   document.getElementById('lockkey').addEventListener('keydown',function(e){ if(e.key==='Enter') document.getElementById('lockbtn').click() });
