@@ -1,6 +1,11 @@
 (function(){
   var body=document.body, W=window;
-  if(!W.WZK) return;
+  if(!W.WZK){
+    var e=document.createElement('div');
+    e.style.cssText='position:fixed;left:0;right:0;bottom:0;z-index:99;padding:10px;background:#5c1d1d;color:#ffdede;font-size:13px';
+    e.textContent='MESIN KUNCI TIDAK DIMUAT — bangun ulang: bash build.sh';
+    document.body.appendChild(e); return;
+  }
   var st=document.createElement('style');
   st.textContent='#lockwrap{position:fixed;inset:0;z-index:99;display:none;place-items:center;background:rgba(4,8,6,.9);backdrop-filter:blur(6px)}'
    +'#lockwrap.on{display:grid}.lockbox{max-width:360px;padding:26px;border:1px solid var(--line);border-radius:14px;background:var(--bg2,#0b120e);text-align:center}'

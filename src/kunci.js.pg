@@ -1,38 +1,48 @@
 (function(){
-  var $=function(i){return document.getElementById(i)};
+  var $ = function(i){ return document.getElementById(i) };
   function tick(){
-    var st=WZK.state();
-    if(st==='owner'){
-      var m=Math.ceil(WZK.left()/60000);
-      $('kStat').innerHTML='<b class="ok">PEMILIK AKTIF</b> — sesi sisa '+m+' menit di perangkat ini.';
+    if(WZK.state()==='owner'){
+      $('kStat').innerHTML = '<b class="ok">PEMILIK AKTIF</b> — sisa ' + Math.ceil(WZK.left()/60000) + ' menit';
     }else{
-      var c=WZK.cooling();
-      $('kStat').innerHTML='<b>TAMU</b> — panel admin terkunci.'+(c?' Terkunci '+c+' menit.':'');
+      var c = WZK.cooling();
+      $('kStat').innerHTML = '<b>TAMU</b> — panel terkunci' + (c ? ' (' + c + ' menit)' : '');
     }
-    $('kGhost').textContent = WZK.ghost()?'Tampilkan pintu admin':'Sembunyikan pintu admin';
+    $('kGhost').textContent = WZK.ghost() ? 'Tampilkan pintu admin' : 'Sembunyikan pintu admin';
+    var d = WZK.diag();
+    $('kDiag').textContent = 'WZK:' + (d.ada?'ada':'TIDAK') +
+      ' | WebCrypto:' + (d.subtle?'ada':'TIDAK') +
+      ' | state:' + d.state + ' | sesi:' + (d.sesi?'ada':'tidak') +
+      ' | master bawaan:' + (d.masterBawaan?'cocok':'BEDA') +
+      ' | perangkat:' + (d.devCocok===null?'-':(d.devCocok?'sama':'lain'));
   }
-  $('kMaster').textContent=WZK.MASTER;
-  $('kMake').onclick=async function(){
-    if(WZK.state()!=='owner'&&!(await WZK.verify($('kMaster').textContent)).ok){
-      $('kOut').textContent='Buka panel dengan kunci induk dulu.';return;
+  $('kMaster').textContent = WZK.master();
+  $('kTest').onclick = async function(){
+    var r = await WZK.verify(WZK.master());
+    $('kOut').textContent = r.ok ? 'KUNCI INDUK SAH' : 'GAGAL: ' + r.why;
+  };
+  $('kMake').onclick = async function(){
+    if(WZK.state()!=='owner' && !(await WZK.verify($('kMaster').textContent)).ok){
+      $('kOut').textContent = 'Kunci induk tidak sah — tekan Uji dulu'; return;
     }
-    $('kOut').textContent=await WZK.make(+$('kDays').value);
-    WZK.log('Buat kunci '+$('kDays').value+' hari');
-    tick();
+    $('kOut').textContent = await WZK.make(+$('kDays').value);
   };
-  $('kCopy').onclick=function(){
-    var t=$('kOut').textContent;
-    if(t==='—')return;
-    navigator.clipboard.writeText(t).then(function(){$('kCopy').textContent='Tersalin'});
+  $('kCopy').onclick = function(){
+    var t = $('kOut').textContent;
+    if(t === '—') return;
+    navigator.clipboard.writeText(t).then(function(){ $('kCopy').textContent = 'Tersalin' });
   };
-  $('kAff').onclick=function(){ $('kAffOut').textContent=WZK.affMake(); };
-  $('kLock').onclick=function(){ WZK.lock(); tick(); };
-  $('kGhost').onclick=function(){ WZK.ghostSet(!WZK.ghost()); tick(); };
+  $('kAff').onclick = function(){ $('kAffOut').textContent = WZK.affMake() };
+  $('kLock').onclick = function(){ WZK.lock(); tick() };
+  $('kGhost').onclick = function(){ WZK.ghostSet(!WZK.ghost()); tick() };
+  $('kReset').onclick = function(){
+    if(!confirm('Kembalikan kunci ke bawaan berkas? Kunci buatan lama mati.')) return;
+    WZK.reset(); tick(); $('kOut').textContent = 'di-reset';
+  };
   function logs(){
-    var a=WZK.audit();
+    var a = WZK.audit();
     $('kLog').innerHTML = a.length ? a.slice(0,25).map(function(x){
-      return new Date(x.t).toLocaleString('id-ID')+' — '+x.m;
+      return new Date(x.t).toLocaleString('id-ID') + ' — ' + x.m;
     }).join('<br>') : 'belum ada';
   }
-  logs(); tick(); setInterval(function(){tick();logs()},15000);
+  logs(); tick(); setInterval(function(){ tick(); logs() }, 15000);
 })();

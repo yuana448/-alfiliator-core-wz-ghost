@@ -1,0 +1,16 @@
+import glob, pathlib, re
+ENG = ''
+for f in ('src/kunci.js', 'src/akses.js'):
+    ENG += '<script>\n' + pathlib.Path(f).read_text(encoding='utf-8') + '\n</script>\n'
+n = 0
+for p in glob.glob('docs/*.html'):
+    q = pathlib.Path(p)
+    s = q.read_text(encoding='utf-8')
+    s = re.sub(r'<!--WZ_ENGINE-->.*?<!--/WZ_ENGINE-->\n?', '', s, flags=re.S)
+    m = re.search(r'<body[^>]*>\n?', s)
+    if not m:
+        continue
+    s = s[:m.end()] + '<!--WZ_ENGINE-->\n' + ENG + '<!--/WZ_ENGINE-->\n' + s[m.end():]
+    q.write_text(s, encoding='utf-8')
+    n += 1
+print('inject:', n, 'halaman')

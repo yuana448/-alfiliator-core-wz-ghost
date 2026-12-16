@@ -62,7 +62,7 @@ for f in src/body/*.html; do
       admin.html)
         printf '<script>\n'; cat src/admin.js; printf '\n</script>\n' ;;
       kunci.html)
-        printf '<script>\n'; cat src/kunci.js; printf '\n</script>\n' ;;
+      cat src/body/kunci.html ;;
       roadmap.html)
         printf '<script>\n'; cat src/roadmap.js; printf '\n</script>\n' ;;
       tools.html)
@@ -102,3 +102,5 @@ X_EOF
   printf '</urlset>\n'
 } > docs/sitemap.xml
 echo "build: $(ls docs/*.html | wc -l) halaman"
+echo "inject: mesin global"
+python3 src/inject.py
