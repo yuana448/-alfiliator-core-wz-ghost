@@ -49,6 +49,7 @@ function paint(){
   }
 }
 function hook(){
+  return;
   document.querySelectorAll('[onclick]').forEach(function(el){
     if(el.dataset.qh) return; el.dataset.qh='1';
     var src=el.getAttribute('onclick')||'';
@@ -63,6 +64,25 @@ function hook(){
       return orig.call(el,e);
     };
   });
+}
+function classify(el){
+  var t=((el.id||'')+' '+(el.className||'')+' '+(el.textContent||'')+' '+(el.getAttribute('onclick')||'')).toLowerCase();
+  if(/pindai|scan|deteksi/.test(t)) return 'scan';
+  if(/export|pdf|cetak|print|unduh/.test(t)) return 'pdf';
+  if(/cek|check|bocor|leak|audit|periksa/.test(t)) return 'leak';
+  return null;
+}
+function quotaCapture(){
+  document.addEventListener('click',function(e){
+    if(isOwner()) return;
+    var el=e.target.closest&&e.target.closest('button,.btn');
+    if(!el) return;
+    var k=classify(el); if(!k) return;
+    if(!use(k)){
+      e.preventDefault(); e.stopPropagation();
+      toast('Batas tamu habis: '+k+' '+LIM[k]+'/sesi. Buka dengan kunci pemilik untuk tanpa batas.');
+    }
+  },true);
 }
 function trail(){
   var p=(location.pathname.split('/').pop()||'index.html');
@@ -114,8 +134,8 @@ function panel(){
 function boot(){
   document.head.insertAdjacentHTML('beforeend','<meta name="referrer" content="no-referrer-when-downgrade">');
   if(isOwner()) swap(true); else swap(false);
-  paint(); hook(); trail(); panel();
-  addEventListener('wzchange',function(){ paint(); });
+  paint(); hook(); quotaCapture(); trail(); panel();
+  addEventListener('wzchange',function(){ swap(isOwner()); paint(); });
   var mo=new MutationObserver(function(){ hook(); });
   mo.observe(document.body,{childList:true,subtree:true});
 }

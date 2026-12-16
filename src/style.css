@@ -416,3 +416,5 @@ body.isguest::after{content:'TAMU · ALFILIATOR';position:fixed;top:44%;left:50%
  background:rgba(6,12,9,.9);border:1px solid var(--line);font-size:11px;opacity:.85}
 body:not(.isguest) #ownpanel{display:block}
 body.isguest #ownpanel{display:none}
+
+.blurred{filter:blur(6px);user-select:none}

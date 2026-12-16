@@ -16,6 +16,11 @@
       ' | perangkat:' + (d.devCocok===null?'-':(d.devCocok?'sama':'lain'));
   }
   $('kMaster').textContent = WZK.master();
+  $('kReveal').onclick=function(){
+    var m=$('kMaster');
+    m.classList.toggle('blurred');
+    $('kReveal').textContent=m.classList.contains('blurred')?'Tampilkan kunci induk':'Sembunyikan';
+  };
   $('kTest').onclick = async function(){
     var r = await WZK.verify(WZK.master());
     $('kOut').textContent = r.ok ? 'KUNCI INDUK SAH' : 'GAGAL: ' + r.why;

@@ -12,6 +12,7 @@ def b36(n):
     return o
 payload = 'WZ-%s.%s' % (id_, b36(exp))
 sig = hmac.new(SEC.encode(), payload.encode(), hashlib.sha256).hexdigest()[:14].upper()
+print('PERINGATAN: bila kamu pernah menekan Rotasi/Reset di peramban, jalankan Reset dulu — kunci ini mengikuti nilai di berkas.')
 print('INDUK :', MAST)
 print('KUNCI :', payload + '-H' + sig)
 print('BERLAKU SAMPAI:', time.strftime('%Y-%m-%d %H:%M', time.localtime(exp)))
