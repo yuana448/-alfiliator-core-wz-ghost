@@ -405,3 +405,6 @@ body[data-fx="3"] #bgfx2{opacity:.5}
 .nav,.hero,.wrap,.foot,.side,.dashmain{position:relative;z-index:3}
 #gear,#sdrawer,.wafloat,.shfloat,#tour,.briefbar,.toast{position:fixed;z-index:160}
 #sdrawer{z-index:170}#mask{z-index:165}#tour{z-index:210}.toast{z-index:200}
+
+.ownbadge{display:inline-block;margin-left:8px;padding:2px 7px;border:1px solid #7dffb0;border-radius:4px;font-size:9px;letter-spacing:.14em;color:#7dffb0}
+body.guest .ownonly{opacity:.55}

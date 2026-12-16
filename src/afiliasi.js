@@ -25,3 +25,14 @@
   window.afReset=function(){localStorage.removeItem('wz.ref');localStorage.setItem('wz.refHit','0');show();sfx.warn()};
   show();
 })();
+
+document.addEventListener('DOMContentLoaded',function(){
+  var f=document.querySelector('#affForm input,#affIn');
+  var out=document.getElementById('affOut');
+  if(f&&out) f.addEventListener('input',function(){
+    var k=f.value.trim();
+    if(!k) return;
+    out.textContent = WZK.affOk(k) ? 'Kode sah.' : 'Kode tidak sah atau salah ketik.';
+    out.className = 'out ' + (WZK.affOk(k)?'ok':'bad');
+  });
+});

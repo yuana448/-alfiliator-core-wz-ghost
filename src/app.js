@@ -438,3 +438,21 @@ window.onerror=function(m,s,l){
     try{localStorage.setItem('wz.brief',JSON.stringify(b))}catch(e){}renderBrief()};
   try{renderBrief()}catch(e){}
 })();
+
+/* penanda pemilik */
+(function(){
+  function run(){
+    if(!window.WZK) return;
+    if(WZK.state()==='owner'&&!WZK.ghost()){
+      var b=document.querySelector('.brand,.logo,.nav-brand')||document.querySelector('header a');
+      if(b&&!document.querySelector('.ownbadge')){
+        var e=document.createElement('span'); e.className='ownbadge'; e.textContent='PEMILIK';
+        b.parentElement.appendChild(e);
+      }
+    }
+    if(WZK.ghost()){
+      document.querySelectorAll('a[href$="admin.html"],a[href$="kunci.html"]').forEach(function(x){x.style.display='none'});
+    }
+  }
+  if(document.readyState!=='loading') run(); else document.addEventListener('DOMContentLoaded',run);
+})();

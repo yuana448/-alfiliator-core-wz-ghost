@@ -427,6 +427,9 @@ body[data-fx="3"] #bgfx2{opacity:.5}
 #gear,#sdrawer,.wafloat,.shfloat,#tour,.briefbar,.toast{position:fixed;z-index:160}
 #sdrawer{z-index:170}#mask{z-index:165}#tour{z-index:210}.toast{z-index:200}
 
+.ownbadge{display:inline-block;margin-left:8px;padding:2px 7px;border:1px solid #7dffb0;border-radius:4px;font-size:9px;letter-spacing:.14em;color:#7dffb0}
+body.guest .ownonly{opacity:.55}
+
 </style>
 </head><body>
 <header class="nav" id="nav"></header>
@@ -884,6 +887,24 @@ window.onerror=function(m,s,l){
     if(i>=0){b.splice(i,1);if(el)el.checked=false;sfx.err()}else{b.push({n:n,p:+p});if(el)el.checked=true;sfx.ok()}
     try{localStorage.setItem('wz.brief',JSON.stringify(b))}catch(e){}renderBrief()};
   try{renderBrief()}catch(e){}
+})();
+
+/* penanda pemilik */
+(function(){
+  function run(){
+    if(!window.WZK) return;
+    if(WZK.state()==='owner'&&!WZK.ghost()){
+      var b=document.querySelector('.brand,.logo,.nav-brand')||document.querySelector('header a');
+      if(b&&!document.querySelector('.ownbadge')){
+        var e=document.createElement('span'); e.className='ownbadge'; e.textContent='PEMILIK';
+        b.parentElement.appendChild(e);
+      }
+    }
+    if(WZK.ghost()){
+      document.querySelectorAll('a[href$="admin.html"],a[href$="kunci.html"]').forEach(function(x){x.style.display='none'});
+    }
+  }
+  if(document.readyState!=='loading') run(); else document.addEventListener('DOMContentLoaded',run);
 })();
 
 </script>

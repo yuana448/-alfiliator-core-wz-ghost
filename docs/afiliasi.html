@@ -427,6 +427,9 @@ body[data-fx="3"] #bgfx2{opacity:.5}
 #gear,#sdrawer,.wafloat,.shfloat,#tour,.briefbar,.toast{position:fixed;z-index:160}
 #sdrawer{z-index:170}#mask{z-index:165}#tour{z-index:210}.toast{z-index:200}
 
+.ownbadge{display:inline-block;margin-left:8px;padding:2px 7px;border:1px solid #7dffb0;border-radius:4px;font-size:9px;letter-spacing:.14em;color:#7dffb0}
+body.guest .ownonly{opacity:.55}
+
 </style>
 </head><body>
 <header class="nav" id="nav"></header>
@@ -894,6 +897,24 @@ window.onerror=function(m,s,l){
   try{renderBrief()}catch(e){}
 })();
 
+/* penanda pemilik */
+(function(){
+  function run(){
+    if(!window.WZK) return;
+    if(WZK.state()==='owner'&&!WZK.ghost()){
+      var b=document.querySelector('.brand,.logo,.nav-brand')||document.querySelector('header a');
+      if(b&&!document.querySelector('.ownbadge')){
+        var e=document.createElement('span'); e.className='ownbadge'; e.textContent='PEMILIK';
+        b.parentElement.appendChild(e);
+      }
+    }
+    if(WZK.ghost()){
+      document.querySelectorAll('a[href$="admin.html"],a[href$="kunci.html"]').forEach(function(x){x.style.display='none'});
+    }
+  }
+  if(document.readyState!=='loading') run(); else document.addEventListener('DOMContentLoaded',run);
+})();
+
 </script>
 <script>
 (function(){
@@ -1160,6 +1181,17 @@ window.onerror=function(m,s,l){
   window.afReset=function(){localStorage.removeItem('wz.ref');localStorage.setItem('wz.refHit','0');show();sfx.warn()};
   show();
 })();
+
+document.addEventListener('DOMContentLoaded',function(){
+  var f=document.querySelector('#affForm input,#affIn');
+  var out=document.getElementById('affOut');
+  if(f&&out) f.addEventListener('input',function(){
+    var k=f.value.trim();
+    if(!k) return;
+    out.textContent = WZK.affOk(k) ? 'Kode sah.' : 'Kode tidak sah atau salah ketik.';
+    out.className = 'out ' + (WZK.affOk(k)?'ok':'bad');
+  });
+});
 
 </script>
 <script type="application/ld+json">{"@context":"https://schema.org","@type":"ProfessionalService","name":"ALFILIATOR","alternateName":"WZ-GHOST","url":"https://yuana448.github.io/-alfiliator-core-wz-ghost/","email":"ptswincwt@gmail.com","telephone":"+6281292442362","areaServed":"ID","sameAs":["https://github.com/yuana448","https://x.com/Leon63921453481","https://www.instagram.com/javanova666/"]}</script>

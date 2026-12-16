@@ -1,16 +1,28 @@
-<header class="nav" id="nav"></header>
-<main class="wrap narrow">
-<h1 class="pageh">Kunci <em>API</em></h1>
-<p class="sub">Kunci dibuat lokal, dipakai untuk membuka panel admin dan mengakses endpoint. Simpan baik-baik.</p>
-<div class="panel"><div class="ph">Buat kunci</div>
-<input id="kName" placeholder="nama pemilik kunci">
-<button class="btn solid wide" onclick="mkKey()">Buat kunci baru</button>
-<div class="note">Format: WZ-XXXX-XXXX-CHK · berlaku 30 hari</div></div>
-<div class="panel"><div class="ph">Kunci aktif</div>
-<div id="kList" class="out">Kosong.</div>
-<button class="btn wide" onclick="kExport()">Ekspor daftar</button></div>
-<div class="panel"><div class="ph">Uji kunci</div>
-<input id="kTest" placeholder="tempel kunci">
-<button class="btn solid wide" onclick="kCheck()">Periksa</button>
-<div class="out" id="kOut">—</div></div>
-</main>
+<div class="wrap narrow">
+<h1 class="pageh">KUNCI <em>PEMILIK</em></h1>
+<p class="sub">Kunci bertanda tangan SHA-256, terikat perangkat, sesi 45 menit. Tamu hanya bisa membaca.</p>
+
+<div class="panel"><div class="ph">Status</div>
+<div id="kStat" class="out">memuat…</div>
+<div class="row"><button id="kLock" class="btn ghost">Kunci sekarang</button>
+<button id="kGhost" class="btn ghost">Sembunyikan pintu admin</button></div></div>
+
+<div class="panel"><div class="ph">Kunci induk</div>
+<code id="kMaster" class="mono"></code>
+<div class="note">Simpan offline. Ubah SECRET di src/kunci.js untuk merotasi semua kunci.</div></div>
+
+<div class="panel"><div class="ph">Buat kunci baru</div>
+<div class="row"><select id="kDays">
+<option value="1">1 hari</option><option value="7" selected>7 hari</option>
+<option value="30">30 hari</option><option value="90">90 hari</option></select>
+<button id="kMake" class="btn">Buat</button></div>
+<div id="kOut" class="out">—</div>
+<button id="kCopy" class="btn ghost">Salin kunci</button></div>
+
+<div class="panel"><div class="ph">Kode afiliasi</div>
+<div class="row"><button id="kAff" class="btn ghost">Buat kode</button></div>
+<div id="kAffOut" class="out">—</div></div>
+
+<div class="panel"><div class="ph">Jejak aktivitas</div>
+<div id="kLog" class="out">—</div></div>
+</div>
