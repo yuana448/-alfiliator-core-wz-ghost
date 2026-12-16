@@ -66,23 +66,36 @@ function hook(){
   });
 }
 function classify(el){
-  var t=((el.id||'')+' '+(el.className||'')+' '+(el.textContent||'')+' '+(el.getAttribute('onclick')||'')).toLowerCase();
-  if(/pindai|scan|deteksi/.test(t)) return 'scan';
-  if(/export|pdf|cetak|print|unduh/.test(t)) return 'pdf';
-  if(/cek|check|bocor|leak|audit|periksa/.test(t)) return 'leak';
+  var t=((el.id||'')+' '+(el.className||'')+' '+(el.getAttribute('onclick')||'')+' '+(el.textContent||'')).toLowerCase();
+  if(/simpan|save|terapkan|atur|setel|konfigurasi|impor|import|ekspor data|reset|hapus|rotasi|cabut|kunci api|api key|ghost|pintu admin|broadcast|siarkan/.test(t)) return 'kontrol';
+  if(/pindai|scan|deteksi|export|pdf|cetak|print|unduh|cek|check|bocor|leak|audit|periksa|uji|hitung|estimasi/.test(t)) return 'alat';
+  if(/pesan|order|beli|paket|konsultasi|hubungi|whatsapp|wa\.me|mailto|tema|theme|warna|bahasa/.test(t)) return 'pesan';
   return null;
 }
 function quotaCapture(){
   document.addEventListener('click',function(e){
     if(isOwner()) return;
-    var el=e.target.closest&&e.target.closest('button,.btn');
+    var el=e.target.closest&&e.target.closest('button,.btn,a.btn');
     if(!el) return;
-    var k=classify(el); if(!k) return;
+    var k=classify(el);
+    if(!k||k==='pesan') return;
+    if(k==='kontrol'){
+      e.preventDefault(); e.stopPropagation();
+      toast('Kontrol khusus pemilik. Alat tetap bisa dipakai tamu.');
+      return;
+    }
     if(!use(k)){
       e.preventDefault(); e.stopPropagation();
-      toast('Batas tamu habis: '+k+' '+LIM[k]+'/sesi. Buka dengan kunci pemilik untuk tanpa batas.');
+      toast('Kuota tamu habis ('+k+' '+LIM[k]+'/sesi). Buka kunci untuk tanpa batas.');
     }
   },true);
+}
+function tandai(){
+  document.querySelectorAll('button,.btn').forEach(function(el){
+    if(el.dataset.td) return;
+    el.dataset.td='1';
+    if(classify(el)==='kontrol'){ el.classList.add('terkunci'); if(!el.title) el.title='Kontrol khusus pemilik' }
+  });
 }
 function trail(){
   var p=(location.pathname.split('/').pop()||'index.html');
@@ -104,6 +117,9 @@ function panel(){
    +'<button class="btn ghost" id="pExp">Ekspor data</button>'
    +'<button class="btn ghost" id="pRot">Rotasi kunci induk</button>'
    +'<button class="btn ghost" id="pPurge">Hapus data tamu</button></div>'
+   +'<div class="row"><input id="pApi" placeholder="https://worker.workers.dev" style="flex:1">'
+   +'<button class="btn ghost" id="pApiSave">Simpan URL worker</button>'
+   +'<button class="btn ghost" id="pApiTest">Uji</button></div>'
    +'<div class="out" id="pOut">—</div>';
   wrap.appendChild(d);
   d.querySelector('#pTrail').onclick=function(){
@@ -124,6 +140,19 @@ function panel(){
     var m=await W.WZK.rotate();
     d.querySelector('#pOut').innerHTML='Kunci induk baru:<br><code>'+m+'</code>';
     toast('Kunci induk dirotasi. Kunci lama tidak berlaku.');
+  };
+  var ai=d.querySelector('#pApi');
+  try{ ai.value=localStorage.getItem('wz.api')||'' }catch(e){}
+  d.querySelector('#pApiSave').onclick=function(){
+    var u=ai.value.trim().replace(/\/+$/,'');
+    if(u&&!/^https:\/\//.test(u)){ toast('Harus https://'); return }
+    if(u) (W.__realLS||localStorage).setItem('wz.api',u); else (W.__realLS||localStorage).removeItem('wz.api');
+    toast(u?'URL worker disimpan':'URL worker dihapus');
+  };
+  d.querySelector('#pApiTest').onclick=async function(){
+    if(!window.WZR||!WZR.on()){ d.querySelector('#pOut').textContent='URL belum diisi'; return }
+    try{ var r=await WZR.status(); d.querySelector('#pOut').textContent=r.ok?'worker hidup, '+r.sehat+'/'+r.total+' target sehat':'worker menjawab tapi gagal' }
+    catch(e){ d.querySelector('#pOut').textContent='worker tak terjangkau' }
   };
   d.querySelector('#pPurge').onclick=function(){
     var L=W.__realLS||localStorage;

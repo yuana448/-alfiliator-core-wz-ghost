@@ -1,6 +1,6 @@
 import glob, pathlib, re
 ENG = ''
-for f in ('src/kunci.js', 'src/akses.js'):
+for f in ('src/remote.js', 'src/kunci.js', 'src/akses.js'):
     ENG += '<script>\n' + pathlib.Path(f).read_text(encoding='utf-8') + '\n</script>\n'
 n = 0
 for p in glob.glob('docs/*.html'):

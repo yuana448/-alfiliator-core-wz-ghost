@@ -29,12 +29,17 @@
     if(WZK.state()!=='owner' && !(await WZK.verify($('kMaster').textContent)).ok){
       $('kOut').textContent = 'Kunci induk tidak sah — tekan Uji dulu'; return;
     }
-    $('kOut').textContent = await WZK.make(+$('kDays').value);
+    $('kOut').textContent = await WZK.make(+$('kDays').value, 'P');
   };
   $('kCopy').onclick = function(){
     var t = $('kOut').textContent;
     if(t === '—') return;
     navigator.clipboard.writeText(t).then(function(){ $('kCopy').textContent = 'Tersalin' });
+  };
+  $('kRevGo').onclick=async function(){
+    var v=await WZK.verify($('kRev').value);
+    if(!v.ok){ $('kRevOut').textContent='Tidak sah: '+v.why; return }
+    WZK.revoke(v.id); $('kRevOut').textContent='Dicabut: '+v.id; tick();
   };
   $('kAff').onclick = function(){ $('kAffOut').textContent = WZK.affMake() };
   $('kLock').onclick = function(){ WZK.lock(); tick() };

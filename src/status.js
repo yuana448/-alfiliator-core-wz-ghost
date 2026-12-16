@@ -53,3 +53,18 @@
   };
   draw();
 })();
+
+/* probe lewat worker */
+document.addEventListener('DOMContentLoaded',function(){
+  var out=document.getElementById('statusOut')||document.querySelector('.status-out');
+  if(!out||!window.WZR||!WZR.on()) return;
+  async function jalan(){
+    try{
+      var r=await WZR.status();
+      out.innerHTML=r.hasil.map(function(h){
+        return '<div>'+h.target.replace(/^https?:\/\//,'')+' — '+(h.status?h.status+' · '+h.ms+'ms':'gagal')+'</div>';
+      }).join('')+'<div class="note">Sumber: worker, '+r.sehat+'/'+r.total+' sehat</div>';
+    }catch(e){ out.textContent='worker tak terjangkau' }
+  }
+  jalan(); setInterval(jalan,60000);
+});

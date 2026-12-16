@@ -36,3 +36,22 @@ document.addEventListener('DOMContentLoaded',function(){
     out.className = 'out ' + (WZK.affOk(k)?'ok':'bad');
   });
 });
+
+/* verifikasi afiliasi lewat worker */
+document.addEventListener('DOMContentLoaded',function(){
+  var f=document.querySelector('#affForm input,#affIn'), out=document.getElementById('affOut');
+  if(!f||!out) return;
+  var h;
+  f.addEventListener('input',function(){
+    clearTimeout(h); var kode=f.value.trim();
+    if(!kode){ out.textContent=''; return }
+    h=setTimeout(async function(){
+      if(!window.WZR||!WZR.on()){ out.textContent=WZK.affOk(kode)?'Format sah (luring).':'Format salah.'; return }
+      try{
+        var r=await WZR.affCek(kode);
+        out.textContent=r.terdaftar?'Kode terdaftar di server.':'Tidak terdaftar.';
+        out.className='out '+(r.terdaftar?'ok':'bad');
+      }catch(e){ out.textContent='worker tak terjangkau' }
+    },500);
+  });
+});

@@ -81,3 +81,26 @@
   document.addEventListener('DOMContentLoaded',mark);
   addEventListener('wzchange',function(){ var e=document.getElementById('wmmark'); if(e) e.remove(); mark(); });
 })();
+
+/* tanda tangan laporan */
+async function hashTeks(x){
+  var b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(x));
+  return [...new Uint8Array(b)].map(function(n){return ('0'+n.toString(16)).slice(-2)}).join('').slice(0,16).toUpperCase();
+}
+async function sigLaporan(){
+  var teks = rptText();
+  var h = await hashTeks(teks);
+  var r = await WZK.make(1, 'P');
+  var out = document.getElementById('sigOut');
+  if(out) out.textContent = 'Tanda tangan: ' + h + '-' + r.split('-').pop();
+  WZK.log('Tandatangani laporan ' + h);
+  return h;
+}
+async function verifLaporan(){
+  var teks = rptText();
+  var h = await hashTeks(teks);
+  var out = document.getElementById('sigOut');
+  if(!out) return;
+  var t = (out.textContent || '').replace('Tanda tangan: ', '');
+  out.textContent = t.indexOf(h) === 0 ? 'Sah — isi tidak berubah (' + h + ')' : 'Tidak cocok — isi berubah';
+}
