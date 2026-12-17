@@ -425,3 +425,53 @@ document.addEventListener('DOMContentLoaded',function(){
   if(n) n.textContent=T.length+' alat';
 });
 })();
+
+/* UJI_SEMUA — jalankan semua alat dengan contoh, laporkan yang gagal */
+(function(){
+var SAMP={
+ 'Base64':'halo dunia','Base64 balik':'aGFsbyBkdW5pYQ==','Base32':'halo','Base32 balik':'NBSWY3DP',
+ 'Hex':'halo','Hex balik':'68616c6f','URL':'a b','URL balik':'a%20b','ROT13':'halo',
+ 'Morse':'sos','Morse balik':'... --- ...','Biner':'hi','A1Z26':'abc',
+ 'Caesar bruteforce':'abc','Vigenère':'halo','XOR':'halo','Atbash':'halo','Bacon':'abc',
+ 'MD5':'halo','SHA-1':'halo','SHA-256':'halo','SHA-512':'halo','HMAC-SHA256':'halo','CRC32':'halo',
+ 'Pengenal hash':'d41d8cd98f00b204e9800998ecf8427e','Entropi':'halo',
+ 'Pembuat sandi':'','Kekuatan':'Abc123!x','Cek bocor':'password',
+ 'JWT bedah':'eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiIxIn0.abc',
+ 'Bedah URL':'https://a.id/x?y=1','Bedah header':'Host: a.id',
+ 'Bedah User-Agent':'Mozilla/5.0 (Linux; Android 13) Chrome/120','Uji regex':'abc123',
+ 'Kalkulator CIDR':'192.168.1.0/24','Tabel port':'22,80','Reverse shell':'1.2.3.4','Pembangun nmap':'1.2.3.4',
+ 'Rapikan JSON':'{"a":1}','Bandingkan baris':'a\nb','Hitung kata':'satu dua','Ubah huruf besar/kecil':'halo',
+ 'Waktu epoch':'1700000000','Cron baca':'*/5 * * * *','Luhn kartu':'4111111111111111',
+ 'Bedah NIK':'3201010101900001','Pembangun sqlmap':'http://a.id/x?id=1',
+ 'Pembangun hydra':'1.2.3.4','Pembangun msfvenom':'1.2.3.4'
+};
+var PNGB64='iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==';
+function png(){
+  var b=atob(PNGB64), a=new Uint8Array(b.length);
+  for(var i=0;i<b.length;i++) a[i]=b.charCodeAt(i);
+  return new File([a],'uji.png',{type:'image/png'});
+}
+window.__UJI=async function(){
+  var T=window.__GUDANG||[], lulus=0, gagal=[];
+  for(var i=0;i<T.length;i++){
+    var t=T[i], samp=SAMP[t.n]!==undefined?SAMP[t.n]:'halo dunia';
+    try{
+      var r=t.file?await t.fn('', png(), t.opt?t.opt.def||'':undefined)
+                   :await t.fn(samp, t.opt?t.opt.def||'':'');
+      if(r===undefined||r===null||String(r).trim()==='') throw new Error('hasil kosong');
+      if(/^galat|tidak sah|tidak dikenali|kosong$/.test(String(r).trim())) throw new Error(String(r).slice(0,60));
+      lulus++;
+    }catch(e){ gagal.push(t.n+' → '+e.message) }
+  }
+  return 'LULUS '+lulus+' / '+T.length+(gagal.length?'\n\nGAGAL:\n'+gagal.join('\n'):'\n\ntidak ada galat');
+};
+document.addEventListener('DOMContentLoaded',async function(){
+  if(location.search.indexOf('uji')<0) return;
+  var out=document.getElementById('gOut');
+  if(!out) return;
+  document.getElementById('gPanel').hidden=false;
+  document.getElementById('gTitle').textContent='Uji semua alat';
+  out.textContent='menguji…';
+  out.textContent=await window.__UJI();
+});
+})();
